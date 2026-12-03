@@ -1,9 +1,8 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { toast } from 'react-toastify';
-import { AuthContext } from '../Provider/AuthProvider';
+import { AuthContext } from '../Provider/AuthContext';
 import axios from 'axios';
-import { percent } from 'motion';
 const SuppliesDetails = () => {
 
 

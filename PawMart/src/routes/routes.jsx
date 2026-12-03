@@ -23,6 +23,7 @@ import Contact from "../pages/Contact";
 import Blog from "../pages/Blog";
 import Support from "../pages/Support";
 import Privacy from "../pages/Privacy";
+import About from "../pages/About";
 
 export const router = createHashRouter([
   {
@@ -61,6 +62,10 @@ export const router = createHashRouter([
       {
         path: "/forget/:email",
         element: <ForgetPass />,
+      },
+      {
+        path: "/about",
+        element: <About />,
       },
       {
         path: "/contact",

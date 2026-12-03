@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { AuthContext } from "../Provider/AuthProvider";
+import { AuthContext } from "../Provider/AuthContext";
 import { MdDashboard, MdPerson, MdListAlt, MdAdd, MdManageAccounts, MdShoppingCart } from "react-icons/md";
 import { RiUserSettingsFill } from "react-icons/ri";
 import { MdMenu } from "react-icons/md";
@@ -8,7 +8,7 @@ import { FaStepBackward } from "react-icons/fa";
 
 
 const Aside = () => {
-  const { role, setUser } = useContext(AuthContext);
+  const { role } = useContext(AuthContext);
   const [isOpen, setIsOpen] = useState(false); // start closed for mobile
 
 

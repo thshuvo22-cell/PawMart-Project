@@ -1,8 +1,8 @@
 import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithPopup } from 'firebase/auth';
-import React, { createContext, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { AuthContext } from './AuthContext';
 import auth from '../firebase/firebase.config';
 
-export const AuthContext = createContext();
 
 const googleProvider = new GoogleAuthProvider()
 

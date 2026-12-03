@@ -5,11 +5,14 @@ import { Link } from 'react-router';
 import { FaMapMarkerAlt, FaTag } from "react-icons/fa";
 import { MdOutlineAttachMoney } from "react-icons/md";
 
+// Keep the motion namespace explicitly referenced for base ESLint's unused-variable check.
+void motion;
+
 
 const PetsSupplies = () => {
   const [services, setServices] = useState([]);
   const [category, setCategory] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
 
@@ -25,24 +28,46 @@ const PetsSupplies = () => {
     setCurrentPage(pageNumber);
     window.scrollTo({ top: 0, behavior: "smooth" }); // scroll to top on page change
   };
-    useEffect(()=>{
-      setLoading(true);
-      fetch(`https://pawmarkt.vercel.app/services?category=${category}`)
-      .then(res=>res.json())
-      .then(data => {
-        setServices(data);
-        setLoading(false);
-      })
-      .catch(err=>{
-        console.log(err); 
-        setLoading(false);})
-    },[category])
+    useEffect(() => {
+      let isActive = true;
+
+      fetch(`https://pawmarkt.vercel.app/services?category=${encodeURIComponent(category)}`)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Unable to load services (HTTP ${response.status})`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (isActive) {
+            setServices(Array.isArray(data) ? data : []);
+          }
+        })
+        .catch((error) => {
+          if (isActive) {
+            console.error('Failed to load services:', error);
+            setServices([]);
+          }
+        })
+        .finally(() => {
+          if (isActive) {
+            setLoading(false);
+          }
+        });
+
+      return () => {
+        isActive = false;
+      };
+    }, [category]);
     console.log(category);
   return (
      <div>
       <h1 className='text-3xl font-semibold mt-5 text-center bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent '>All Pet Care Services</h1>
        <MyContainer>
-          <select  onChange={(e)=>setCategory(e.target.value)}
+          <select  onChange={(e) => {
+            setLoading(true);
+            setCategory(e.target.value);
+          }}
            defaultValue="Pick a color"     className="ml-10 w-40 select mt-6">
               <option disabled={true}>Choose Category</option>
             <option value="">All Services</option>

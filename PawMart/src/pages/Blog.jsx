@@ -1,4 +1,12 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
+import {
+  FiArrowUpRight,
+  FiBookOpen,
+  FiCalendar,
+  FiSearch,
+  FiX,
+} from "react-icons/fi";
+import "./Blog.css";
 
 const blogPosts = [
   {
@@ -148,50 +156,144 @@ const blogPosts = [
 
 ];
 
-
 const BlogPage = () => {
-  return (
-    <div className="min-h-screen  py-16 px-4">
-      {/* Hero */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent">
-          Our Blog
-        </h1>
-        <p className="mt-2 text-gray-400 text-lg md:text-xl">
-          Latest tips, guides, and stories for your pets 🐾
-        </p>
-      </div>
+  const [searchTerm, setSearchTerm] = useState("");
 
-      {/* Blog Posts */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {blogPosts.map((post, index) => (
-          <div
-            key={index}
-            className="flex flex-col border border-blue-500 border-l-0 border-r-0 border-b-0 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
-          >
-            {/* Image */}
-            <div className="relative w-full h-48">
-              <img
-                src={post.image}
-                alt={post.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-            </div>
+  const filteredPosts = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
+    if (!query) return blogPosts;
 
-            {/* Content */}
-            <div className="flex flex-col flex-1 p-6 gap-3">
-              <p className="text-sm text-blue-500">{post.date}</p>
-              <h2 className="text-xl font-bold ">{post.title}</h2>
-              <p className="flex-1">{post.excerpt}</p>
-              <button className="mt-auto self-start bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-2 rounded-xl hover:scale-105 transition-transform">
-                Read More
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
+    return blogPosts.filter((post) =>
+      `${post.title} ${post.excerpt} ${post.date}`.toLowerCase().includes(query)
+    );
+  }, [searchTerm]);
+
+  const featuredPost = filteredPosts[0];
+  const remainingPosts = filteredPosts.slice(1);
+
+  const renderImage = (post, className = "") => (
+    <div className={`paw-blog-image-wrap ${className}`}>
+      <img
+        src={post.image}
+        alt={post.title}
+        loading="lazy"
+        onError={(event) => {
+          event.currentTarget.style.display = "none";
+          event.currentTarget.parentElement.classList.add("paw-blog-image-fallback");
+        }}
+      />
+      <span className="paw-blog-image-shade" aria-hidden="true" />
+      <span className="paw-blog-image-mark" aria-hidden="true"><FiBookOpen /></span>
     </div>
+  );
+
+  return (
+    <main className="paw-blog-page">
+      <div className="paw-blog-orb paw-blog-orb-one" aria-hidden="true" />
+      <div className="paw-blog-orb paw-blog-orb-two" aria-hidden="true" />
+      <div className="paw-blog-shell">
+        <header className="paw-blog-header">
+          <div className="paw-blog-eyebrow"><span className="paw-blog-eyebrow-dot" /> THE PAWMART JOURNAL</div>
+          <h1>Good care begins with <span>good knowledge.</span></h1>
+          <p>Thoughtful tips, practical guides, and stories to help every pet live a happier, healthier life.</p>
+          <div className="paw-blog-header-rule"><span /><b>✦</b><span /></div>
+        </header>
+
+        <section className="paw-blog-tools" aria-label="Blog search">
+          <div className="paw-blog-search">
+            <FiSearch aria-hidden="true" />
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search pet care guides..."
+              aria-label="Search pet care guides"
+            />
+            {searchTerm && (
+              <button type="button" className="paw-blog-clear" onClick={() => setSearchTerm("")} aria-label="Clear search">
+                <FiX />
+              </button>
+            )}
+          </div>
+          <div className="paw-blog-result-count">
+            <FiBookOpen aria-hidden="true" />
+            <span>{filteredPosts.length} {filteredPosts.length === 1 ? "article" : "articles"}</span>
+          </div>
+        </section>
+
+        {featuredPost ? (
+          <>
+            <section className="paw-blog-featured" aria-label="Featured article">
+              {renderImage(featuredPost, "paw-blog-featured-media")}
+              <div className="paw-blog-featured-content">
+                <div className="paw-blog-featured-topline">
+                  <span className="paw-blog-featured-badge">FEATURED GUIDE</span>
+                  <span className="paw-blog-date"><FiCalendar /> {featuredPost.date}</span>
+                </div>
+                <p className="paw-blog-overline">A LITTLE MORE KNOW-HOW FOR A LOT MORE TAIL WAGS</p>
+                <h2>{featuredPost.title}</h2>
+                <p className="paw-blog-featured-excerpt">{featuredPost.excerpt}</p>
+                <div className="paw-blog-featured-bottom">
+                  <span className="paw-blog-read-label">A PawMart care note</span>
+                  <span className="paw-blog-featured-icon"><FiArrowUpRight /></span>
+                </div>
+              </div>
+            </section>
+
+            <section className="paw-blog-library" aria-label="All blog articles">
+              <div className="paw-blog-section-heading">
+                <div>
+                  <span className="paw-blog-section-kicker">EXPLORE & LEARN</span>
+                  <h2>More from the journal</h2>
+                </div>
+                <p>Small steps, informed choices, and more confident pet parenting.</p>
+              </div>
+
+              {remainingPosts.length > 0 ? (
+                <div className="paw-blog-grid">
+                  {remainingPosts.map((post) => (
+                    <article className="paw-blog-card" key={`${post.title}-${post.date}`}>
+                      {renderImage(post, "paw-blog-card-media")}
+                      <div className="paw-blog-card-content">
+                        <div className="paw-blog-card-meta">
+                          <span className="paw-blog-topic">PET CARE GUIDE</span>
+                          <span className="paw-blog-date"><FiCalendar /> {post.date}</span>
+                        </div>
+                        <h3>{post.title}</h3>
+                        <p>{post.excerpt}</p>
+                        <div className="paw-blog-card-footer">
+                          <span>PAWMART JOURNAL</span>
+                          <span className="paw-blog-card-arrow" aria-hidden="true"><FiArrowUpRight /></span>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="paw-blog-single-result">
+                  <span className="paw-blog-single-icon"><FiBookOpen /></span>
+                  <h3>You’re all caught up.</h3>
+                  <p>There are no more matching articles. Try another search to explore the journal.</p>
+                </div>
+              )}
+            </section>
+          </>
+        ) : (
+          <section className="paw-blog-empty" role="status">
+            <span className="paw-blog-empty-icon"><FiSearch /></span>
+            <h2>No guides found</h2>
+            <p>We couldn’t find an article matching “{searchTerm}”. Try a different search term.</p>
+            <button type="button" onClick={() => setSearchTerm("")}>Show all articles <FiArrowUpRight /></button>
+          </section>
+        )}
+
+        <div className="paw-blog-bottom-note">
+          <span className="paw-blog-bottom-paw">🐾</span>
+          <p>Better days for pets start with caring people who keep learning.</p>
+          <span className="paw-blog-bottom-caption">PAWMART · PET CARE & ADOPTION</span>
+        </div>
+      </div>
+    </main>
   );
 };
 

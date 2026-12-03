@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react'
-import { AuthContext } from '../Provider/AuthProvider';
+import { AuthContext } from '../Provider/AuthContext';
 import { Link } from 'react-router';
 import axios from 'axios';
 import Swal from 'sweetalert2';
@@ -9,20 +9,47 @@ import MyContainer from '../compunents/MyContainer';
 const MyListing = () => {
   const [myservices, setMyServices] = useState([]);
   const { user } = useContext(AuthContext);
-  const [loading, setLoading] = useState(false);
+  const [loadedEmail, setLoadedEmail] = useState(null);
+  const loading = Boolean(user?.email) && loadedEmail !== user.email;
+
   useEffect(() => {
-    setLoading(true);
-    fetch(`https://pawmarkt.vercel.app/myservices?email=${user?.email}`)
-      .then(res => res.json())
-      .then(data => {
-        setMyServices(data);
-        setLoading(false);
-        
-  })
-      .catch(err => {
-        console.log(err);
-        setLoading(false);})
-  }, [user?.email])
+    let isActive = true;
+    const email = user?.email;
+
+    if (!email) {
+      return () => {
+        isActive = false;
+      };
+    }
+
+    fetch(`https://pawmarkt.vercel.app/myservices?email=${encodeURIComponent(email)}`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Unable to load listings (HTTP ${response.status})`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (isActive) {
+          setMyServices(Array.isArray(data) ? data : []);
+        }
+      })
+      .catch((error) => {
+        if (isActive) {
+          console.error('Failed to load listings:', error);
+          setMyServices([]);
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setLoadedEmail(email);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [user?.email]);
 
   console.log(myservices);
 

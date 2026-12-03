@@ -1,79 +1,122 @@
-import React from 'react'
-import { Link } from 'react-router'
-import tlogo from '../assets/tlogo.jpeg'
+import React from 'react';
+import { Link } from 'react-router';
+import './Footer.css';
+
+const PawMark = () => (
+  <svg viewBox="0 0 64 64" aria-hidden="true" className="pm-footer__paw-mark">
+    <path
+      d="M32 34.5c-7.7 0-16.2 8.1-14.5 15.7 1.3 5.5 7.2 6.4 14.5 3.6 7.3 2.8 13.2 1.9 14.5-3.6C48.2 42.6 39.7 34.5 32 34.5Z"
+      fill="currentColor"
+    />
+    <ellipse cx="13.5" cy="27" rx="6.5" ry="9" transform="rotate(-24 13.5 27)" fill="currentColor" />
+    <ellipse cx="27" cy="15.5" rx="6.2" ry="8.5" transform="rotate(-8 27 15.5)" fill="currentColor" />
+    <ellipse cx="42" cy="16.5" rx="6.2" ry="8.5" transform="rotate(10 42 16.5)" fill="currentColor" />
+    <ellipse cx="53" cy="29" rx="6.5" ry="9" transform="rotate(25 53 29)" fill="currentColor" />
+  </svg>
+);
+
+const SocialIcon = ({ type }) => {
+  if (type === 'x') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.63L5.38 22H2.25l7.25-8.29L1.8 2h6.4l4.43 6.96L18.9 2Zm-1.1 18h1.73L7.28 3.9H5.42L17.8 20Z" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  if (type === 'youtube') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.55 12 3.55 12 3.55s-7.55 0-9.4.53A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.53 9.4.53 9.4.53s7.55 0 9.4-.53a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.55 15.9V8.1L16.1 12l-6.55 3.9Z" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.25-1.5 1.55-1.5h1.65V3.6c-.8-.08-1.6-.12-2.4-.12-2.4 0-4.05 1.45-4.05 4.12v2.3H7.45V13h2.7v8h3.25Z" fill="currentColor" />
+    </svg>
+  );
+};
 
 const Footer = () => {
+  const year = new Date().getFullYear();
+
   return (
+    <footer className="pm-footer" aria-label="PawMart footer">
+      <div className="pm-footer__ambient pm-footer__ambient--one" />
+      <div className="pm-footer__ambient pm-footer__ambient--two" />
+      <div className="pm-footer__paw-watermark pm-footer__paw-watermark--one"><PawMark /></div>
+      <div className="pm-footer__paw-watermark pm-footer__paw-watermark--two"><PawMark /></div>
 
-    <div className=''>
-      <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content p-10">
-        <aside>
-          <svg
-            width="50"
-            height="50"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-            fillRule="evenodd"
-            clipRule="evenodd"
-            className="fill-current">
-            <path
-              d="M22.672 15.226l-2.432.811.841 2.515c.33 1.019-.209 2.127-1.23 2.456-1.15.325-2.148-.321-2.463-1.226l-.84-2.518-5.013 1.677.84 2.517c.391 1.203-.434 2.542-1.831 2.542-.88 0-1.601-.564-1.86-1.314l-.842-2.516-2.431.809c-1.135.328-2.145-.317-2.463-1.229-.329-1.018.211-2.127 1.231-2.456l2.432-.809-1.621-4.823-2.432.808c-1.355.384-2.558-.59-2.558-1.839 0-.817.509-1.582 1.327-1.846l2.433-.809-.842-2.515c-.33-1.02.211-2.129 1.232-2.458 1.02-.329 2.13.209 2.461 1.229l.842 2.515 5.011-1.677-.839-2.517c-.403-1.238.484-2.553 1.843-2.553.819 0 1.585.509 1.85 1.326l.841 2.517 2.431-.81c1.02-.33 2.131.211 2.461 1.229.332 1.018-.21 2.126-1.23 2.456l-2.433.809 1.622 4.823 2.433-.809c1.242-.401 2.557.484 2.557 1.838 0 .819-.51 1.583-1.328 1.847m-8.992-6.428l-5.01 1.675 1.619 4.828 5.011-1.674-1.62-4.829z"></path>
-          </svg>
-          <div>
-            <Link to={'/'}>
-             <h2 className='text-2xl'>PawMart</h2>
+      <div className="pm-footer__container">
+        <div className="pm-footer__panel">
+          <section className="pm-footer__brand" aria-labelledby="pm-footer-brand-title">
+            <Link to="/" className="pm-footer__brand-link" aria-label="PawMart home">
+              <span className="pm-footer__brand-icon"><PawMark /></span>
+              <span className="pm-footer__brand-copy">
+                <span id="pm-footer-brand-title" className="pm-footer__brand-name">PawMart</span>
+                <span className="pm-footer__brand-tagline">PET CARE &amp; ADOPTION</span>
+              </span>
             </Link>
-            <br />
-            PawMart connects local pet owners <br />and buyers for adoption and <br /> pet care products.
-          </div>
-        </aside>
-        <nav className=''>
-          <div>
-            <h6 className="footer-title text-[20px]">Social</h6>
-          <div className="grid grid-flow-col gap-4">
-            <a href="https://x.com/settings/account" target='_blank' rel='noreferrer'>
-              <img className='w-8 h-7 rounded-full object-cover' src={tlogo} alt="" />
-            </a>
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current">
-                <path
-                  d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
-              </svg>
-            </a>
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current">
-                <path
-                  d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
-              </svg>
-            </a>
-          </div>
-          </div>
-          <div className='flex flex-col gap-2 mt-4 cursor-pointer text-[16px] ml-4'>
-            <li><Link to={"/"}>Home</Link></li>
-            <li><Link to={'/contact'}>contact</Link></li>
-            <li><Link to={'/privacy'}>Privacy</Link></li>
-          </div>
-        </nav>
-      </footer>
-      <footer className="footer bg-black sm:footer-horizontal footer-center text-gray-300 border-t-1 p-4">
-        <aside>
-          <p>Copyright © {new Date().getFullYear()} - All right reserved by PawMart </p>
-        </aside>
-      </footer>
-    </div>
 
+            <p className="pm-footer__description">
+              PawMart connects local pet owners and buyers for adoption and pet care products.
+              A happier, healthier life for every paw starts here.
+            </p>
 
-  )
-}
+            <div className="pm-footer__promise">
+              <span className="pm-footer__promise-dot" />
+              A little more care for every companion
+            </div>
+          </section>
 
-export default Footer
+          <nav className="pm-footer__navigation" aria-label="Footer navigation">
+            <p className="pm-footer__eyebrow">Explore PawMart</p>
+            <h3 className="pm-footer__column-title">Quick links</h3>
+            <ul className="pm-footer__link-list">
+              <li><Link to="/">Home <span aria-hidden="true">↗</span></Link></li>
+              <li><Link to="/contact">Contact <span aria-hidden="true">↗</span></Link></li>
+              <li><Link to="/privacy">Privacy <span aria-hidden="true">↗</span></Link></li>
+            </ul>
+          </nav>
+
+          <section className="pm-footer__social" aria-labelledby="pm-footer-social-title">
+            <p className="pm-footer__eyebrow">Stay connected</p>
+            <h3 id="pm-footer-social-title" className="pm-footer__column-title">Follow our journey</h3>
+            <p className="pm-footer__social-copy">
+              Pet stories, helpful moments and a community that cares.
+            </p>
+            <div className="pm-footer__social-links">
+              <a
+                className="pm-footer__social-link"
+                href="https://x.com/settings/account"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="PawMart on X"
+              >
+                <SocialIcon type="x" />
+              </a>
+              <span className="pm-footer__social-link pm-footer__social-link--inactive" aria-label="YouTube">
+                <SocialIcon type="youtube" />
+              </span>
+              <span className="pm-footer__social-link pm-footer__social-link--inactive" aria-label="Facebook">
+                <SocialIcon type="facebook" />
+              </span>
+            </div>
+            <span className="pm-footer__social-note">Follow us for more pawsitive updates</span>
+          </section>
+        </div>
+
+        <div className="pm-footer__bottom">
+          <span className="pm-footer__copyright">
+            Copyright © {year} <span className="pm-footer__copyright-dot">·</span> All rights reserved by PawMart
+          </span>
+          <span className="pm-footer__bottom-note"><PawMark /> Made for pets, powered by care</span>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

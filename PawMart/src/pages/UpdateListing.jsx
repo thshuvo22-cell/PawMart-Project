@@ -1,5 +1,5 @@
 import React, {  useContext, useEffect, useState } from 'react'
-import { AuthContext } from '../Provider/AuthProvider'
+import { AuthContext } from '../Provider/AuthContext'
 import { useNavigate, useParams } from 'react-router';
 import axios from 'axios';
 

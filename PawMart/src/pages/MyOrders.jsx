@@ -13,19 +13,32 @@ import {
 } from "react-icons/fa";
 const MyOrders = () => {
   const [myOrders, setMyOrders] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
+    let isActive = true;
+
     axios.get('https://pawmarkt.vercel.app/orders')
-      .then(res => {
-        setMyOrders(res.data);
-        setLoading(false);
+      .then((response) => {
+        if (isActive) {
+          setMyOrders(Array.isArray(response.data) ? response.data : []);
+        }
       })
-      .catch(err => {
-        console.log(err);
-        setLoading(false);
+      .catch((error) => {
+        if (isActive) {
+          console.error('Failed to load orders:', error);
+          setMyOrders([]);
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setLoading(false);
+        }
       });
+
+    return () => {
+      isActive = false;
+    };
   }, []);
 
   const handleDownloadPDF = () => {
