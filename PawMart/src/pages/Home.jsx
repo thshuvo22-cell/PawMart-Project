@@ -1,4 +1,5 @@
-import React from 'react'
+import React from 'react';
+import './Home.css';
 import Slider from '../compunents/Slider';
 import PopularSection from '../compunents/PopularSection';
 import ExpartSection from '../compunents/ExpartSection';
@@ -14,22 +15,21 @@ import CTA from '../compunents/CTA';
 
 const Home = () => {
   return (
-    <div>
-      <Slider></Slider>
-      <PopularSection></PopularSection>
-      <TipsSection></TipsSection>
-      <ExpartSection></ExpartSection>
-      <Features></Features>
-      <Services></Services>
-      <Categories></Categories>
-      <Highlights></Highlights>
-      <Testimonials></Testimonials>
-      <Newsletter></Newsletter>
-      <FAQ></FAQ>
-      <CTA></CTA>
-    </div>
-  )
-}
+    <main className="pm-home-page">
+      <Slider />
+      <PopularSection />
+      <TipsSection />
+      <ExpartSection />
+      <Features />
+      <Services />
+      <Categories />
+      <Highlights />
+      <Testimonials />
+      <Newsletter />
+      <FAQ />
+      <CTA />
+    </main>
+  );
+};
 
 export default Home;
-

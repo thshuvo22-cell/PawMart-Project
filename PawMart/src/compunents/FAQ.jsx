@@ -52,7 +52,7 @@ const FAQ = () => {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -left-40 top-8 h-80 w-80 rounded-full bg-emerald-500/[0.13] blur-[100px]" />
         <div className="absolute -right-36 bottom-0 h-96 w-96 rounded-full bg-lime-300/[0.09] blur-[110px]" />
-        <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-400/[0.055] blur-[100px]" />
+        <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/[0.055] blur-[100px]" />
         <FaPaw className="absolute left-[7%] top-[23%] rotate-[-22deg] text-7xl text-emerald-100/[0.035] sm:text-8xl" />
         <FaPaw className="absolute bottom-[14%] right-[8%] rotate-[18deg] text-8xl text-emerald-100/[0.035]" />
       </div>
@@ -69,7 +69,7 @@ const FAQ = () => {
             className="text-balance text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl"
           >
             Frequently Asked{' '}
-            <span className="bg-gradient-to-r from-emerald-200 via-lime-100 to-teal-200 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-emerald-200 via-green-200 to-emerald-300 bg-clip-text text-transparent">
               Questions
             </span>
           </h2>

@@ -1,0 +1,272 @@
+/* PawMart homepage: one continuous forest-glass canvas.
+   Each section remains visually distinct through content and glass cards,
+   not through a different full-width background band. */
+
+.pm-home-page {
+  --pm-home-dark: #102218;
+  --pm-home-dark-deep: #0d1c13;
+  --pm-home-dark-soft: #14291c;
+  --pm-home-light: #edf3e9;
+  --pm-home-light-soft: #f5f7f1;
+  --pm-home-accent: #b9d6ae;
+  --pm-home-accent-strong: #7eac72;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: clip;
+  color: #f1f6ed;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(91, 139, 78, .13), transparent 32%),
+    radial-gradient(ellipse at 88% 55%, rgba(76, 128, 79, .10), transparent 36%),
+    linear-gradient(155deg, #0d1c13 0%, #102319 48%, #0e1f15 100%);
+}
+
+/* Every homepage section sits on the same canvas. */
+.pm-home-page > section {
+  position: relative;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  margin-block: 0 !important;
+}
+
+/* Remove section-sized inline gradient panels used by a few older sections. */
+.pm-home-page > section > div[aria-hidden="true"][style*="background"] {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Exact root selectors for sections that define their own embedded styles. */
+.pm-home-page .pm-home-hero,
+.pm-home-page .pm-home-hero-slide,
+.pm-home-page .pm-discover-section,
+.pm-home-page .pm-why-section,
+.pm-home-page .pm-expert-section,
+.pm-home-page .pm-services-v2,
+.pm-home-page .pm-testimonials-section,
+.pm-home-page .pm-cta-section,
+.pm-home-page #faq {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Keep the photo shade inside the hero; only remove its separate green slab. */
+.pm-home-page .pm-home-hero-slide {
+  min-height: clamp(570px, 69vh, 720px) !important;
+  padding-top: clamp(58px, 6vw, 78px) !important;
+  padding-bottom: clamp(48px, 5vw, 66px) !important;
+}
+.pm-home-page .pm-home-hero-shade {
+  background:
+    linear-gradient(90deg, rgba(10, 24, 15, .91) 0%, rgba(14, 31, 20, .78) 46%, rgba(14, 31, 20, .46) 100%),
+    linear-gradient(0deg, rgba(8, 19, 12, .36), transparent 48%) !important;
+}
+.pm-home-page .pm-home-hero-bottom-glow {
+  background: rgba(126, 172, 114, .11) !important;
+  opacity: .55;
+}
+.pm-home-page .pm-home-hero-swiper .swiper-pagination {
+  bottom: 12px !important;
+}
+
+/* Consistent rhythm: the transition is made by spacing, not by hard colour lines. */
+.pm-home-page > section:not(.pm-home-hero) {
+  padding-top: clamp(48px, 5.1vw, 68px) !important;
+  padding-bottom: clamp(48px, 5.1vw, 68px) !important;
+}
+.pm-home-page .pm-discover-section {
+  padding-top: clamp(38px, 4.2vw, 56px) !important;
+}
+
+/* One shared emerald ambient language; avoid blue/teal/purple side glows. */
+.pm-home-page .pm-services-v2__ambient,
+.pm-home-page .pm-expert-ambient,
+.pm-home-page .pm-why-glow {
+  background: rgba(91, 147, 84, .13) !important;
+}
+.pm-home-page .pm-services-v2__ambient--right {
+  background: rgba(112, 157, 91, .12) !important;
+}
+.pm-home-page .pm-discover-orb {
+  border-color: rgba(190, 218, 177, .075) !important;
+  box-shadow: 0 0 90px rgba(109, 153, 94, .055) !important;
+}
+
+/* Shared forest-glass card surface across service, expert and testimonial areas. */
+.pm-home-page .pm-testimonial-card {
+  color: #eef5e9 !important;
+  border: 1px solid color-mix(in srgb, var(--testimonial-accent, #b9d6ae) 43%, rgba(190, 220, 181, .19)) !important;
+  background: linear-gradient(145deg, rgba(205, 229, 196, .095), rgba(25, 55, 36, .43) 58%, rgba(195, 221, 184, .055)) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .18), 0 0 32px var(--testimonial-glow, rgba(86, 190, 124, .16)), inset 0 1px 0 rgba(238, 250, 232, .11) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(130%) !important;
+  backdrop-filter: blur(24px) saturate(130%) !important;
+}
+
+/* A single emerald accent replaces section-specific colour coding. */
+.pm-home-page .pm-services-v2__ambient--right,
+.pm-home-page .pm-categories-ambient,
+.pm-home-page .pm-highlights-ambient {
+  background-color: rgba(105, 157, 91, .12) !important;
+}
+.pm-home-page .pm-expert-eyebrow,
+.pm-home-page .pm-expert-verified,
+.pm-home-page .pm-expert-divider,
+.pm-home-page .pm-expert-divider svg {
+  color: #b9d6ae !important;
+  border-color: rgba(185, 214, 174, .25) !important;
+}
+.pm-home-page .pm-expert-eyebrow {
+  background: rgba(112, 155, 99, .14) !important;
+}
+.pm-home-page .pm-expert-divider span {
+  background: #91b982 !important;
+}
+
+/* Light mode: the same one-canvas layout, with warm cream glass. */
+html[data-theme="light"] .pm-home-page,
+:root[data-theme="light"] .pm-home-page {
+  color: #20382a;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(160, 193, 148, .16), transparent 32%),
+    radial-gradient(ellipse at 88% 55%, rgba(177, 205, 166, .13), transparent 36%),
+    linear-gradient(155deg, #edf3e9 0%, #e8f0e5 48%, #f5f7f1 100%) !important;
+}
+html[data-theme="light"] .pm-home-page > section,
+:root[data-theme="light"] .pm-home-page > section {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .pm-home-page > section > div[aria-hidden="true"][style*="background"],
+:root[data-theme="light"] .pm-home-page > section > div[aria-hidden="true"][style*="background"] {
+  background: transparent !important;
+  background-image: none !important;
+}
+html[data-theme="light"] .pm-home-page .pm-home-hero,
+html[data-theme="light"] .pm-home-page .pm-home-hero-slide,
+html[data-theme="light"] .pm-home-page .pm-discover-section,
+html[data-theme="light"] .pm-home-page .pm-why-section,
+html[data-theme="light"] .pm-home-page .pm-expert-section,
+html[data-theme="light"] .pm-home-page .pm-services-v2,
+html[data-theme="light"] .pm-home-page .pm-testimonials-section,
+html[data-theme="light"] .pm-home-page .pm-cta-section,
+html[data-theme="light"] .pm-home-page #faq {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html[data-theme="light"] .pm-home-page .pm-home-hero-shade {
+  background: linear-gradient(90deg, rgba(239, 245, 235, .76) 0%, rgba(239, 245, 235, .48) 48%, rgba(239, 245, 235, .18) 100%) !important;
+}
+html[data-theme="light"] .pm-home-page .pm-home-hero-bottom-glow {
+  background: rgba(110, 158, 98, .10) !important;
+}
+html[data-theme="light"] .pm-home-page .pm-testimonial-card {
+  color: #294433 !important;
+  border-color: color-mix(in srgb, var(--testimonial-accent, #b9d6ae) 34%, rgba(71, 119, 77, .18)) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.86), rgba(229, 239, 224, .72)) !important;
+  box-shadow: 0 16px 42px rgba(49, 88, 53, .09), 0 0 25px var(--testimonial-glow, rgba(86, 190, 124, .10)), inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+html[data-theme="light"] .pm-home-page .pm-expert-eyebrow {
+  color: #2e6940 !important;
+  background: rgba(255,255,255,.72) !important;
+  border-color: rgba(75, 125, 77, .20) !important;
+}
+html[data-theme="light"] .pm-home-page .pm-expert-divider,
+html[data-theme="light"] .pm-home-page .pm-expert-divider svg {
+  color: #3f7c4b !important;
+}
+html[data-theme="light"] .pm-home-page .pm-expert-divider span {
+  background: #83a978 !important;
+}
+
+@media (max-width: 760px) {
+  .pm-home-page .pm-home-hero-slide {
+    min-height: 0 !important;
+    padding-top: 54px !important;
+    padding-bottom: 48px !important;
+  }
+  .pm-home-page > section:not(.pm-home-hero) {
+    padding-top: 46px !important;
+    padding-bottom: 46px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-home-page *,
+  .pm-home-page *::before,
+  .pm-home-page *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+/* Per-card accent glows: a controlled emerald / sage / champagne / seafoam palette.
+   This intentionally restores the individual glow without changing the shared forest canvas. */
+.pm-home-page .pm-why-card {
+  border-color: color-mix(in srgb, var(--why-accent) 42%, rgba(236,245,230,.17));
+  box-shadow:
+    0 22px 55px rgba(0,0,0,.20),
+    0 0 30px color-mix(in srgb, var(--why-accent) 24%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.15);
+}
+.pm-home-page .pm-service-card {
+  box-shadow:
+    0 18px 48px rgba(0,0,0,.18),
+    0 0 30px var(--card-glow),
+    inset 0 1px 0 rgba(255,255,255,.17);
+}
+.pm-home-page .pm-testimonial-card {
+  border-color: color-mix(in srgb, var(--testimonial-accent, #b9d6ae) 43%, rgba(190,220,181,.19)) !important;
+  box-shadow:
+    0 18px 48px rgba(0,0,0,.18),
+    0 0 32px var(--testimonial-glow, rgba(86,190,124,.16)),
+    inset 0 1px 0 rgba(238,250,232,.11) !important;
+}
+
+html[data-theme="light"] .pm-home-page .pm-why-section .pm-why-card {
+  border-color: color-mix(in srgb, var(--why-accent) 48%, rgba(56,95,64,.17)) !important;
+  box-shadow:
+    0 18px 42px rgba(43,74,48,.09),
+    0 0 28px color-mix(in srgb, var(--why-accent) 27%, transparent),
+    inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] .pm-home-page .pm-services-v2 .pm-service-card {
+  border-color: color-mix(in srgb, var(--card-accent) 42%, rgba(58,94,65,.16)) !important;
+  box-shadow:
+    0 17px 42px rgba(39,72,46,.09),
+    0 0 28px var(--card-glow),
+    inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] .pm-home-page .pm-testimonial-card {
+  border-color: color-mix(in srgb, var(--testimonial-accent, #5c9461) 38%, rgba(71,119,77,.18)) !important;
+  box-shadow:
+    0 16px 42px rgba(49,88,53,.09),
+    0 0 26px var(--testimonial-glow, rgba(86,190,124,.10)),
+    inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+
+html[data-theme="light"] .pm-home-page .pm-services-v2 .pm-service-card--mint {
+  --card-accent: #2d8753 !important;
+  --card-glow: rgba(60, 182, 111, .24) !important;
+}
+html[data-theme="light"] .pm-home-page .pm-services-v2 .pm-service-card--sage {
+  --card-accent: #648b3f !important;
+  --card-glow: rgba(151, 197, 91, .23) !important;
+}
+html[data-theme="light"] .pm-home-page .pm-services-v2 .pm-service-card--seafoam {
+  --card-accent: #348b6a !important;
+  --card-glow: rgba(91, 184, 140, .23) !important;
+}
+html[data-theme="light"] .pm-home-page .pm-services-v2 .pm-service-card--amber {
+  --card-accent: #94651d !important;
+  --card-glow: rgba(218, 165, 63, .25) !important;
+}

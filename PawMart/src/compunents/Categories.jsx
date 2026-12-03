@@ -6,39 +6,39 @@ const categoriesData = [
     icon: FaDog,
     title: 'Dogs',
     subtitle: 'Everything for your best friend',
-    accent: '#8BE0B1',
-    glow: 'rgba(75, 222, 145, 0.20)',
+    accent: '#8FE4B8',
+    glow: 'rgba(56, 218, 133, 0.31)',
     number: '01',
   },
   {
     icon: FaCat,
     title: 'Cats',
     subtitle: 'Thoughtful care for curious cats',
-    accent: '#91D9E8',
-    glow: 'rgba(83, 194, 226, 0.20)',
+    accent: '#C6E7A7',
+    glow: 'rgba(151, 211, 102, 0.30)',
     number: '02',
   },
   {
     icon: FaCarrot,
     title: 'Food',
     subtitle: 'Good nutrition, happier companions',
-    accent: '#F2C77D',
-    glow: 'rgba(242, 181, 88, 0.19)',
+    accent: '#F2CC78',
+    glow: 'rgba(236, 183, 75, 0.32)',
     number: '03',
   },
   {
     icon: FaPaw,
     title: 'Accessories',
     subtitle: 'Little essentials for everyday joy',
-    accent: '#C7A8F5',
-    glow: 'rgba(176, 133, 238, 0.20)',
+    accent: '#A8DDC3',
+    glow: 'rgba(91, 195, 145, 0.30)',
     number: '04',
   },
 ];
 
 const Categories = () => {
   return (
-    <section className="pm-categories-section relative isolate overflow-hidden py-20 sm:py-24">
+    <section className="relative isolate overflow-hidden py-20 sm:py-24">
       {/* Soft ambient lighting behind the glass tiles */}
       <div
         aria-hidden="true"
@@ -48,7 +48,7 @@ const Categories = () => {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full blur-3xl"
-        style={{ background: 'rgba(93, 129, 177, 0.10)' }}
+        style={{ background: 'rgba(91, 195, 145, 0.13)' }}
       />
 
       <div className="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -62,7 +62,7 @@ const Categories = () => {
           </div>
 
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Explore by <span className="bg-gradient-to-r from-emerald-200 via-teal-200 to-cyan-200 bg-clip-text text-transparent">Category</span>
+            Explore by <span className="bg-gradient-to-r from-emerald-200 via-green-200 to-emerald-300 bg-clip-text text-transparent">Category</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
             Discover thoughtful essentials for every kind of companion, all in one place.
@@ -83,8 +83,10 @@ const Categories = () => {
                 key={category.title}
                 className="group relative isolate min-h-[230px] overflow-hidden rounded-[28px] border border-white/15 bg-white/[0.055] p-6 shadow-[0_18px_55px_rgba(0,0,0,0.18)] backdrop-blur-2xl transition-all duration-500 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.085] hover:shadow-[0_24px_65px_rgba(0,0,0,0.28)] sm:p-7"
                 style={{
-                  WebkitBackdropFilter: 'blur(24px)',
-                  boxShadow: `inset 0 1px 0 rgba(255,255,255,0.10), 0 18px 55px rgba(0,0,0,0.18), 0 0 34px ${category.glow}`,
+                  WebkitBackdropFilter: 'blur(24px) saturate(155%)',
+                  borderColor: `${category.accent}70`,
+                  background: `linear-gradient(145deg, ${category.glow.replace('0.31', '0.16').replace('0.30', '0.16').replace('0.32', '0.17')}, rgba(255,255,255,0.045) 52%, rgba(255,255,255,0.025))`,
+                  boxShadow: `inset 0 1px 0 rgba(255,255,255,0.15), 0 18px 55px rgba(0,0,0,0.18), 0 0 40px ${category.glow}`,
                 }}
               >
                 {/* Accent glow and decorative watermark */}
@@ -103,7 +105,7 @@ const Categories = () => {
 
                 <div className="relative flex items-start justify-between">
                   <div
-                    className="pm-category-icon flex h-[68px] w-[68px] items-center justify-center rounded-[22px] border text-[27px] shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_28px_rgba(0,0,0,0.20)] transition-all duration-500 group-hover:scale-110 group-hover:rotate-3"
+                    className="flex h-[68px] w-[68px] items-center justify-center rounded-[22px] border text-[27px] shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_28px_rgba(0,0,0,0.20)] transition-all duration-500 group-hover:scale-110 group-hover:rotate-3"
                     style={{
                       color: category.accent,
                       borderColor: `${category.accent}55`,

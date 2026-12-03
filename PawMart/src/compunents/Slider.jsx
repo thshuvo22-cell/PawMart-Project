@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { FaPaw } from 'react-icons/fa';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 
@@ -128,7 +129,7 @@ const Slider = () => {
                     />
                     <div className="pm-home-hero-photo-gradient" />
                     <div className="pm-home-hero-photo-caption">
-                      <span className="pm-home-hero-caption-icon" aria-hidden="true">🐾</span>
+                      <span className="pm-home-hero-caption-icon" aria-hidden="true"><FaPaw /></span>
                       <span>
                         <strong>{slide.imageLabel}</strong>
                         <small>{slide.note}</small>
@@ -141,7 +142,7 @@ const Slider = () => {
                     <span><strong>Care that connects</strong><small>Pets, people & community</small></span>
                   </div>
                   <div className="pm-home-hero-float-card pm-home-hero-float-bottom">
-                    <span className="pm-home-hero-paw-mark">🐾</span>
+                    <span className="pm-home-hero-paw-mark"><FaPaw /></span>
                     <span><strong>Welcome home</strong><small>Your pet journey starts here</small></span>
                   </div>
                 </div>
@@ -311,7 +312,7 @@ const Slider = () => {
         .pm-home-hero-photo { display: block; width: 100%; height: 440px; max-width: none; object-fit: cover; object-position: center; }
         .pm-home-hero-photo-gradient { position: absolute; inset: 30% 0 0; background: linear-gradient(180deg, transparent 0%, rgb(9 20 13 / 78%) 100%); }
         .pm-home-hero-photo-caption { position: absolute; right: 18px; bottom: 18px; left: 18px; display: flex; align-items: center; gap: 13px; padding: 15px 17px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 19px; color: #fff; background: rgb(245 248 240 / 13%); box-shadow: 0 10px 30px rgb(0 0 0 / 16%), inset 0 1px 0 rgb(255 255 255 / 18%); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
-        .pm-home-hero-caption-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 1px solid rgb(255 255 255 / 18%); border-radius: 14px; background: rgb(255 255 255 / 13%); font-size: 19px; }
+        .pm-home-hero-caption-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 1px solid rgb(185 214 174 / 24%); border-radius: 14px; background: rgb(119 164 105 / 16%); color: #c9e2bd; font-size: 17px; }
         .pm-home-hero-photo-caption strong,
         .pm-home-hero-photo-caption small,
         .pm-home-hero-float-card strong,
@@ -323,7 +324,7 @@ const Slider = () => {
         .pm-home-hero-float-top { top: 0; right: -3px; }
         .pm-home-hero-float-bottom { bottom: 0; left: -5px; }
         .pm-home-hero-float-icon,
-        .pm-home-hero-paw-mark { display: grid; width: 37px; height: 37px; flex: 0 0 37px; place-items: center; border: 1px solid rgb(255 255 255 / 16%); border-radius: 13px; background: rgb(255 255 255 / 12%); color: #d9e8cf; font-size: 20px; }
+        .pm-home-hero-paw-mark { display: grid; width: 37px; height: 37px; flex: 0 0 37px; place-items: center; border: 1px solid rgb(255 255 255 / 16%); border-radius: 13px; background: rgb(119 164 105 / 16%); color: #c9e2bd; font-size: 17px; }
         .pm-home-hero-paw-mark { font-size: 17px; }
         .pm-home-hero-float-card strong { font-size: 11px; font-weight: 800; }
         .pm-home-hero-float-card small { margin-top: 4px; color: rgb(241 246 236 / 69%); font-size: 9px; }

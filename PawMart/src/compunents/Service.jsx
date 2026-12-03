@@ -16,7 +16,7 @@ const servicesData = [
     desc: 'Daily walks to keep your pets healthy and happy.',
     number: '02',
     tag: 'ACTIVE LIFESTYLE',
-    accent: 'sky',
+    accent: 'sage',
   },
   {
     icon: <FaCat />,
@@ -24,7 +24,7 @@ const servicesData = [
     desc: 'Trusted pet sitting services while you are away.',
     number: '03',
     tag: 'LOVING SUPPORT',
-    accent: 'lavender',
+    accent: 'seafoam',
   },
   {
     icon: <FaCarrot />,
@@ -32,7 +32,7 @@ const servicesData = [
     desc: 'Healthy and balanced diet for your pets.',
     number: '04',
     tag: 'HEALTHY HABITS',
-    accent: 'gold',
+    accent: 'amber',
   },
 ];
 
@@ -139,7 +139,7 @@ const Services = () => {
           pointer-events: none;
         }
         .pm-services-v2__ambient--left { top: 34%; left: -170px; background: #4c9870; }
-        .pm-services-v2__ambient--right { right: -160px; bottom: 5%; background: #5c8192; }
+        .pm-services-v2__ambient--right { right: -160px; bottom: 5%; background: #5c9870; }
         .pm-services-v2__inner { width: min(100%, 1240px); margin: 0 auto; }
         .pm-services-v2__header { max-width: 720px; margin: 0 auto 3rem; text-align: center; }
         .pm-services-v2__eyebrow {
@@ -197,8 +197,8 @@ const Services = () => {
         .pm-services-v2__divider span:last-child { transform: rotate(180deg); }
         .pm-services-v2__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 19px; }
         .pm-service-card {
-          --card-accent: #a8e7c0;
-          --card-glow: rgba(78, 211, 139, .20);
+          --card-accent: #91E7B8;
+          --card-glow: rgba(67, 220, 139, .29);
           position: relative;
           display: flex;
           min-height: 300px;
@@ -208,14 +208,30 @@ const Services = () => {
           border: 1px solid rgba(232, 244, 229, .17);
           border-radius: 25px;
           background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.035) 58%, rgba(255,255,255,.065));
-          box-shadow: 0 18px 48px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.17);
+          box-shadow: 0 18px 48px rgba(0,0,0,.18), 0 0 30px var(--card-glow), inset 0 1px 0 rgba(255,255,255,.17);
           -webkit-backdrop-filter: blur(25px) saturate(145%);
           backdrop-filter: blur(25px) saturate(145%);
           transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease;
         }
-        .pm-service-card--sky { --card-accent: #a9dcf0; --card-glow: rgba(93, 190, 226, .19); }
-        .pm-service-card--lavender { --card-accent: #d0b9f4; --card-glow: rgba(170, 128, 225, .18); }
-        .pm-service-card--gold { --card-accent: #f0d59a; --card-glow: rgba(226, 181, 91, .17); }
+        .pm-service-card--sage { --card-accent: #C8E6A8; --card-glow: rgba(160, 216, 105, .28); }
+        .pm-service-card--seafoam { --card-accent: #A9DEC7; --card-glow: rgba(103, 205, 158, .28); }
+        .pm-service-card--amber { --card-accent: #F2D087; --card-glow: rgba(236, 188, 83, .30); }
+        .pm-service-card::after {
+          position: absolute;
+          z-index: 0;
+          top: -62px;
+          right: -58px;
+          width: 190px;
+          height: 190px;
+          border-radius: 50%;
+          background: var(--card-glow);
+          filter: blur(42px);
+          opacity: .72;
+          content: "";
+          pointer-events: none;
+          transition: opacity .3s ease, transform .4s ease;
+        }
+        .pm-service-card:hover::after { opacity: 1; transform: scale(1.14); }
         .pm-service-card::before {
           position: absolute;
           top: -1px;
@@ -229,13 +245,13 @@ const Services = () => {
           transform: translateY(-8px);
           border-color: color-mix(in srgb, var(--card-accent) 52%, rgba(255,255,255,.2));
           background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.055) 58%, rgba(255,255,255,.09));
-          box-shadow: 0 25px 60px rgba(0,0,0,.25), 0 0 34px var(--card-glow), inset 0 1px 0 rgba(255,255,255,.2);
+          box-shadow: 0 25px 60px rgba(0,0,0,.25), 0 0 48px var(--card-glow), inset 0 1px 0 rgba(255,255,255,.2);
         }
         .pm-service-card__top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .pm-service-card__tag { color: rgba(229,239,225,.7); font-size: 8px; font-weight: 850; letter-spacing: .15em; }
         .pm-service-card__number { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid color-mix(in srgb, var(--card-accent) 40%, transparent); border-radius: 12px; color: var(--card-accent); background: color-mix(in srgb, var(--card-accent) 11%, transparent); font-size: 11px; font-weight: 850; }
         .pm-service-card__icon-wrap { position: relative; display: grid; width: 76px; height: 76px; place-items: center; margin: 23px 0 21px; }
-        .pm-service-card__icon { position: relative; z-index: 1; display: grid; width: 68px; height: 68px; place-items: center; border: 1px solid color-mix(in srgb, var(--card-accent) 52%, transparent); border-radius: 21px; color: var(--card-accent); background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 24%, transparent), rgba(255,255,255,.045)); box-shadow: 0 0 28px var(--card-glow), inset 0 1px 0 rgba(255,255,255,.2); font-size: 25px; transition: transform .3s ease; }
+        .pm-service-card__icon { position: relative; z-index: 1; display: grid; width: 68px; height: 68px; place-items: center; border: 1px solid color-mix(in srgb, var(--card-accent) 52%, transparent); border-radius: 21px; color: var(--card-accent); background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 24%, transparent), rgba(255,255,255,.045)); box-shadow: 0 0 34px var(--card-glow), inset 0 1px 0 rgba(255,255,255,.2); filter: drop-shadow(0 0 7px var(--card-glow)); font-size: 25px; transition: transform .3s ease; }
         .pm-service-card:hover .pm-service-card__icon { transform: translateY(-3px) rotate(-5deg); }
         .pm-service-card__icon-glow { position: absolute; inset: 6px; border-radius: 50%; background: var(--card-glow); filter: blur(17px); }
         .pm-service-card__copy { position: relative; z-index: 1; }

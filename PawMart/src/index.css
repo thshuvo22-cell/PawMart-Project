@@ -2020,3 +2020,58 @@ html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [s
 html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [style*="#C7A8F5"] {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 0 26px rgba(100, 161, 96, .14) !important;
 }
+
+
+/* =========================================
+   PAWMART PAGE CANVAS — MATCH FOREST GLASS NAVBAR
+   Fixes the cool charcoal canvas showing around
+   the green glass navbar. Keeps both themes separate.
+========================================= */
+
+/* Dark Mode: use the same deep forest family as the navbar and CTA. */
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  background-color: #102117 !important;
+}
+
+html[data-theme="dark"] body,
+body[data-theme="dark"] {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(86, 145, 91, 0.16), transparent 34rem),
+    radial-gradient(ellipse at 92% 42%, rgba(40, 105, 67, 0.14), transparent 36rem),
+    linear-gradient(145deg, #0d1d14 0%, #14291d 52%, #0e2117 100%) !important;
+  color: #edf5ec;
+}
+
+/* Keep the app root transparent so the page canvas remains continuous. */
+html[data-theme="dark"] #root,
+body[data-theme="dark"] #root {
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+/* Bright Mode: warm cream canvas remains separate from the dark palette. */
+html[data-theme="light"],
+body[data-theme="light"] {
+  background-color: #eef4eb !important;
+}
+
+html[data-theme="light"] body,
+body[data-theme="light"] {
+  background:
+    radial-gradient(ellipse at 8% 7%, rgba(164, 204, 155, 0.20), transparent 34rem),
+    radial-gradient(ellipse at 92% 36%, rgba(175, 214, 190, 0.18), transparent 35rem),
+    linear-gradient(145deg, #f4f7f0 0%, #eaf1e7 52%, #f5f7f2 100%) !important;
+  color: #24382b;
+}
+
+html[data-theme="light"] #root,
+body[data-theme="light"] #root {
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+/* Navbar outer wrapper must stay transparent; the inner bar provides the glass. */
+.pm-navbar-wrap {
+  background: transparent !important;
+}

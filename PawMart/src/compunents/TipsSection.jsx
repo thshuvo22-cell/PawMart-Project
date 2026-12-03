@@ -15,7 +15,7 @@ const adoptionBenefits = [
     title: 'Save a Life',
     description:
       'By adopting a pet from PawMart, you give an animal a second chance at life and a loving home.',
-    accent: 'rose',
+    accent: 'mint',
     detail: 'A second chance, a forever bond',
   },
   {
@@ -42,7 +42,7 @@ const adoptionBenefits = [
     title: 'Lifetime Guidance',
     description:
       'PawMart provides guidance and support for pet care, making sure you and your new pet enjoy a happy, healthy life together.',
-    accent: 'blue',
+    accent: 'seafoam',
     detail: 'Support beyond adoption day',
   },
 ];
@@ -145,7 +145,7 @@ const TipsSection = () => {
           right: -250px;
           bottom: -12%;
           background: #8b9972;
-          opacity: .16;
+          opacity: .34;
         }
 
         .pm-why-grid-pattern {
@@ -257,6 +257,7 @@ const TipsSection = () => {
             rgb(224 238 216 / 4%);
           box-shadow:
             0 22px 55px rgb(0 0 0 / 20%),
+            0 0 30px color-mix(in srgb, var(--why-accent) 24%, transparent),
             inset 0 1px 0 rgb(255 255 255 / 15%);
           backdrop-filter: blur(24px);
           -webkit-backdrop-filter: blur(24px);
@@ -264,14 +265,14 @@ const TipsSection = () => {
           isolation: isolate;
         }
 
-        .pm-why-card-rose { --why-accent: #efc2b9; }
-        .pm-why-card-sage { --why-accent: #c5d9b7; }
-        .pm-why-card-gold { --why-accent: #e9d2a0; }
-        .pm-why-card-blue { --why-accent: #b8d3d0; }
+        .pm-why-card-mint { --why-accent: #92E7B9; }
+        .pm-why-card-sage { --why-accent: #C8E6A8; }
+        .pm-why-card-gold { --why-accent: #F2D087; }
+        .pm-why-card-seafoam { --why-accent: #A9DEC7; }
 
         .pm-why-card::before {
           position: absolute;
-          z-index: -1;
+          z-index: 0;
           top: -90px;
           right: -75px;
           width: 190px;
@@ -279,8 +280,8 @@ const TipsSection = () => {
           border-radius: 50%;
           background: var(--why-accent);
           content: '';
-          opacity: .095;
-          filter: blur(34px);
+          opacity: .21;
+          filter: blur(42px);
           transition: opacity .35s ease, transform .45s ease;
         }
 
@@ -290,7 +291,7 @@ const TipsSection = () => {
           background:
             linear-gradient(145deg, rgb(255 255 255 / 14%), rgb(255 255 255 / 6%) 54%, rgb(255 255 255 / 8%)),
             rgb(224 238 216 / 5%);
-          box-shadow: 0 30px 65px rgb(0 0 0 / 27%), inset 0 1px 0 rgb(255 255 255 / 19%);
+          box-shadow: 0 30px 65px rgb(0 0 0 / 27%), 0 0 42px color-mix(in srgb, var(--why-accent) 30%, transparent), inset 0 1px 0 rgb(255 255 255 / 19%);
         }
 
         .pm-why-card:hover::before {
@@ -334,7 +335,7 @@ const TipsSection = () => {
           border-radius: 17px;
           background: linear-gradient(145deg, color-mix(in srgb, var(--why-accent) 19%, transparent), rgb(255 255 255 / 5%));
           color: var(--why-accent);
-          box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%), 0 8px 25px rgb(0 0 0 / 12%);
+          box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 8px 25px rgb(0 0 0 / 12%), 0 0 24px color-mix(in srgb, var(--why-accent) 25%, transparent);
           font-size: 21px;
         }
 
