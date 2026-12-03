@@ -203,3 +203,26 @@ html[data-theme="light"] .pm-about-cta-panel .pm-about-eyebrow { color: #315e3d;
 @media (prefers-reduced-motion: reduce) {
   .pm-about-page *, .pm-about-page *::before, .pm-about-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Light-mode contrast correction for gradient title copy and secondary actions. */
+html[data-theme="light"] .pm-about-hero h1 span,
+html[data-theme="light"] .pm-about-section-heading h2 span,
+html[data-theme="light"] .pm-about-cta-panel h2 span {
+  color: #1f6b3b !important; -webkit-text-fill-color: #1f6b3b !important;
+  background: none !important; background-image: none !important;
+  background-clip: border-box !important; -webkit-background-clip: border-box !important;
+  text-shadow: none !important; opacity: 1 !important;
+}
+html[data-theme="light"] .pm-about-button-secondary {
+  color: #245b36 !important; background: rgb(255 255 255 / 90%) !important;
+  border-color: rgb(56 113 69 / 22%) !important; box-shadow: 0 10px 25px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] .pm-about-button-secondary svg { color: #287747 !important; }
+html[data-theme="light"] .pm-about-trust-line,
+html[data-theme="light"] .pm-about-trust-line span { color: #496b50 !important; }
+html[data-theme="light"] .pm-about-card-kicker,
+html[data-theme="light"] .pm-about-principle-number,
+html[data-theme="light"] .pm-about-journey-number { color: #287747 !important; }
+html[data-theme="light"] .pm-about-journey-card h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-about-journey-card p { color: #536e59 !important; }

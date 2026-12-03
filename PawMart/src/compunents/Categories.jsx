@@ -38,7 +38,7 @@ const categoriesData = [
 
 const Categories = () => {
   return (
-    <section className="relative isolate overflow-hidden py-20 sm:py-24">
+    <section className="pm-categories-section relative isolate overflow-hidden py-20 sm:py-24">
       {/* Soft ambient lighting behind the glass tiles */}
       <div
         aria-hidden="true"
@@ -103,7 +103,7 @@ const Categories = () => {
 
                 <div className="relative flex items-start justify-between">
                   <div
-                    className="flex h-[68px] w-[68px] items-center justify-center rounded-[22px] border text-[27px] shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_28px_rgba(0,0,0,0.20)] transition-all duration-500 group-hover:scale-110 group-hover:rotate-3"
+                    className="pm-category-icon flex h-[68px] w-[68px] items-center justify-center rounded-[22px] border text-[27px] shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_28px_rgba(0,0,0,0.20)] transition-all duration-500 group-hover:scale-110 group-hover:rotate-3"
                     style={{
                       color: category.accent,
                       borderColor: `${category.accent}55`,

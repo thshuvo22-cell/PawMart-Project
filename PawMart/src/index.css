@@ -508,3 +508,1515 @@ html[data-theme="light"] .pm-nav-dropdown { background: rgb(247 249 243 / 96%); 
 @media (prefers-reduced-motion: reduce) {
   .pm-glass-card, .pm-glass-button, .pm-nav-link, .pm-icon-button, .pm-login-button, .pm-dashboard-button { transition: none !important; }
 }
+
+
+/* =========================================================
+   PAWMART 2.0 — BRIGHT / LIGHT MODE POLISH
+   Appended safely: Dark theme rules above remain unchanged.
+   These overrides activate only when html[data-theme="light"]
+   is set by the existing theme switcher.
+========================================================= */
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --pm-forest-950: #f4f7f0;
+  --pm-forest-900: #edf3e9;
+  --pm-forest-800: #e3ece1;
+  --pm-forest-700: #d6e4d5;
+  --pm-sage-500: #60856b;
+  --pm-sage-300: #a9c7aa;
+  --pm-cream-100: #fbfcf8;
+  --pm-glass-fill: rgb(255 255 255 / 68%);
+  --pm-glass-fill-strong: rgb(255 255 255 / 86%);
+  --pm-glass-border: rgb(52 86 58 / 15%);
+  --pm-glass-highlight: rgb(255 255 255 / 92%);
+  --pm-glass-shadow: 0 18px 50px rgb(37 67 44 / 10%);
+  --pm-glass-blur: 22px;
+}
+
+html[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse at 8% 3%, rgb(157 198 151 / 13%), transparent 31rem),
+    radial-gradient(ellipse at 92% 36%, rgb(174 210 188 / 12%), transparent 34rem),
+    #f2f5ee;
+  color: #24382b;
+}
+
+html[data-theme="light"] .pm-glass,
+html[data-theme="light"] .pm-glass-strong {
+  background: linear-gradient(145deg, rgb(255 255 255 / 84%), rgb(255 255 255 / 62%));
+  border-color: rgb(53 91 61 / 15%);
+  color: #263b2d;
+  box-shadow: 0 15px 42px rgb(41 72 47 / 9%), inset 0 1px 0 rgb(255 255 255 / 95%);
+}
+
+html[data-theme="light"] .pm-glass-card,
+html[data-theme="light"] .pm-card {
+  background: linear-gradient(145deg, rgb(255 255 255 / 91%), rgb(248 251 246 / 76%));
+  border-color: rgb(54 91 62 / 15%);
+  color: #263b2d;
+  box-shadow: 0 16px 42px rgb(38 69 45 / 9%), inset 0 1px 0 rgb(255 255 255 / 95%);
+}
+
+html[data-theme="light"] .pm-glass-card:hover,
+html[data-theme="light"] .pm-card:hover {
+  border-color: rgb(49 132 78 / 28%);
+  box-shadow: 0 23px 52px rgb(38 69 45 / 13%), inset 0 1px 0 rgb(255 255 255 / 98%);
+}
+
+html[data-theme="light"] .pm-glass-button,
+html[data-theme="light"] .pm-button-primary {
+  color: #fff;
+  border-color: rgb(31 100 55 / 20%);
+  background: linear-gradient(135deg, #287747, #4c9560);
+  box-shadow: 0 10px 24px rgb(39 115 65 / 18%), inset 0 1px 0 rgb(255 255 255 / 28%);
+}
+
+html[data-theme="light"] .pm-input {
+  color: #24382b;
+  border-color: rgb(52 86 58 / 18%);
+  background: rgb(255 255 255 / 82%);
+}
+
+html[data-theme="light"] .pm-input::placeholder {
+  color: #718276;
+  opacity: 1;
+}
+
+html[data-theme="light"] .pm-input:focus {
+  border-color: #6eaa7a;
+  box-shadow: 0 0 0 3px rgb(81 156 99 / 15%);
+}
+
+/* NAVBAR: retain the floating glass bar, improve light-mode contrast. */
+html[data-theme="light"] .pm-navbar-glass {
+  color: #20382a;
+  border-color: rgb(53 91 61 / 17%);
+  background: linear-gradient(110deg, rgb(255 255 255 / 91%), rgb(237 245 235 / 84%));
+  box-shadow: 0 14px 38px rgb(43 73 48 / 11%), inset 0 1px 0 #fff;
+}
+
+html[data-theme="light"] .pm-nav-link { color: #294332; }
+html[data-theme="light"] .pm-nav-link:hover,
+html[data-theme="light"] .pm-nav-link.is-active { color: #1e6438; background: rgb(76 151 91 / 10%); border-color: rgb(62 128 75 / 17%); }
+html[data-theme="light"] .pm-nav-dropdown,
+html[data-theme="light"] .pm-mobile-panel { color: #294332; background: rgb(250 252 247 / 97%); border-color: rgb(53 91 61 / 17%); }
+html[data-theme="light"] .pm-mobile-link { color: #294332; }
+html[data-theme="light"] .pm-icon-button { color: #2b5739; background: rgb(255 255 255 / 78%); border-color: rgb(53 91 61 / 18%); }
+html[data-theme="light"] .pm-dashboard-button,
+html[data-theme="light"] .pm-login-button { color: #fff; background: linear-gradient(135deg, #287747, #4b9560); border-color: rgb(31 100 55 / 20%); }
+html[data-theme="light"] .pm-logout-button { color: #8c3832; background: rgb(255 239 235 / 88%); border-color: rgb(176 74 65 / 22%); }
+
+/* HOMEPAGE HERO / SLIDER */
+html[data-theme="light"] .pm-home-hero {
+  background: linear-gradient(135deg, #edf4e9 0%, #e5efe4 52%, #f2f6ef 100%);
+}
+html[data-theme="light"] .pm-home-hero-shade {
+  background: linear-gradient(90deg, rgb(244 248 240 / 97%) 0%, rgb(241 247 238 / 92%) 43%, rgb(235 244 234 / 45%) 100%);
+}
+html[data-theme="light"] .pm-home-hero-grid { opacity: .12; background-image: linear-gradient(rgb(50 91 59 / 10%) 1px, transparent 1px), linear-gradient(90deg, rgb(50 91 59 / 10%) 1px, transparent 1px); }
+html[data-theme="light"] .pm-home-hero-eyebrow,
+html[data-theme="light"] .pm-home-hero-kicker,
+html[data-theme="light"] .pm-home-hero-trust-row { color: #41654a; }
+html[data-theme="light"] .pm-home-hero-title,
+html[data-theme="light"] .pm-home-hero h1 { color: #20382a; text-shadow: none; }
+html[data-theme="light"] .pm-home-hero-description { color: #536c58; }
+html[data-theme="light"] .pm-home-hero-eyebrow { border-color: rgb(50 118 68 / 20%); background: rgb(255 255 255 / 64%); box-shadow: 0 8px 22px rgb(39 78 46 / 7%); }
+html[data-theme="light"] .pm-home-hero-primary { color: #fff; background: linear-gradient(135deg, #287747, #4f9862); border-color: rgb(35 112 57 / 22%); }
+html[data-theme="light"] .pm-home-hero-secondary { color: #285239; background: rgb(255 255 255 / 73%); border-color: rgb(55 103 64 / 20%); box-shadow: 0 8px 22px rgb(37 73 44 / 8%); }
+html[data-theme="light"] .pm-home-hero-photo-frame { border-color: rgb(255 255 255 / 82%); box-shadow: 0 25px 65px rgb(42 73 48 / 19%); }
+html[data-theme="light"] .pm-home-hero-float-card { color: #294332; background: rgb(255 255 255 / 84%); border-color: rgb(57 98 65 / 18%); box-shadow: 0 16px 38px rgb(34 71 42 / 14%); }
+html[data-theme="light"] .pm-home-hero-float-card small { color: #627666; }
+html[data-theme="light"] .pm-home-hero-photo-caption { color: #fff; }
+html[data-theme="light"] .pm-home-hero-photo-caption small { color: rgb(255 255 255 / 83%); }
+html[data-theme="light"] .pm-home-hero-swiper .swiper-button-prev,
+html[data-theme="light"] .pm-home-hero-swiper .swiper-button-next { color: #2a5c3a; background: rgb(255 255 255 / 82%); border-color: rgb(53 91 61 / 18%); }
+html[data-theme="light"] .pm-home-hero-swiper .swiper-pagination-bullet { background: #4c8658; }
+
+/* HOMEPAGE: POPULAR SERVICES / DISCOVERY */
+html[data-theme="light"] .pm-discover-section {
+  color: #263b2d;
+  background: radial-gradient(ellipse at 12% 6%, rgb(148 193 147 / 20%), transparent 32rem), radial-gradient(ellipse at 88% 70%, rgb(171 207 186 / 16%), transparent 34rem), linear-gradient(145deg, #f1f5ed, #eaf2e8 55%, #f5f7f1);
+}
+html[data-theme="light"] .pm-discover-heading h2 { color: #20382a; }
+html[data-theme="light"] .pm-discover-heading h2 span { color: #39814f; }
+html[data-theme="light"] .pm-discover-heading p,
+html[data-theme="light"] .pm-discover-results-bar p,
+html[data-theme="light"] .pm-discover-results-note { color: #637567; }
+html[data-theme="light"] .pm-discover-eyebrow { color: #39764b; background: rgb(255 255 255 / 72%); border-color: rgb(58 117 72 / 18%); }
+html[data-theme="light"] .pm-discover-filter-shell,
+html[data-theme="light"] .pm-discover-card,
+html[data-theme="light"] .pm-discover-empty,
+html[data-theme="light"] .pm-discover-skeleton { background: linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(248 251 246 / 79%)); border-color: rgb(57 93 64 / 15%); box-shadow: 0 16px 38px rgb(38 70 44 / 9%), inset 0 1px 0 #fff; }
+html[data-theme="light"] .pm-discover-filter-intro strong,
+html[data-theme="light"] .pm-discover-card-title-row h3,
+html[data-theme="light"] .pm-discover-empty h3 { color: #253d2c; }
+html[data-theme="light"] .pm-discover-filter-intro small,
+html[data-theme="light"] .pm-discover-field > span,
+html[data-theme="light"] .pm-discover-card-overline,
+html[data-theme="light"] .pm-discover-location,
+html[data-theme="light"] .pm-discover-empty p { color: #687b6d; }
+html[data-theme="light"] .pm-discover-field select { color: #263d2d; background: rgb(255 255 255 / 90%); border-color: rgb(57 93 64 / 20%); }
+html[data-theme="light"] .pm-discover-field select option { color: #263d2d; background: #fff; }
+html[data-theme="light"] .pm-discover-category-pill,
+html[data-theme="light"] .pm-discover-image-index { color: #275239; background: rgb(255 255 255 / 88%); border-color: rgb(255 255 255 / 90%); }
+html[data-theme="light"] .pm-discover-price { color: #315c3d; }
+html[data-theme="light"] .pm-discover-details-link,
+html[data-theme="light"] .pm-discover-view-all,
+html[data-theme="light"] .pm-discover-clear { color: #28663d; background: rgb(83 153 98 / 9%); border-color: rgb(56 122 71 / 21%); }
+html[data-theme="light"] .pm-discover-details-link:hover,
+html[data-theme="light"] .pm-discover-view-all:hover,
+html[data-theme="light"] .pm-discover-clear:hover { background: rgb(83 153 98 / 16%); }
+
+/* HOMEPAGE: WHY ADOPT */
+html[data-theme="light"] .pm-why-section {
+  color: #253b2c;
+  background: radial-gradient(ellipse at 14% 8%, rgb(157 204 155 / 23%), transparent 32rem), radial-gradient(ellipse at 88% 90%, rgb(186 216 195 / 20%), transparent 30rem), linear-gradient(145deg, #f0f5ed, #e8f0e6 55%, #f4f7f0);
+}
+html[data-theme="light"] .pm-why-heading h2,
+html[data-theme="light"] .pm-why-title { color: #20382a; }
+html[data-theme="light"] .pm-why-heading h2 span { color: #408653; }
+html[data-theme="light"] .pm-why-heading > p,
+html[data-theme="light"] .pm-why-footnote { color: #637768; }
+html[data-theme="light"] .pm-why-eyebrow { color: #36754a; background: rgb(255 255 255 / 76%); border-color: rgb(58 117 72 / 18%); }
+html[data-theme="light"] .pm-why-card { background: linear-gradient(145deg, rgb(255 255 255 / 91%), rgb(247 251 245 / 76%)); border-color: rgb(56 95 64 / 17%); box-shadow: 0 18px 42px rgb(43 74 48 / 9%), inset 0 1px 0 #fff; }
+html[data-theme="light"] .pm-why-card-copy h3 { color: #243b2c; }
+html[data-theme="light"] .pm-why-card-copy p { color: #586e5e; }
+html[data-theme="light"] .pm-why-number { color: #426a4b; background: rgb(255 255 255 / 84%); border-color: rgb(57 111 69 / 19%); }
+html[data-theme="light"] .pm-why-card-footer { color: #54715a; }
+html[data-theme="light"] .pm-why-card-shine { opacity: .3; }
+
+/* HOMEPAGE: EXPERTS — card surfaces use DaisyUI theme tokens already. */
+html[data-theme="light"] section:has(h2 span):has(article img[alt*="Pet Health"]) article,
+html[data-theme="light"] section:has(h2 span):has(article img[alt*="Pet Training"]) article {
+  border-color: rgb(52 91 61 / 15%);
+  box-shadow: 0 18px 46px rgb(42 73 48 / 10%);
+}
+
+/* HOMEPAGE: FEATURES — the background is an inline style, so override it explicitly. */
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) > div[style*="#101a15"] {
+  background: radial-gradient(ellipse at 12% 18%, rgb(157 202 151 / 22%), transparent 38%), radial-gradient(ellipse at 88% 82%, rgb(163 203 188 / 18%), transparent 36%), linear-gradient(135deg, #eff5eb, #e6efe4 52%, #f4f7f0) !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) h2,
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) h3 { color: #20382a !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) p,
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) .text-emerald-50\/65 { color: #5d7362 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) article { background: linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(248 251 246 / 78%)) !important; border-color: rgb(53 94 62 / 16%) !important; box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) article span[class*="text-white"] { color: #617767 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) .text-emerald-100\/55 { color: #5a805f !important; }
+
+/* HOMEPAGE: SERVICES */
+html[data-theme="light"] .pm-services-v2 {
+  color: #263c2d;
+  background: radial-gradient(ellipse at 12% 8%, rgb(157 202 151 / 20%), transparent 32rem), radial-gradient(ellipse at 90% 75%, rgb(169 207 188 / 17%), transparent 30rem), linear-gradient(145deg, #eff5eb, #e7f0e5 55%, #f4f7f0);
+}
+html[data-theme="light"] .pm-services-v2__eyebrow { color: #36764a; background: rgb(255 255 255 / 82%); border-color: rgb(58 117 72 / 18%); }
+html[data-theme="light"] .pm-services-v2__header h2,
+html[data-theme="light"] .pm-service-card__copy h3 { color: #20382a; }
+html[data-theme="light"] .pm-services-v2__header h2 span { color: #3f8753; }
+html[data-theme="light"] .pm-services-v2__header p,
+html[data-theme="light"] .pm-service-card__copy p { color: #5d7362; }
+html[data-theme="light"] .pm-service-card { background: linear-gradient(145deg, rgb(255 255 255 / 93%), rgb(246 250 244 / 79%)); border-color: rgb(58 94 65 / 16%); box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff; }
+html[data-theme="light"] .pm-service-card--sky { --card-accent: #257c9f; }
+html[data-theme="light"] .pm-service-card--lavender { --card-accent: #79549a; }
+html[data-theme="light"] .pm-service-card--gold { --card-accent: #94651d; }
+html[data-theme="light"] .pm-service-card__tag { color: #637768; }
+html[data-theme="light"] .pm-service-card__arrow { color: var(--card-accent); background: rgb(255 255 255 / 83%); border-color: rgb(56 94 64 / 17%); }
+
+/* HOMEPAGE: CATEGORIES */
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) h2 { color: #20382a !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) h2 span { color: #438b57 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) p { color: #5e7563 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article { background: linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(247 251 245 / 76%)) !important; border-color: rgb(57 94 64 / 16%) !important; box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article .text-white,
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [class*="text-white/"] { color: #344e3a !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [class*="text-emerald-100"] { color: #33794a !important; }
+
+/* HOMEPAGE: PLATFORM HIGHLIGHTS — inline background needs an explicit override. */
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) > div[style*="#101a15"] {
+  background: radial-gradient(ellipse at 8% 22%, rgb(157 202 151 / 20%), transparent 38%), radial-gradient(ellipse at 92% 78%, rgb(169 207 188 / 17%), transparent 36%), linear-gradient(135deg, #eff5eb, #e7f0e5 52%, #f4f7f0) !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) h2,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) h3 { color: #20382a !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) p { color: #5d7362 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article { background: linear-gradient(145deg, rgb(255 255 255 / 93%), rgb(247 251 245 / 79%)) !important; border-color: rgb(56 94 64 / 16%) !important; box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article .text-white\/55,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article .text-white\/25,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article .text-white\/40 { color: #657b69 !important; }
+
+/* HOMEPAGE: TESTIMONIALS */
+html[data-theme="light"] section:has(article.pm-glass-card) article.pm-glass-card {
+  color: #263b2d;
+  background: linear-gradient(145deg, rgb(255 255 255 / 93%), rgb(247 251 245 / 79%));
+  border-color: rgb(56 94 64 / 16%);
+  box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff;
+}
+html[data-theme="light"] section:has(article.pm-glass-card) article p { color: #536a59; }
+html[data-theme="light"] section:has(article.pm-glass-card) article h3 { color: #243b2c; }
+html[data-theme="light"] section:has(article.pm-glass-card) article .text-white\/10 { background: rgb(63 138 83 / 5%); }
+
+/* HOMEPAGE: NEWSLETTER */
+html[data-theme="light"] section:has(#pawmart-newsletter-email) .pm-glass {
+  color: #263b2d;
+  background: linear-gradient(145deg, rgb(255 255 255 / 93%), rgb(242 249 241 / 82%)) !important;
+  border-color: rgb(56 94 64 / 16%);
+  box-shadow: 0 20px 48px rgb(39 72 46 / 10%), inset 0 1px 0 #fff;
+}
+html[data-theme="light"] section:has(#pawmart-newsletter-email) h2,
+html[data-theme="light"] section:has(#pawmart-newsletter-email) h3 { color: #20382a !important; }
+html[data-theme="light"] section:has(#pawmart-newsletter-email) p { color: #5c7361 !important; }
+html[data-theme="light"] section:has(#pawmart-newsletter-email) input { color: #243a2c !important; background: rgb(255 255 255 / 90%) !important; border-color: rgb(56 94 64 / 19%) !important; }
+html[data-theme="light"] section:has(#pawmart-newsletter-email) input::placeholder { color: #788a7b !important; }
+
+/* HOMEPAGE: FAQ */
+html[data-theme="light"] #faq h2 { color: #20382a !important; }
+html[data-theme="light"] #faq h2 span { color: #438b57 !important; }
+html[data-theme="light"] #faq p { color: #5d7362 !important; }
+html[data-theme="light"] #faq article { color: #263b2d; background: linear-gradient(145deg, rgb(255 255 255 / 93%), rgb(247 251 245 / 80%)) !important; border-color: rgb(56 94 64 / 16%) !important; box-shadow: 0 12px 32px rgb(39 72 46 / 8%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] #faq article button > span:nth-child(2) { color: #263b2d !important; }
+html[data-theme="light"] #faq article button > span:first-child { color: #38794a !important; background: rgb(63 138 83 / 9%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] #faq article button > span:last-child { color: #397b4d !important; background: rgb(63 138 83 / 8%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] #faq article p { color: #5b7160 !important; }
+
+/* HOMEPAGE: FINAL CTA */
+html[data-theme="light"] .pm-cta-section { background: radial-gradient(ellipse at 15% 20%, rgb(157 202 151 / 21%), transparent 34rem), linear-gradient(145deg, #eef4ea, #e6efe4 60%, #f3f7ef); }
+html[data-theme="light"] .pm-cta-panel { color: #263b2d; background: linear-gradient(140deg, rgb(255 255 255 / 90%), rgb(242 249 241 / 80%)); border-color: rgb(56 94 64 / 17%); box-shadow: 0 22px 52px rgb(39 72 46 / 10%), inset 0 1px 0 #fff; }
+html[data-theme="light"] .pm-cta-title { color: #20382a; }
+html[data-theme="light"] .pm-cta-description,
+html[data-theme="light"] .pm-cta-footnote { color: #5c7361; }
+html[data-theme="light"] .pm-cta-eyebrow,
+html[data-theme="light"] .pm-cta-glass-chip { color: #36774a; background: rgb(255 255 255 / 80%); border-color: rgb(58 117 72 / 18%); }
+html[data-theme="light"] .pm-cta-secondary-link { color: #2b6640; background: rgb(255 255 255 / 82%); border-color: rgb(56 113 69 / 20%); }
+
+/* BLOG */
+html[data-theme="light"] .paw-blog-page {
+  --blog-ink: #22382a;
+  --blog-muted: #5e7463;
+  --blog-soft: #718575;
+  --blog-mint: #347e4b;
+  --blog-green: #32945a;
+  color: #253a2c;
+  background: radial-gradient(ellipse at 12% 10%, rgb(157 202 151 / 21%), transparent 34rem), radial-gradient(ellipse at 88% 30%, rgb(174 211 189 / 16%), transparent 32rem), linear-gradient(145deg, #f0f5ec, #e7f0e6 48%, #f4f7f0);
+}
+html[data-theme="light"] .paw-blog-header h1,
+html[data-theme="light"] .paw-blog-featured-content h2,
+html[data-theme="light"] .paw-blog-section-heading h2,
+html[data-theme="light"] .paw-blog-card-content h3,
+html[data-theme="light"] .paw-blog-empty h2,
+html[data-theme="light"] .paw-blog-single-result h3 { color: #20382a; }
+html[data-theme="light"] .paw-blog-header h1 span,
+html[data-theme="light"] .paw-blog-overline,
+html[data-theme="light"] .paw-blog-section-kicker { color: #3a8750; text-shadow: none; }
+html[data-theme="light"] .paw-blog-header > p,
+html[data-theme="light"] .paw-blog-featured-excerpt,
+html[data-theme="light"] .paw-blog-section-heading > p,
+html[data-theme="light"] .paw-blog-card-content > p,
+html[data-theme="light"] .paw-blog-empty p,
+html[data-theme="light"] .paw-blog-single-result p { color: #5e7463; }
+html[data-theme="light"] .paw-blog-eyebrow,
+html[data-theme="light"] .paw-blog-featured-badge,
+html[data-theme="light"] .paw-blog-topic { color: #39794b; background: rgb(255 255 255 / 78%); border-color: rgb(58 117 72 / 19%); box-shadow: 0 7px 22px rgb(48 85 54 / 7%); }
+html[data-theme="light"] .paw-blog-search { color: #38784a; background: rgb(255 255 255 / 83%); border-color: rgb(56 94 64 / 17%); box-shadow: 0 12px 32px rgb(39 72 46 / 8%); }
+html[data-theme="light"] .paw-blog-search input { color: #263b2d; }
+html[data-theme="light"] .paw-blog-search input::placeholder { color: #7a8b7d; }
+html[data-theme="light"] .paw-blog-result-count,
+html[data-theme="light"] .paw-blog-date { color: #687d6b; }
+html[data-theme="light"] .paw-blog-featured,
+html[data-theme="light"] .paw-blog-card,
+html[data-theme="light"] .paw-blog-empty,
+html[data-theme="light"] .paw-blog-single-result { background: linear-gradient(145deg, rgb(255 255 255 / 91%), rgb(247 251 245 / 78%)); border-color: rgb(56 94 64 / 16%); box-shadow: 0 18px 46px rgb(39 72 46 / 9%), inset 0 1px 0 #fff; }
+html[data-theme="light"] .paw-blog-featured-bottom,
+html[data-theme="light"] .paw-blog-card-footer { color: #397b4c; }
+html[data-theme="light"] .paw-blog-card-arrow,
+html[data-theme="light"] .paw-blog-empty-icon,
+html[data-theme="light"] .paw-blog-single-icon { color: #397b4c; background: rgb(68 145 85 / 9%); border-color: rgb(56 113 69 / 18%); }
+html[data-theme="light"] .paw-blog-empty button { color: #2e7043; background: rgb(70 150 91 / 10%); border-color: rgb(56 113 69 / 22%); }
+html[data-theme="light"] .paw-blog-bottom-caption { color: #617864; }
+
+/* ABOUT PAGE — add contrast for the few elements intentionally retained as dark glass. */
+html[data-theme="light"] .pm-about-floating-note,
+html[data-theme="light"] .pm-about-floating-photo { color: #f3faf2; }
+html[data-theme="light"] .pm-about-floating-note { background: rgb(33 74 47 / 88%); }
+html[data-theme="light"] .pm-about-floating-photo { background: rgb(33 74 47 / 88%); }
+html[data-theme="light"] .pm-about-image-caption { color: #fff; }
+
+/* CONTACT: global tokens and shared glass components provide the light style. */
+html[data-theme="light"] main:has(.pm-glass-button) .pm-glass-card { background: linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(247 251 245 / 80%)); border-color: rgb(56 94 64 / 16%); box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff; }
+html[data-theme="light"] main:has(.pm-glass-button) .pm-glass { color: #2d6f43; }
+
+/* FOOTER */
+html[data-theme="light"] .pm-footer {
+  --pm-footer-text: #243a2c;
+  --pm-footer-muted: #5f7564;
+  --pm-footer-border: rgb(54 91 62 / 16%);
+  color: #263b2d;
+  background: radial-gradient(circle at 14% 18%, rgb(155 197 148 / 20%), transparent 31%), radial-gradient(circle at 88% 76%, rgb(171 207 187 / 17%), transparent 30%), linear-gradient(145deg, #edf4e9, #e4eee3 52%, #f1f5ed);
+}
+html[data-theme="light"] .pm-footer__panel { background: linear-gradient(132deg, rgb(255 255 255 / 83%), rgb(255 255 255 / 62%)); border-color: rgb(54 91 62 / 16%); box-shadow: 0 22px 58px rgb(44 75 50 / 10%), inset 0 1px 0 #fff; }
+html[data-theme="light"] .pm-footer__brand-tagline,
+html[data-theme="light"] .pm-footer__eyebrow,
+html[data-theme="light"] .pm-footer__column-title { color: #315a3b; }
+html[data-theme="light"] .pm-footer__description,
+html[data-theme="light"] .pm-footer__social-copy,
+html[data-theme="light"] .pm-footer__social-note,
+html[data-theme="light"] .pm-footer__link-list a { color: #5f7564; }
+html[data-theme="light"] .pm-footer__promise { color: #356d45; background: rgb(66 144 83 / 9%); border-color: rgb(56 113 69 / 18%); }
+html[data-theme="light"] .pm-footer__social-link { color: #356d45; background: rgb(255 255 255 / 78%); border-color: rgb(56 94 64 / 18%); }
+html[data-theme="light"] .pm-footer__social-link--inactive { color: #607565; }
+html[data-theme="light"] .pm-footer__bottom { color: #5f7564; background: rgb(255 255 255 / 57%); border-color: rgb(54 91 62 / 14%); }
+html[data-theme="light"] .pm-footer__bottom-note { color: #46734f; }
+
+/* FORGOT PASSWORD */
+html[data-theme="light"] .paw-auth-page {
+  --paw-auth-ink: #20382a;
+  --paw-auth-muted: #637768;
+  --paw-auth-accent: #347c49;
+  color: #263b2d;
+  background: radial-gradient(ellipse at 14% 18%, rgb(153 199 151 / 23%), transparent 34%), radial-gradient(ellipse at 88% 82%, rgb(168 206 182 / 19%), transparent 32%), linear-gradient(135deg, #eef4ea, #e5eee4 48%, #f3f6ef);
+}
+html[data-theme="light"] .paw-forget-card { background: linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(246 250 244 / 80%)); border-color: rgb(53 91 61 / 17%); box-shadow: 0 24px 64px rgb(37 68 44 / 11%), inset 0 1px 0 #fff; }
+html[data-theme="light"] .paw-forget-card h2 { color: #20382a; }
+html[data-theme="light"] .paw-auth-card-copy,
+html[data-theme="light"] .paw-forget-story > p,
+html[data-theme="light"] .paw-forget-trust,
+html[data-theme="light"] .paw-forget-back,
+html[data-theme="light"] .paw-auth-safe-note { color: #607565; }
+html[data-theme="light"] .paw-auth-eyebrow,
+html[data-theme="light"] .paw-auth-card-kicker,
+html[data-theme="light"] .paw-forget-story h1 span,
+html[data-theme="light"] .paw-forget-back a { color: #347b49; }
+html[data-theme="light"] .paw-auth-form label { color: #344e3a; }
+html[data-theme="light"] .paw-auth-input-wrap { color: #347b49; background: rgb(255 255 255 / 85%); border-color: rgb(53 91 61 / 18%); }
+html[data-theme="light"] .paw-auth-input-wrap input { color: #263b2d; }
+html[data-theme="light"] .paw-auth-input-wrap input::placeholder { color: #7b8d7e; }
+html[data-theme="light"] .paw-auth-safe-note { border-color: rgb(54 91 62 / 14%); }
+html[data-theme="light"] .paw-auth-feedback.success { color: #24683a; background: rgb(73 169 94 / 10%); border-color: rgb(73 169 94 / 25%); }
+html[data-theme="light"] .paw-auth-feedback.error { color: #963d35; background: rgb(194 81 70 / 8%); border-color: rgb(194 81 70 / 22%); }
+
+/* ERROR / 404 PAGE */
+html[data-theme="light"] .paw-error-page { color: #243a2c; background: radial-gradient(ellipse at 15% 15%, rgb(153 199 151 / 22%), transparent 33%), radial-gradient(ellipse at 88% 84%, rgb(168 206 182 / 18%), transparent 32%), linear-gradient(135deg, #eef4ea, #e5eee4 52%, #f3f6ef); }
+html[data-theme="light"] .paw-error-card { color: #263b2d; background: linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(247 251 245 / 80%)); border-color: rgb(53 91 61 / 17%); box-shadow: 0 26px 70px rgb(37 68 44 / 11%), inset 0 1px 0 #fff; }
+html[data-theme="light"] .paw-error-art-wrap { background: radial-gradient(circle at 50% 48%, rgb(151 201 154 / 25%), transparent 55%), rgb(255 255 255 / 65%); border-color: rgb(53 91 61 / 15%); }
+html[data-theme="light"] .paw-error-code { color: rgb(53 112 69 / 13%); }
+html[data-theme="light"] .paw-error-eyebrow,
+html[data-theme="light"] .paw-error-footnote a { color: #347b49; }
+html[data-theme="light"] .paw-error-content h1 { color: #20382a; }
+html[data-theme="light"] .paw-error-content > p,
+html[data-theme="light"] .paw-error-footnote { color: #5f7564; }
+html[data-theme="light"] .paw-error-back { color: #315c3d; background: rgb(255 255 255 / 82%); border-color: rgb(53 91 61 / 18%); }
+html[data-theme="light"] .paw-error-footnote { border-color: rgb(54 91 62 / 15%); }
+
+/* PRIVACY AND SUPPORT — reinforce readable light-mode glass surfaces. */
+html[data-theme="light"] .pm-privacy-glass,
+html[data-theme="light"] .pm-privacy-hero-card,
+html[data-theme="light"] .pm-support-contact-card,
+html[data-theme="light"] .pm-support-guide-card,
+html[data-theme="light"] .pm-support-faq-item,
+html[data-theme="light"] .pm-support-form-card { background-color: rgb(255 255 255 / 76%); }
+html[data-theme="light"] .pm-privacy-page,
+html[data-theme="light"] .pm-support-page { color: #293d2f; }
+
+/* ACCESSIBILITY: clear focus ring in light mode. */
+html[data-theme="light"] :where(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid rgb(61 143 82 / 45%);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] *,
+  html[data-theme="light"] *::before,
+  html[data-theme="light"] *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* Additional light-mode contrast refinements for gradient headings and accent variants. */
+html[data-theme="light"] .pm-home-hero-copy h1 span {
+  background-image: linear-gradient(100deg, #2d7443 0%, #4b9860 55%, #2f8155 100%);
+}
+html[data-theme="light"] .pm-discover-heading h2 span,
+html[data-theme="light"] .pm-why-heading h2 span,
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) h2 span,
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) h2 span,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) h2 span,
+html[data-theme="light"] #faq h2 span {
+  background-image: linear-gradient(100deg, #2d7443, #4e9660, #2e7b50) !important;
+  -webkit-text-fill-color: transparent;
+}
+html[data-theme="light"] .pm-service-card--mint { --card-accent: #287a49; --card-glow: rgb(65 155 91 / 13%); }
+html[data-theme="light"] .pm-cta-title span {
+  background-image: linear-gradient(100deg, #2c7442 0%, #4a965e 52%, #327c4d 100%);
+}
+html[data-theme="light"] .pm-cta-secondary-link { color: #2d6840; border-color: rgb(56 113 69 / 22%); background: rgb(255 255 255 / 82%); }
+html[data-theme="light"] .pm-cta-glass-chip strong { color: #294332; }
+html[data-theme="light"] .pm-cta-glass-chip small { color: #607565; }
+html[data-theme="light"] .pm-cta-paw-core { color: #347b49; background: linear-gradient(145deg, rgb(255 255 255 / 90%), rgb(224 241 221 / 72%)); border-color: rgb(57 112 69 / 21%); }
+html[data-theme="light"] .pm-cta-paw-spark { color: #39784b; background: rgb(255 255 255 / 86%); border-color: rgb(57 112 69 / 18%); }
+
+/* =========================================================
+   PAWMART BRIGHT MODE — FINAL READABILITY & SURFACE PASS
+   This final layer fixes remaining hard-coded dark-theme
+   utility colours in the Homepage glass sections. It only
+   applies to light mode; dark-mode styles remain untouched.
+========================================================= */
+
+html[data-theme="light"] {
+  --pm-light-ink: #20382a;
+  --pm-light-body: #526b59;
+  --pm-light-muted: #667b6b;
+  --pm-light-accent: #287747;
+  --pm-light-accent-strong: #1f6339;
+  --pm-light-surface: rgb(255 255 255 / 88%);
+  --pm-light-surface-soft: rgb(255 255 255 / 72%);
+  --pm-light-line: rgb(49 91 58 / 17%);
+  --pm-light-shadow: 0 18px 44px rgb(36 70 43 / 10%);
+}
+
+html[data-theme="light"] body {
+  color: var(--pm-light-ink);
+  background:
+    radial-gradient(ellipse at 8% 7%, rgb(164 204 155 / 20%), transparent 34rem),
+    radial-gradient(ellipse at 92% 36%, rgb(175 214 190 / 18%), transparent 35rem),
+    linear-gradient(145deg, #f4f7f0 0%, #eaf1e7 52%, #f5f7f2 100%);
+}
+
+/* Hero and discovery: ensure body copy and small labels do not remain pale. */
+html[data-theme="light"] .pm-home-hero-kicker,
+html[data-theme="light"] .pm-home-hero-trust-row,
+html[data-theme="light"] .pm-discover-results-kicker,
+html[data-theme="light"] .pm-discover-card-overline,
+html[data-theme="light"] .pm-discover-filter-intro small {
+  color: #477151 !important;
+}
+
+html[data-theme="light"] .pm-home-hero-description,
+html[data-theme="light"] .pm-discover-heading p,
+html[data-theme="light"] .pm-discover-results-bar p,
+html[data-theme="light"] .pm-discover-results-note,
+html[data-theme="light"] .pm-discover-location,
+html[data-theme="light"] .pm-discover-filter-field > span {
+  color: #526b59 !important;
+}
+
+/* Why adopt: strengthen the card footer, number and accent copy. */
+html[data-theme="light"] .pm-why-card-copy h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-why-card-copy p { color: #526b59 !important; }
+html[data-theme="light"] .pm-why-card-footer,
+html[data-theme="light"] .pm-why-number { color: #39764a !important; }
+html[data-theme="light"] .pm-why-card { background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(246 250 244 / 84%)) !important; }
+
+/* Experts: keep photographic overlays dark by design; brighten only the glass profile bodies. */
+html[data-theme="light"] section:has(article img[alt*="Dr. Alisa Snow"]) article {
+  background: linear-gradient(145deg, rgb(255 255 255 / 96%), rgb(242 248 241 / 88%)) !important;
+  border-color: rgb(50 91 59 / 18%) !important;
+  box-shadow: 0 18px 46px rgb(35 69 43 / 11%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] section:has(article img[alt*="Dr. Alisa Snow"]) article h3 { color: #20382a !important; }
+html[data-theme="light"] section:has(article img[alt*="Dr. Alisa Snow"]) article .text-base-content { color: #20382a !important; }
+html[data-theme="light"] section:has(article img[alt*="Dr. Alisa Snow"]) article button { color: #fff !important; }
+
+/* Features — readable eyebrow, card copy, icons and numbering. */
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) > div[style*="#101a15"] {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgb(160 203 153 / 25%), transparent 39%),
+    radial-gradient(ellipse at 88% 82%, rgb(164 204 187 / 21%), transparent 37%),
+    linear-gradient(135deg, #edf4e9 0%, #e4eee2 54%, #f2f6ee 100%) !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) h2,
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) h3 { color: #20382a !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) p { color: #526b59 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) [class*="text-emerald-100"],
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) [class*="text-emerald-50"],
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) [class*="text-white"] { color: #526b59 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) article {
+  color: #20382a !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / 96%), rgb(246 250 244 / 87%)) !important;
+  border-color: rgb(48 91 58 / 18%) !important;
+  box-shadow: 0 17px 42px rgb(39 72 46 / 10%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) article > div:nth-of-type(3) > div:first-child {
+  color: #287747 !important;
+  background: linear-gradient(145deg, rgb(70 151 89 / 16%), rgb(93 169 121 / 7%)) !important;
+  border-color: rgb(49 121 69 / 23%) !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) article > div:nth-of-type(3) > span {
+  color: #4e6e55 !important;
+  background: rgb(235 244 232 / 92%) !important;
+  border-color: rgb(53 100 62 / 17%) !important;
+}
+
+/* Services: improve the eyebrow, icon surfaces and descriptive copy. */
+html[data-theme="light"] .pm-services-v2__eyebrow,
+html[data-theme="light"] .pm-services-v2__eyebrow-icon { color: #2f7445 !important; }
+html[data-theme="light"] .pm-service-card__copy h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-service-card__copy p { color: #526b59 !important; }
+html[data-theme="light"] .pm-service-card__tag { color: #607765 !important; }
+
+/* Categories — correct low-contrast white and pale-green text. */
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) h2,
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) h3 { color: #20382a !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) p { color: #526b59 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) [class*="text-emerald-100"],
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) [class*="text-emerald-300"],
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) [class*="text-white"] { color: #526b59 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article {
+  color: #20382a !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / 96%), rgb(246 250 244 / 86%)) !important;
+  border-color: rgb(48 91 58 / 18%) !important;
+  box-shadow: 0 17px 42px rgb(39 72 46 / 10%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article > div:nth-of-type(3) > div:first-child {
+  color: #287747 !important;
+  background: linear-gradient(145deg, rgb(74 153 94 / 17%), rgb(255 255 255 / 83%)) !important;
+  border-color: rgb(49 121 69 / 23%) !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article > div:nth-of-type(3) > span {
+  color: #4e6e55 !important;
+  background: rgb(235 244 232 / 92%) !important;
+  border-color: rgb(53 100 62 / 17%) !important;
+}
+
+/* Platform highlights — darken pastel inline statistic numbers and icons. */
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) > div[style*="#101a15"] {
+  background:
+    radial-gradient(ellipse at 8% 22%, rgb(157 202 151 / 23%), transparent 39%),
+    radial-gradient(ellipse at 92% 78%, rgb(169 207 188 / 20%), transparent 37%),
+    linear-gradient(135deg, #edf4e9 0%, #e5eee3 54%, #f3f6ef 100%) !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) h2,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) h3 { color: #20382a !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) p { color: #526b59 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) [class*="text-emerald-100"],
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) [class*="text-emerald-50"],
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) [class*="text-white"],
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) [class*="text-amber-200"] { color: #526b59 !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article {
+  color: #20382a !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / 96%), rgb(246 250 244 / 87%)) !important;
+  border-color: rgb(48 91 58 / 18%) !important;
+  box-shadow: 0 17px 42px rgb(39 72 46 / 10%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article [style*="text-shadow"] {
+  color: #2d7748 !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article > div:nth-of-type(4) > div:first-child {
+  color: #287747 !important;
+  background: linear-gradient(145deg, rgb(74 153 94 / 17%), rgb(255 255 255 / 83%)) !important;
+  border-color: rgb(49 121 69 / 23%) !important;
+}
+
+/* Testimonials — keep star ratings warm, but make their icon surfaces readable. */
+html[data-theme="light"] section:has(article.pm-glass-card) article.pm-glass-card {
+  color: #20382a !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / 96%), rgb(246 250 244 / 86%)) !important;
+  border-color: rgb(48 91 58 / 17%) !important;
+  box-shadow: 0 17px 42px rgb(39 72 46 / 10%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] section:has(article.pm-glass-card) article p { color: #526b59 !important; }
+html[data-theme="light"] section:has(article.pm-glass-card) article h3 { color: #20382a !important; }
+html[data-theme="light"] section:has(article.pm-glass-card) article .text-emerald-300 { color: #287747 !important; }
+html[data-theme="light"] section:has(article.pm-glass-card) article .text-amber-300 { color: #a86b12 !important; }
+html[data-theme="light"] section:has(article.pm-glass-card) article .border-amber-300\/20 { border-color: rgb(168 107 18 / 22%) !important; }
+
+/* Newsletter — all muted pale text must become dark enough on the white glass panel. */
+html[data-theme="light"] section:has(#pawmart-newsletter-email) .pm-glass {
+  color: #20382a !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / 96%), rgb(241 248 239 / 88%)) !important;
+  border-color: rgb(48 91 58 / 18%) !important;
+  box-shadow: 0 20px 48px rgb(39 72 46 / 10%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] section:has(#pawmart-newsletter-email) h2,
+html[data-theme="light"] section:has(#pawmart-newsletter-email) h3 { color: #20382a !important; }
+html[data-theme="light"] section:has(#pawmart-newsletter-email) p,
+html[data-theme="light"] section:has(#pawmart-newsletter-email) [class*="text-emerald-50"],
+html[data-theme="light"] section:has(#pawmart-newsletter-email) [class*="text-emerald-100"] { color: #526b59 !important; }
+html[data-theme="light"] section:has(#pawmart-newsletter-email) [class*="text-emerald-300"],
+html[data-theme="light"] section:has(#pawmart-newsletter-email) [class*="text-emerald-200"] { color: #2f7848 !important; }
+html[data-theme="light"] section:has(#pawmart-newsletter-email) input {
+  color: #20382a !important;
+  background: rgb(255 255 255 / 94%) !important;
+  border-color: rgb(48 91 58 / 20%) !important;
+}
+html[data-theme="light"] section:has(#pawmart-newsletter-email) input::placeholder { color: #7a8a7d !important; }
+html[data-theme="light"] section:has(#pawmart-newsletter-email) form button { color: #173523 !important; }
+
+/* FAQ — including the expanded state, question number and chevron. */
+html[data-theme="light"] #faq h2,
+html[data-theme="light"] #faq h3 { color: #20382a !important; }
+html[data-theme="light"] #faq > div p,
+html[data-theme="light"] #faq article p { color: #526b59 !important; }
+html[data-theme="light"] #faq [class*="text-emerald-100"],
+html[data-theme="light"] #faq [class*="text-emerald-200"],
+html[data-theme="light"] #faq [class*="text-emerald-50"],
+html[data-theme="light"] #faq article [class*="text-white"] { color: #39764a !important; }
+html[data-theme="light"] #faq article {
+  color: #20382a !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / 96%), rgb(246 250 244 / 86%)) !important;
+  border-color: rgb(48 91 58 / 18%) !important;
+  box-shadow: 0 13px 34px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] #faq article button { color: #20382a !important; }
+html[data-theme="light"] #faq article button > span:first-child,
+html[data-theme="light"] #faq article button > span:last-child { color: #287747 !important; }
+html[data-theme="light"] #faq article button > span:nth-child(2) { color: #20382a !important; }
+
+/* CTA — preserve the emerald call-to-action, raise contrast on its glass chips. */
+html[data-theme="light"] .pm-cta-panel { color: #20382a !important; }
+html[data-theme="light"] .pm-cta-title { color: #20382a !important; }
+html[data-theme="light"] .pm-cta-description,
+html[data-theme="light"] .pm-cta-footnote { color: #526b59 !important; }
+html[data-theme="light"] .pm-cta-eyebrow,
+html[data-theme="light"] .pm-cta-glass-chip { color: #2f7445 !important; }
+html[data-theme="light"] .pm-cta-glass-chip strong { color: #20382a !important; }
+html[data-theme="light"] .pm-cta-glass-chip small { color: #526b59 !important; }
+html[data-theme="light"] .pm-cta-chip-icon,
+html[data-theme="light"] .pm-cta-paw-spark { color: #287747 !important; }
+html[data-theme="light"] .pm-cta-secondary-link { color: #275f3a !important; }
+
+/* Light-mode form controls across public pages. */
+html[data-theme="light"] :where(input, textarea, select) {
+  color: #20382a;
+  background-color: rgb(255 255 255 / 90%);
+  border-color: rgb(48 91 58 / 20%);
+}
+html[data-theme="light"] :where(input, textarea, select)::placeholder { color: #7a8a7d; opacity: 1; }
+html[data-theme="light"] :where(input, textarea, select):focus { border-color: #438957; }
+
+/* Keep text placed directly over photographs legible in both themes. */
+html[data-theme="light"] .pm-home-hero-photo-caption,
+html[data-theme="light"] .pm-home-hero-photo-caption *,
+html[data-theme="light"] .pm-home-hero-photo-topline,
+html[data-theme="light"] .pm-home-hero-photo-topline *,
+html[data-theme="light"] section:has(article img[alt*="Dr. Alisa Snow"]) article .absolute.inset-0 ~ div,
+html[data-theme="light"] section:has(article img[alt*="Dr. Alisa Snow"]) article .absolute.inset-x-4 {
+  color: #fff !important;
+}
+
+/* Final section separation and gradient-heading contrast. */
+html[data-theme="light"] section:has(article img[alt*="Dr. Alisa Snow"]) {
+  background: radial-gradient(ellipse at 12% 12%, rgb(160 203 153 / 15%), transparent 34rem), linear-gradient(145deg, #f4f7f0, #eaf2e8 55%, #f5f7f2) !important;
+}
+html[data-theme="light"] section:has(article.pm-glass-card) {
+  background: radial-gradient(ellipse at 12% 14%, rgb(160 203 153 / 14%), transparent 34rem), radial-gradient(ellipse at 90% 82%, rgb(174 211 189 / 13%), transparent 33rem), linear-gradient(145deg, #f3f6ef, #eaf2e8 55%, #f5f7f2) !important;
+}
+html[data-theme="light"] section:has(#pawmart-newsletter-email) h2 span {
+  background-image: linear-gradient(100deg, #287747 0%, #4a8b52 52%, #2f7651 100%) !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme="light"] section:has(article.pm-glass-card) h2 span {
+  background-image: linear-gradient(100deg, #287747 0%, #3a8870 55%, #4c813d 100%) !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) > div[style*="#101a15"],
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) > div[style*="#101a15"] {
+  border-color: transparent !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) {
+  background: radial-gradient(ellipse at 10% 15%, rgb(160 203 153 / 12%), transparent 32rem), linear-gradient(145deg, #f4f7f0, #e9f1e7 58%, #f5f7f2) !important;
+}
+html[data-theme="light"] #faq {
+  background: radial-gradient(ellipse at 12% 10%, rgb(160 203 153 / 15%), transparent 34rem), radial-gradient(ellipse at 90% 86%, rgb(174 211 189 / 13%), transparent 32rem), linear-gradient(145deg, #f2f6ee, #e8f0e6 55%, #f5f7f2) !important;
+}
+html[data-theme="light"] section:has(#pawmart-newsletter-email) {
+  background: radial-gradient(ellipse at 10% 40%, rgb(160 203 153 / 13%), transparent 34rem), linear-gradient(145deg, #f4f7f0, #eaf2e8 60%, #f5f7f2) !important;
+}
+
+/* Small labels that were designed in pale emerald for the dark theme. */
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) > div h2 span,
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) > div h2 span,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) > div h2 span,
+html[data-theme="light"] #faq h2 span {
+  background-image: linear-gradient(100deg, #287747, #4a8d55, #2e7951) !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Keep content in public glass cards readable, without altering photo overlays. */
+html[data-theme="light"] .pm-discover-card-title-row h3,
+html[data-theme="light"] .pm-discover-card-content p,
+html[data-theme="light"] .pm-discover-filter-intro strong,
+html[data-theme="light"] .pm-service-card__copy h3,
+html[data-theme="light"] .pm-service-card__copy p,
+html[data-theme="light"] .pm-why-card-copy h3,
+html[data-theme="light"] .pm-why-card-copy p,
+html[data-theme="light"] .pm-about-page h1,
+html[data-theme="light"] .pm-about-page h2,
+html[data-theme="light"] .pm-about-page h3,
+html[data-theme="light"] .pm-support-page h1,
+html[data-theme="light"] .pm-support-page h2,
+html[data-theme="light"] .pm-privacy-page h1,
+html[data-theme="light"] .pm-privacy-page h2 {
+  color: #20382a !important;
+}
+html[data-theme="light"] .pm-discover-card-content p,
+html[data-theme="light"] .pm-about-page p,
+html[data-theme="light"] .pm-support-page p,
+html[data-theme="light"] .pm-privacy-page p {
+  color: #526b59 !important;
+}
+
+/* About page image captions are dark glass overlays and intentionally stay white. */
+html[data-theme="light"] .pm-about-floating-note,
+html[data-theme="light"] .pm-about-floating-photo,
+html[data-theme="light"] .pm-about-floating-note *,
+html[data-theme="light"] .pm-about-floating-photo * {
+  color: #f4fbf3 !important;
+}
+
+/* =========================================================
+   PAWMART — FINAL BRIGHT MODE READABILITY FIXES
+   Fixes gradient-text clipping, inline dark section backdrops,
+   and the Blog / Support / Privacy light-theme surfaces.
+   Dark mode remains unchanged.
+========================================================= */
+
+/* 1) Gradient headings: keep the gradient clipped to the glyphs.
+   Without the prefixed clip, some Chromium builds paint a solid
+   rectangular gradient behind transparent text. */
+html[data-theme="light"] [class~="bg-clip-text"][class~="text-transparent"] {
+  background-image: linear-gradient(100deg, #286d40 0%, #418b55 52%, #2f7950 100%) !important;
+  background-color: transparent !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+/* 2) Features section: target the first decorative div directly,
+   instead of matching its serialized inline color string. */
+html[data-theme="light"] section:has(article[class*="270px"]) {
+  color: #243b2c !important;
+  background: linear-gradient(145deg, #f0f5ed, #e7f0e6 55%, #f5f7f1) !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) > div[aria-hidden="true"]:first-child {
+  background: radial-gradient(ellipse at 12% 18%, rgb(157 202 151 / 24%), transparent 38%), radial-gradient(ellipse at 88% 82%, rgb(163 203 188 / 20%), transparent 36%), linear-gradient(135deg, #eff5eb, #e6efe4 52%, #f4f7f0) !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) h2,
+html[data-theme="light"] section:has(article[class*="270px"]) h3 {
+  color: #20382a !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) header > div {
+  color: #3c7049 !important;
+  background-color: rgb(255 255 255 / 78%) !important;
+  border-color: rgb(56 113 69 / 18%) !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) header > div svg {
+  color: #357c4b !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) header > p,
+html[data-theme="light"] section:has(article[class*="270px"]) article p {
+  color: #586f5e !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) article {
+  color: #263b2d !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(246 250 244 / 84%)) !important;
+  border-color: rgb(55 94 63 / 17%) !important;
+  box-shadow: 0 17px 42px rgb(39 72 46 / 10%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) article [class*="text-white"],
+html[data-theme="light"] section:has(article[class*="270px"]) article [class*="text-emerald-100"] {
+  color: #607565 !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) article .text-emerald-200 { color: #287747 !important; }
+html[data-theme="light"] section:has(article[class*="270px"]) article .text-rose-200 { color: #a84358 !important; }
+html[data-theme="light"] section:has(article[class*="270px"]) article .text-sky-200 { color: #286d91 !important; }
+
+/* 3) Platform highlights: light backdrop plus readable stat labels. */
+html[data-theme="light"] section:has(article[class*="285px"]) {
+  color: #243b2c !important;
+  background: linear-gradient(145deg, #f0f5ed, #e7f0e6 55%, #f5f7f1) !important;
+}
+html[data-theme="light"] section:has(article[class*="285px"]) > div[aria-hidden="true"]:first-child {
+  background: radial-gradient(ellipse at 8% 22%, rgb(157 202 151 / 23%), transparent 38%), radial-gradient(ellipse at 92% 78%, rgb(169 207 188 / 19%), transparent 36%), linear-gradient(135deg, #eff5eb, #e7f0e5 52%, #f4f7f0) !important;
+}
+html[data-theme="light"] section:has(article[class*="285px"]) h2,
+html[data-theme="light"] section:has(article[class*="285px"]) h3 {
+  color: #20382a !important;
+}
+html[data-theme="light"] section:has(article[class*="285px"]) header > div {
+  color: #3c7049 !important;
+  background: rgb(255 255 255 / 78%) !important;
+  border-color: rgb(56 113 69 / 18%) !important;
+}
+html[data-theme="light"] section:has(article[class*="285px"]) header > div svg { color: #357c4b !important; }
+html[data-theme="light"] section:has(article[class*="285px"]) header > p,
+html[data-theme="light"] section:has(article[class*="285px"]) article p { color: #586f5e !important; }
+html[data-theme="light"] section:has(article[class*="285px"]) article {
+  color: #263b2d !important;
+  background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(246 250 244 / 84%)) !important;
+  border-color: rgb(55 94 63 / 17%) !important;
+  box-shadow: 0 17px 42px rgb(39 72 46 / 10%), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] section:has(article[class*="285px"]) article [class*="text-white"] { color: #607565 !important; }
+html[data-theme="light"] section:has(article[class*="285px"]) article > .relative .flex > span:first-child {
+  color: #287747 !important;
+  -webkit-text-fill-color: #287747 !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] section:has(article[class*="285px"]) article > .mb-7 > div:first-child {
+  background: linear-gradient(145deg, rgb(65 145 87 / 10%), rgb(255 255 255 / 86%)) !important;
+  border-color: rgb(55 111 68 / 18%) !important;
+}
+
+/* 4) More menu and its Blog / Support / Privacy links. */
+html[data-theme="light"] .pm-nav-more-label {
+  color: #294332 !important;
+  opacity: 1;
+}
+html[data-theme="light"] .pm-nav-dropdown {
+  color: #294332 !important;
+  background: rgb(250 252 247 / 98%) !important;
+  border-color: rgb(53 91 61 / 18%) !important;
+  box-shadow: 0 18px 42px rgb(35 68 42 / 14%) !important;
+}
+html[data-theme="light"] .pm-nav-dropdown .pm-nav-link {
+  color: #294332 !important;
+}
+html[data-theme="light"] .pm-nav-dropdown .pm-nav-link:hover,
+html[data-theme="light"] .pm-nav-dropdown .pm-nav-link.is-active {
+  color: #1f6c3b !important;
+  background: rgb(69 145 86 / 11%) !important;
+}
+
+/* 5) Blog page — enforce light background and contrast across all content. */
+html[data-theme="light"] .paw-blog-page {
+  --blog-ink: #20382a !important;
+  --blog-muted: #5b7160 !important;
+  --blog-soft: #6c806f !important;
+  --blog-mint: #32794a !important;
+  --blog-green: #287747 !important;
+  color: #253a2c !important;
+  background: radial-gradient(ellipse at 12% 10%, rgb(157 202 151 / 21%), transparent 34rem), radial-gradient(ellipse at 88% 30%, rgb(174 211 189 / 17%), transparent 32rem), linear-gradient(145deg, #f0f5ec, #e7f0e6 48%, #f4f7f0) !important;
+}
+html[data-theme="light"] .paw-blog-header h1,
+html[data-theme="light"] .paw-blog-featured-content h2,
+html[data-theme="light"] .paw-blog-section-heading h2,
+html[data-theme="light"] .paw-blog-card-content h3,
+html[data-theme="light"] .paw-blog-empty h2,
+html[data-theme="light"] .paw-blog-single-result h3 { color: #20382a !important; }
+html[data-theme="light"] .paw-blog-header h1 span,
+html[data-theme="light"] .paw-blog-overline,
+html[data-theme="light"] .paw-blog-section-kicker { color: #347b49 !important; -webkit-text-fill-color: #347b49 !important; background: none !important; text-shadow: none !important; }
+html[data-theme="light"] .paw-blog-header > p,
+html[data-theme="light"] .paw-blog-featured-excerpt,
+html[data-theme="light"] .paw-blog-section-heading > p,
+html[data-theme="light"] .paw-blog-card-content > p,
+html[data-theme="light"] .paw-blog-empty p,
+html[data-theme="light"] .paw-blog-single-result p,
+html[data-theme="light"] .paw-blog-bottom-note p { color: #586f5e !important; }
+html[data-theme="light"] .paw-blog-eyebrow,
+html[data-theme="light"] .paw-blog-featured-badge,
+html[data-theme="light"] .paw-blog-topic { color: #347b49 !important; background: rgb(255 255 255 / 88%) !important; border-color: rgb(56 113 69 / 19%) !important; }
+html[data-theme="light"] .paw-blog-search { color: #347b49 !important; background: rgb(255 255 255 / 91%) !important; border-color: rgb(56 94 64 / 19%) !important; }
+html[data-theme="light"] .paw-blog-search input { color: #263b2d !important; background: transparent !important; }
+html[data-theme="light"] .paw-blog-search input::placeholder { color: #778a7b !important; }
+html[data-theme="light"] .paw-blog-result-count,
+html[data-theme="light"] .paw-blog-date { color: #627766 !important; }
+html[data-theme="light"] .paw-blog-featured,
+html[data-theme="light"] .paw-blog-card,
+html[data-theme="light"] .paw-blog-empty,
+html[data-theme="light"] .paw-blog-single-result { color: #263b2d !important; background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(247 251 245 / 84%)) !important; border-color: rgb(56 94 64 / 17%) !important; box-shadow: 0 18px 46px rgb(39 72 46 / 10%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .paw-blog-featured-bottom,
+html[data-theme="light"] .paw-blog-card-footer,
+html[data-theme="light"] .paw-blog-bottom-caption { color: #397b4c !important; }
+html[data-theme="light"] .paw-blog-card-arrow,
+html[data-theme="light"] .paw-blog-empty-icon,
+html[data-theme="light"] .paw-blog-single-icon { color: #347b49 !important; background: rgb(68 145 85 / 10%) !important; border-color: rgb(56 113 69 / 19%) !important; }
+html[data-theme="light"] .paw-blog-empty button { color: #286b40 !important; background: rgb(70 150 91 / 12%) !important; border-color: rgb(56 113 69 / 23%) !important; }
+
+/* 6) Support page — brighten the glass, deepen pale green accents. */
+html[data-theme="light"] .pm-support-page {
+  --support-ink: #263b2d !important;
+  --support-muted: #5c7161 !important;
+  --support-glass: rgb(255 255 255 / 78%) !important;
+  color: #263b2d !important;
+  background: radial-gradient(ellipse at 12% 12%, rgb(157 202 151 / 21%), transparent 34rem), radial-gradient(ellipse at 92% 45%, rgb(174 211 189 / 17%), transparent 35rem), linear-gradient(145deg, #f0f5ec, #e7f0e6 50%, #f4f7f0) !important;
+}
+html[data-theme="light"] .pm-support-hero h1,
+html[data-theme="light"] .pm-support-section-heading h2,
+html[data-theme="light"] .pm-support-form-intro h2,
+html[data-theme="light"] .pm-support-guide-aside h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-support-hero h1 span,
+html[data-theme="light"] .pm-support-section-heading h2 span { color: #347b49 !important; -webkit-text-fill-color: #347b49 !important; background: none !important; }
+html[data-theme="light"] .pm-support-hero-copy > p,
+html[data-theme="light"] .pm-support-section-heading p,
+html[data-theme="light"] .pm-support-form-intro > p,
+html[data-theme="light"] .pm-support-guide-aside p,
+html[data-theme="light"] .pm-support-guide-copy p { color: #5c7161 !important; }
+html[data-theme="light"] .pm-support-eyebrow,
+html[data-theme="light"] .pm-support-contact-eyebrow { color: #39764b !important; background: rgb(255 255 255 / 86%) !important; border-color: rgb(58 117 72 / 19%) !important; }
+html[data-theme="light"] .pm-support-primary-btn,
+html[data-theme="light"] .pm-support-submit-btn { color: #fff !important; background: linear-gradient(135deg, #287747, #4b9560) !important; border-color: rgb(31 100 55 / 20%) !important; }
+html[data-theme="light"] .pm-support-secondary-btn { color: #2b6640 !important; background: rgb(255 255 255 / 86%) !important; border-color: rgb(56 113 69 / 20%) !important; }
+html[data-theme="light"] .pm-support-paw-main { color: #347b49 !important; background: linear-gradient(145deg, rgb(255 255 255 / 91%), rgb(230 241 229 / 84%)) !important; border-color: rgb(56 113 69 / 20%) !important; box-shadow: 0 25px 60px rgb(39 72 46 / 12%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-support-float-card { background: linear-gradient(140deg, rgb(255 255 255 / 94%), rgb(247 251 245 / 86%)) !important; border-color: rgb(58 83 63 / 16%) !important; box-shadow: 0 14px 34px rgb(40 62 44 / 10%) !important; }
+html[data-theme="light"] .pm-support-float-card strong { color: #293d2f !important; }
+html[data-theme="light"] .pm-support-float-card small { color: #637267 !important; }
+html[data-theme="light"] .pm-support-float-icon,
+html[data-theme="light"] .pm-support-guide-aside-icon,
+html[data-theme="light"] .pm-support-form-card-icon { color: #347b49 !important; background: rgb(68 145 85 / 10%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] .pm-support-tone-mint { color: #287747 !important; }
+html[data-theme="light"] .pm-support-tone-blue { color: #286b91 !important; }
+html[data-theme="light"] .pm-support-tone-gold { color: #906117 !important; }
+html[data-theme="light"] .pm-support-guide-aside { background: linear-gradient(145deg, #e8f2e6, #dcebdc) !important; }
+html[data-theme="light"] .pm-support-guide-label,
+html[data-theme="light"] .pm-support-form-card-heading > div > span { color: #397b4c !important; }
+html[data-theme="light"] .pm-support-guide-paw { color: rgb(58 124 75 / 19%) !important; }
+html[data-theme="light"] .pm-support-faq-number { color: #397b4c !important; }
+html[data-theme="light"] .pm-support-faq-question { color: #263b2d !important; }
+html[data-theme="light"] .pm-support-faq-chevron { color: #347b49 !important; background: rgb(68 145 85 / 9%) !important; border-color: rgb(56 113 69 / 19%) !important; }
+html[data-theme="light"] .pm-support-contact-card,
+html[data-theme="light"] .pm-support-guide-card,
+html[data-theme="light"] .pm-support-faq-item,
+html[data-theme="light"] .pm-support-form-card { background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(247 251 245 / 83%)) !important; border-color: rgb(58 83 63 / 15%) !important; box-shadow: 0 16px 40px rgb(40 62 44 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-support-field > span { color: #405a47 !important; }
+html[data-theme="light"] .pm-support-field input,
+html[data-theme="light"] .pm-support-field textarea { color: #263b2d !important; background: rgb(255 255 255 / 92%) !important; border-color: rgb(58 83 63 / 19%) !important; }
+html[data-theme="light"] .pm-support-field input::placeholder,
+html[data-theme="light"] .pm-support-field textarea::placeholder { color: #7a8b7d !important; }
+html[data-theme="light"] .pm-support-demo-success { color: #286b40 !important; background: rgb(73 169 94 / 10%) !important; border-color: rgb(73 169 94 / 24%) !important; }
+
+/* 7) Privacy page — improve every small mint icon/label on pale glass. */
+html[data-theme="light"] .pm-privacy-page {
+  --privacy-ink: #263b2d !important;
+  --privacy-muted: #5c7161 !important;
+  --privacy-glass: rgb(255 255 255 / 78%) !important;
+  color: #263b2d !important;
+  background: radial-gradient(ellipse at 14% 10%, rgb(157 202 151 / 19%), transparent 35rem), radial-gradient(ellipse at 90% 35%, rgb(174 211 189 / 16%), transparent 33rem), linear-gradient(145deg, #f0f5ec, #e7f0e6 50%, #f4f7f0) !important;
+}
+html[data-theme="light"] .pm-privacy-hero-card,
+html[data-theme="light"] .pm-privacy-glass { color: #263b2d !important; background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(247 251 245 / 84%)) !important; border-color: rgb(58 83 63 / 16%) !important; box-shadow: 0 16px 42px rgb(40 62 44 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-privacy-hero h1,
+html[data-theme="light"] .pm-privacy-index-heading h2,
+html[data-theme="light"] .pm-privacy-intro h2,
+html[data-theme="light"] .pm-privacy-section h2 { color: #20382a !important; }
+html[data-theme="light"] .pm-privacy-hero h1 span { color: #347b49 !important; -webkit-text-fill-color: #347b49 !important; background: none !important; }
+html[data-theme="light"] .pm-privacy-hero-card > p,
+html[data-theme="light"] .pm-privacy-index-heading p,
+html[data-theme="light"] .pm-privacy-index-note p,
+html[data-theme="light"] .pm-privacy-intro p,
+html[data-theme="light"] .pm-privacy-section p,
+html[data-theme="light"] .pm-privacy-updated { color: #5c7161 !important; }
+html[data-theme="light"] .pm-privacy-eyebrow,
+html[data-theme="light"] .pm-privacy-small-label { color: #39764b !important; }
+html[data-theme="light"] .pm-privacy-hero-icon,
+html[data-theme="light"] .pm-privacy-index-icon,
+html[data-theme="light"] .pm-privacy-section-icon { color: #347b49 !important; background: rgb(68 145 85 / 10%) !important; border-color: rgb(56 113 69 / 19%) !important; }
+html[data-theme="light"] .pm-privacy-trust-row span { color: #5c7161 !important; }
+html[data-theme="light"] .pm-privacy-trust-row svg,
+html[data-theme="light"] .pm-privacy-updated svg { color: #397b4c !important; }
+html[data-theme="light"] .pm-privacy-index-link { color: #526a58 !important; }
+html[data-theme="light"] .pm-privacy-index-link:hover { color: #286b40 !important; background: rgb(70 150 91 / 9%) !important; }
+html[data-theme="light"] .pm-privacy-index-link > span:first-child,
+html[data-theme="light"] .pm-privacy-section-number,
+html[data-theme="light"] .pm-privacy-email { color: #347b49 !important; }
+html[data-theme="light"] .pm-privacy-index-note { color: #347b49 !important; background: rgb(68 145 85 / 8%) !important; border-color: rgb(56 113 69 / 17%) !important; }
+html[data-theme="light"] .pm-privacy-index-note svg { color: #347b49 !important; }
+
+/* Keep the theme control visibly consistent while moving between routes. */
+html[data-theme="light"] .pm-theme-toggle,
+html[data-theme="light"] .pm-nav-more-label { color: #2b5739 !important; }
+
+/* Fine-grained header copy and footnote contrast for inline-built homepage sections. */
+html[data-theme="light"] section:has(article[class*="270px"]) > div.relative.z-10 > div[class*="text-center"] > div[class*="inline-flex"] {
+  color: #39764b !important;
+  background: rgb(255 255 255 / 84%) !important;
+  border-color: rgb(58 117 72 / 19%) !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) > div.relative.z-10 > div[class*="text-center"] > div[class*="inline-flex"] svg {
+  color: #347b49 !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) > div.relative.z-10 > div[class*="text-center"] > p {
+  color: #586f5e !important;
+}
+html[data-theme="light"] section:has(article[class*="270px"]) article [class*="text-emerald-100"] {
+  color: #56715c !important;
+}
+html[data-theme="light"] section:has(article[class*="285px"]) > div.relative.z-10 > header > p {
+  color: #586f5e !important;
+}
+
+
+/* =========================================================
+   PAWMART — LIGHT MODE VISIBILITY PATCH (v2)
+   Strong, component-scoped bright-theme styles. Dark mode stays unchanged.
+========================================================= */
+
+/* Gradient headline accents: use solid forest green in Light Mode. */
+html[data-theme="light"] .pm-discover-heading h2 span,
+html[data-theme="light"] .pm-why-heading h2 span,
+html[data-theme="light"] .pm-services-v2__header h2 span,
+html[data-theme="light"] .pm-categories-section h2 span,
+html[data-theme="light"] .pm-features-section h2 span,
+html[data-theme="light"] .pm-highlights-section h2 span,
+html[data-theme="light"] .pm-about-hero h1 span,
+html[data-theme="light"] .pm-about-section-heading h2 span,
+html[data-theme="light"] .pm-about-cta-panel h2 span {
+  color: #1f6b3b !important; -webkit-text-fill-color: #1f6b3b !important;
+  background: none !important; background-image: none !important;
+  background-clip: border-box !important; -webkit-background-clip: border-box !important;
+  text-shadow: none !important; opacity: 1 !important;
+}
+
+/* Popular Services / collection section */
+html[data-theme="light"] .pm-discover-section {
+  --discover-ink: #1f3528 !important; --discover-muted: #566d5c !important;
+  --discover-glass: rgb(255 255 255 / 78%) !important; --discover-glass-strong: rgb(255 255 255 / 90%) !important;
+  --discover-border: rgb(49 91 59 / 18%) !important; color: #1f3528 !important;
+  background: radial-gradient(ellipse at 12% 7%, rgb(157 202 151 / 22%), transparent 34rem), radial-gradient(ellipse at 88% 78%, rgb(174 211 189 / 18%), transparent 35rem), linear-gradient(145deg, #f1f6ee 0%, #e7f0e6 52%, #f7f8f3 100%) !important;
+}
+html[data-theme="light"] .pm-discover-section .pm-discover-heading h2 { color: #1d3525 !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-heading p { color: #566d5c !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-eyebrow { color: #2e6840 !important; background: rgb(255 255 255 / 84%) !important; border-color: rgb(57 112 68 / 19%) !important; box-shadow: 0 8px 24px rgb(40 72 46 / 7%) !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-eyebrow-icon,
+html[data-theme="light"] .pm-discover-section .pm-discover-filter-icon { color: #287747 !important; background: rgb(68 145 85 / 10%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-view-all,
+html[data-theme="light"] .pm-discover-section .pm-discover-clear { color: #245b36 !important; background: linear-gradient(135deg, rgb(255 255 255 / 94%), rgb(235 244 232 / 88%)) !important; border-color: rgb(56 113 69 / 22%) !important; box-shadow: 0 12px 28px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-view-all svg,
+html[data-theme="light"] .pm-discover-section .pm-discover-clear svg { color: #287747 !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-filter-shell,
+html[data-theme="light"] .pm-discover-section .pm-discover-card,
+html[data-theme="light"] .pm-discover-section .pm-discover-empty { color: #263b2d !important; background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(246 250 244 / 86%)) !important; border-color: rgb(56 94 64 / 17%) !important; box-shadow: 0 17px 40px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-filter-intro strong,
+html[data-theme="light"] .pm-discover-section .pm-discover-card-title-row h3,
+html[data-theme="light"] .pm-discover-section .pm-discover-results-bar p,
+html[data-theme="light"] .pm-discover-section .pm-discover-empty h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-filter-intro small,
+html[data-theme="light"] .pm-discover-section .pm-discover-field > span,
+html[data-theme="light"] .pm-discover-section .pm-discover-results-kicker,
+html[data-theme="light"] .pm-discover-section .pm-discover-results-note,
+html[data-theme="light"] .pm-discover-section .pm-discover-card-content p,
+html[data-theme="light"] .pm-discover-section .pm-discover-empty p { color: #5b705f !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-field select { color: #263b2d !important; background: rgb(255 255 255 / 94%) !important; border-color: rgb(56 94 64 / 20%) !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-details-link { color: #245b36 !important; background: rgb(69 145 86 / 9%) !important; border-color: rgb(56 113 69 / 20%) !important; }
+html[data-theme="light"] .pm-discover-section .pm-discover-card-paw { color: #287747 !important; background: rgb(68 145 85 / 9%) !important; border-color: rgb(56 113 69 / 17%) !important; }
+
+/* Why Adopt section */
+html[data-theme="light"] .pm-why-section { color: #20382a !important; background: radial-gradient(ellipse at 12% 9%, rgb(157 202 151 / 22%), transparent 34rem), radial-gradient(ellipse at 90% 80%, rgb(174 211 189 / 18%), transparent 33rem), linear-gradient(145deg, #f1f6ee, #e7f0e6 54%, #f7f8f3) !important; }
+html[data-theme="light"] .pm-why-section .pm-why-heading h2 { color: #1d3525 !important; }
+html[data-theme="light"] .pm-why-section .pm-why-heading > p { color: #586f5e !important; }
+html[data-theme="light"] .pm-why-section .pm-why-eyebrow { color: #2d6840 !important; background: rgb(255 255 255 / 88%) !important; border-color: rgb(56 113 69 / 19%) !important; box-shadow: 0 9px 25px rgb(39 72 46 / 8%) !important; }
+html[data-theme="light"] .pm-why-section .pm-why-eyebrow svg { color: #347b49 !important; }
+html[data-theme="light"] .pm-why-section .pm-why-card { color: #263b2d !important; background: linear-gradient(145deg, rgb(255 255 255 / 95%), rgb(244 249 242 / 88%)) !important; border-color: rgb(56 94 64 / 18%) !important; box-shadow: 0 18px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-why-section .pm-why-card-copy h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-why-section .pm-why-card-copy p,
+html[data-theme="light"] .pm-why-section .pm-why-card-footer { color: #596f5d !important; }
+html[data-theme="light"] .pm-why-section .pm-why-number { color: #426b4b !important; background: rgb(67 133 80 / 8%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] .pm-why-section .pm-why-icon-wrap { color: #347b49 !important; background: rgb(68 145 85 / 10%) !important; border-color: rgb(56 113 69 / 20%) !important; box-shadow: 0 8px 22px rgb(39 72 46 / 8%) !important; }
+html[data-theme="light"] .pm-why-section .pm-why-footnote { color: #5b725f !important; }
+
+/* Features section: explicitly target its inline background layer. */
+html[data-theme="light"] .pm-features-section { color: #20382a !important; background: linear-gradient(145deg, #f0f5ed, #e7f0e6 55%, #f6f8f2) !important; }
+html[data-theme="light"] .pm-features-section .pm-features-backdrop { background: radial-gradient(ellipse at 12% 18%, rgb(157 202 151 / 23%), transparent 38%), radial-gradient(ellipse at 88% 82%, rgb(163 203 188 / 20%), transparent 36%), linear-gradient(135deg, #eff5eb, #e6efe4 52%, #f4f7f0) !important; }
+html[data-theme="light"] .pm-features-section h2,
+html[data-theme="light"] .pm-features-section h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-features-section p { color: #586f5e !important; }
+html[data-theme="light"] .pm-features-section article { color: #263b2d !important; background: linear-gradient(145deg, rgb(255 255 255 / 95%), rgb(244 249 242 / 88%)) !important; border-color: rgb(56 94 64 / 17%) !important; box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-features-section article h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-features-section article p,
+html[data-theme="light"] .pm-features-section article [class*="text-white"],
+html[data-theme="light"] .pm-features-section article [class*="text-emerald-50"],
+html[data-theme="light"] .pm-features-section article [class*="text-emerald-100"] { color: #586f5e !important; }
+html[data-theme="light"] .pm-features-section article > div:first-child > div:first-child { color: #287747 !important; background: linear-gradient(145deg, rgb(68 145 85 / 13%), rgb(255 255 255 / 88%)) !important; border-color: rgb(56 113 69 / 18%) !important; }
+
+/* Platform Highlights: force the inline forest layer to become light glass. */
+html[data-theme="light"] .pm-highlights-section { color: #20382a !important; background: linear-gradient(145deg, #f0f5ed, #e7f0e6 55%, #f6f8f2) !important; }
+html[data-theme="light"] .pm-highlights-section .pm-highlights-backdrop { background: radial-gradient(ellipse at 8% 22%, rgb(157 202 151 / 23%), transparent 38%), radial-gradient(ellipse at 92% 78%, rgb(169 207 188 / 19%), transparent 36%), linear-gradient(135deg, #eff5eb, #e7f0e5 52%, #f4f7f0) !important; }
+html[data-theme="light"] .pm-highlights-section header h2 { color: #20382a !important; }
+html[data-theme="light"] .pm-highlights-section header p { color: #586f5e !important; }
+html[data-theme="light"] .pm-highlights-section header > div:first-child { color: #39764b !important; background: rgb(255 255 255 / 87%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] .pm-highlights-section article { color: #263b2d !important; background: linear-gradient(145deg, rgb(255 255 255 / 95%), rgb(244 249 242 / 88%)) !important; border-color: rgb(56 94 64 / 17%) !important; box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-highlights-section article h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-highlights-section article p,
+html[data-theme="light"] .pm-highlights-section article [class*="text-white"],
+html[data-theme="light"] .pm-highlights-section article [class*="text-emerald-50"] { color: #586f5e !important; }
+html[data-theme="light"] .pm-highlights-section article [class*="font-mono"] { color: #56705b !important; background: rgb(68 145 85 / 9%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] .pm-highlights-section article .pm-highlight-value { color: #246f41 !important; -webkit-text-fill-color: #246f41 !important; text-shadow: none !important; }
+
+/* Categories and Services */
+html[data-theme="light"] .pm-categories-section { color: #20382a !important; background: radial-gradient(ellipse at 12% 15%, rgb(157 202 151 / 18%), transparent 34rem), linear-gradient(145deg, #f1f6ee, #e8f0e7 55%, #f7f8f3) !important; }
+html[data-theme="light"] .pm-categories-section h2 { color: #20382a !important; }
+html[data-theme="light"] .pm-categories-section > .container > div > p { color: #586f5e !important; }
+html[data-theme="light"] .pm-categories-section > .container > div > div:first-child { color: #39764b !important; background: rgb(255 255 255 / 87%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] .pm-categories-section article { color: #263b2d !important; background: linear-gradient(145deg, rgb(255 255 255 / 95%), rgb(244 249 242 / 88%)) !important; border-color: rgb(56 94 64 / 17%) !important; box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-categories-section article h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-categories-section article p,
+html[data-theme="light"] .pm-categories-section article [class*="text-white"] { color: #586f5e !important; }
+html[data-theme="light"] .pm-categories-section article .pm-category-icon { color: #287747 !important; background: rgb(68 145 85 / 11%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] .pm-services-v2 { color: #20382a !important; background: radial-gradient(ellipse at 12% 10%, rgb(157 202 151 / 19%), transparent 34rem), radial-gradient(ellipse at 88% 82%, rgb(174 211 189 / 15%), transparent 34rem), linear-gradient(145deg, #f1f6ee, #e7f0e6 55%, #f7f8f3) !important; }
+html[data-theme="light"] .pm-services-v2__header h2 { color: #20382a !important; }
+html[data-theme="light"] .pm-services-v2__header p { color: #586f5e !important; }
+html[data-theme="light"] .pm-services-v2__eyebrow { color: #39764b !important; background: rgb(255 255 255 / 87%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+html[data-theme="light"] .pm-services-v2__eyebrow-icon { color: #347b49 !important; }
+html[data-theme="light"] .pm-service-card { color: #263b2d !important; background: linear-gradient(145deg, rgb(255 255 255 / 95%), rgb(244 249 242 / 88%)) !important; border-color: rgb(56 94 64 / 17%) !important; box-shadow: 0 17px 42px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-service-card__copy h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-service-card__copy p,
+html[data-theme="light"] .pm-service-card__tag { color: #586f5e !important; }
+html[data-theme="light"] .pm-service-card__number,
+html[data-theme="light"] .pm-service-card__icon { color: #287747 !important; background: rgb(68 145 85 / 10%) !important; }
+html[data-theme="light"] .pm-service-card__arrow { color: #287747 !important; background: rgb(68 145 85 / 9%) !important; border-color: rgb(56 113 69 / 18%) !important; }
+
+/* About page accents and secondary buttons */
+html[data-theme="light"] .pm-about-page .pm-about-hero h1 span,
+html[data-theme="light"] .pm-about-page .pm-about-section-heading h2 span,
+html[data-theme="light"] .pm-about-page .pm-about-cta-panel h2 span { color: #1f6b3b !important; -webkit-text-fill-color: #1f6b3b !important; background: none !important; background-image: none !important; background-clip: border-box !important; -webkit-background-clip: border-box !important; text-shadow: none !important; opacity: 1 !important; }
+html[data-theme="light"] .pm-about-page .pm-about-button-secondary { color: #245b36 !important; background: rgb(255 255 255 / 88%) !important; border-color: rgb(56 113 69 / 22%) !important; box-shadow: 0 10px 25px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .pm-about-page .pm-about-button-secondary svg { color: #287747 !important; }
+html[data-theme="light"] .pm-about-page .pm-about-trust-line,
+html[data-theme="light"] .pm-about-page .pm-about-trust-line span { color: #496b50 !important; }
+html[data-theme="light"] .pm-about-page .pm-about-card-kicker,
+html[data-theme="light"] .pm-about-page .pm-about-principle-number,
+html[data-theme="light"] .pm-about-page .pm-about-journey-number { color: #287747 !important; }
+html[data-theme="light"] .pm-about-page .pm-about-journey-card h3 { color: #20382a !important; }
+html[data-theme="light"] .pm-about-page .pm-about-journey-card p { color: #536e59 !important; }
+
+/* More menu + Blog, Support, Privacy follow the selected theme. */
+html[data-theme="light"] .pm-nav-more-label { color: #245b36 !important; opacity: 1 !important; }
+html[data-theme="light"] .pm-nav-dropdown { color: #20382a !important; background: rgb(250 252 247 / 98%) !important; border-color: rgb(56 113 69 / 20%) !important; box-shadow: 0 18px 42px rgb(35 68 42 / 14%) !important; }
+html[data-theme="light"] .pm-nav-dropdown .pm-nav-link { color: #294332 !important; background: transparent !important; }
+html[data-theme="light"] .pm-nav-dropdown .pm-nav-link svg { color: #347b49 !important; }
+html[data-theme="light"] .pm-nav-dropdown .pm-nav-link:hover,
+html[data-theme="light"] .pm-nav-dropdown .pm-nav-link.is-active { color: #1f6b3b !important; background: rgb(69 145 86 / 11%) !important; }
+html[data-theme="light"] .paw-blog-page,
+html[data-theme="light"] .pm-support-page,
+html[data-theme="light"] .pm-privacy-page { color: #243a2b !important; background: radial-gradient(ellipse at 12% 10%, rgb(157 202 151 / 20%), transparent 34rem), radial-gradient(ellipse at 90% 72%, rgb(174 211 189 / 16%), transparent 34rem), linear-gradient(145deg, #f1f6ee, #e7f0e6 52%, #f7f8f3) !important; }
+html[data-theme="light"] .paw-blog-page :is(h1,h2,h3,h4),
+html[data-theme="light"] .pm-support-page :is(h1,h2,h3,h4),
+html[data-theme="light"] .pm-privacy-page :is(h1,h2,h3,h4) { color: #20382a !important; }
+html[data-theme="light"] .paw-blog-page :is(p,li),
+html[data-theme="light"] .pm-support-page :is(p,li),
+html[data-theme="light"] .pm-privacy-page :is(p,li) { color: #536b59 !important; }
+html[data-theme="light"] .paw-blog-page :is(.paw-blog-card,.paw-blog-featured,.paw-blog-empty,.paw-blog-single-result),
+html[data-theme="light"] .pm-support-page :is(.pm-support-contact-card,.pm-support-guide-card,.pm-support-faq-item,.pm-support-form-card),
+html[data-theme="light"] .pm-privacy-page :is(.pm-privacy-hero-card,.pm-privacy-glass) { color: #263b2d !important; background: linear-gradient(145deg, rgb(255 255 255 / 95%), rgb(245 250 243 / 88%)) !important; border-color: rgb(56 94 64 / 17%) !important; box-shadow: 0 16px 40px rgb(39 72 46 / 9%), inset 0 1px 0 #fff !important; }
+html[data-theme="light"] .paw-blog-page a,
+html[data-theme="light"] .pm-support-page a,
+html[data-theme="light"] .pm-privacy-page a { color: #286b40; }
+html[data-theme="light"] .paw-blog-page :is(input,textarea,select),
+html[data-theme="light"] .pm-support-page :is(input,textarea,select),
+html[data-theme="light"] .pm-privacy-page :is(input,textarea,select) { color: #263b2d !important; background: rgb(255 255 255 / 94%) !important; border-color: rgb(56 94 64 / 20%) !important; }
+
+
+/* =========================================================
+   PAWMART DARK PALETTE RESTORE
+   Explicitly preserve the original forest-green glass look
+   for the expert and category sections in Dark Mode only.
+   Bright Mode rules above remain unchanged.
+========================================================= */
+html[data-theme="dark"] .pm-expert-section,
+html[data-theme="dark"] .pm-categories-section,
+html[data-theme="dark"] .pm-features-section,
+html[data-theme="dark"] .pm-highlights-section {
+  color: #edf5ed !important;
+  background:
+    radial-gradient(ellipse at 10% 14%, rgba(51, 112, 73, 0.22), transparent 34rem),
+    radial-gradient(ellipse at 88% 82%, rgba(42, 105, 77, 0.18), transparent 36rem),
+    linear-gradient(140deg, #101a15 0%, #17271e 52%, #101b16 100%) !important;
+}
+
+html[data-theme="dark"] .pm-expert-section h2,
+html[data-theme="dark"] .pm-categories-section h2,
+html[data-theme="dark"] .pm-features-section h2,
+html[data-theme="dark"] .pm-highlights-section h2 {
+  color: #f0f6ef !important;
+}
+
+html[data-theme="dark"] .pm-expert-section h2 span,
+html[data-theme="dark"] .pm-categories-section h2 span,
+html[data-theme="dark"] .pm-features-section h2 span,
+html[data-theme="dark"] .pm-highlights-section h2 span {
+  color: #9be3b5 !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: linear-gradient(90deg, #b8f0c8 0%, #70d69c 52%, #a7e6bd 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+}
+
+html[data-theme="dark"] .pm-expert-section > div > div:first-child > p,
+html[data-theme="dark"] .pm-categories-section > .container > div > p,
+html[data-theme="dark"] .pm-features-section header p,
+html[data-theme="dark"] .pm-highlights-section header p {
+  color: #c0d1c4 !important;
+}
+
+/* Expert profile cards: green-tinted glass, not slate/purple. */
+html[data-theme="dark"] .pm-expert-section article {
+  color: #eef6ef !important;
+  background: linear-gradient(145deg, rgba(38, 67, 47, 0.84), rgba(17, 37, 26, 0.82)) !important;
+  border-color: rgba(166, 205, 171, 0.25) !important;
+  box-shadow: 0 20px 55px rgba(3, 16, 8, 0.30), inset 0 1px 0 rgba(224, 247, 226, 0.12) !important;
+}
+html[data-theme="dark"] .pm-expert-section article h3 { color: #f0f7ef !important; }
+html[data-theme="dark"] .pm-expert-section article p { color: #c4d6c8 !important; }
+html[data-theme="dark"] .pm-expert-section article .text-base-content\/70 { color: #c4d6c8 !important; }
+html[data-theme="dark"] .pm-expert-section article > div:first-child > div:first-child {
+  background: radial-gradient(circle at 30% 20%, rgba(69, 138, 87, 0.25), transparent 72%) !important;
+}
+
+/* Category tiles: restore forest glass surfaces; retain individual icon accents. */
+html[data-theme="dark"] .pm-categories-section article {
+  color: #edf5ed !important;
+  background: linear-gradient(145deg, rgba(39, 70, 49, 0.77), rgba(17, 37, 26, 0.78)) !important;
+  border-color: rgba(168, 203, 170, 0.24) !important;
+  box-shadow: 0 18px 52px rgba(3, 16, 8, 0.28), inset 0 1px 0 rgba(226, 246, 226, 0.11) !important;
+}
+html[data-theme="dark"] .pm-categories-section article h3 { color: #f0f7ef !important; }
+html[data-theme="dark"] .pm-categories-section article p { color: #c3d4c6 !important; }
+html[data-theme="dark"] .pm-categories-section .pm-category-icon {
+  background: linear-gradient(145deg, rgba(73, 122, 82, 0.28), rgba(25, 57, 37, 0.58)) !important;
+}
+
+html[data-theme="dark"] .pm-features-section article,
+html[data-theme="dark"] .pm-highlights-section article {
+  background: linear-gradient(145deg, rgba(39, 70, 49, 0.77), rgba(17, 37, 26, 0.78)) !important;
+  border-color: rgba(168, 203, 170, 0.23) !important;
+}
+
+
+/* =========================================================
+   PAWMART BRAND PALETTE UNIFICATION — FOREST / SAGE ONLY
+   Keeps the reference CTA's deep forest glass style consistent
+   across Home sections, with a readable warm-cream Light Mode.
+========================================================= */
+html[data-theme="dark"] {
+  --color-base-100: #14241a;
+  --color-base-200: #1b3022;
+  --color-base-300: #35513a;
+  --color-base-content: #edf5ec;
+  --color-primary: #a9d69f;
+  --color-primary-content: #193321;
+  --color-secondary: #6f9c70;
+  --color-secondary-content: #f4f8f1;
+  --color-accent: #c1e2b7;
+  --color-accent-content: #183322;
+  --color-info: #91bd91;
+  --color-success: #91bd91;
+}
+html[data-theme="light"] {
+  --color-info: #4c8658;
+  --color-success: #4c8658;
+}
+
+/* Section backgrounds — same deep forest ambience as the reference CTA. */
+html[data-theme="dark"] .pm-expert-section,
+html[data-theme="dark"] .pm-services-v2,
+html[data-theme="dark"] .pm-testimonials-section,
+html[data-theme="dark"] section:has(article.pm-glass-card),
+html[data-theme="dark"] #faq,
+html[data-theme="dark"] .pm-newsletter-section,
+html[data-theme="dark"] section:has(#pawmart-newsletter-email),
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]),
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]),
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) {
+  color: #edf5ec !important;
+  background:
+    radial-gradient(ellipse at 10% 14%, rgba(55, 119, 72, .20), transparent 35rem),
+    radial-gradient(ellipse at 90% 82%, rgba(50, 112, 75, .17), transparent 36rem),
+    linear-gradient(135deg, #101b15 0%, #17291e 50%, #0e1a13 100%) !important;
+}
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) > div[style*="#101a15"],
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) > div[style*="#101a15"] {
+  background: radial-gradient(ellipse at 10% 16%, rgba(59, 128, 75, .20), transparent 38%), radial-gradient(ellipse at 90% 82%, rgba(53, 115, 76, .17), transparent 36%), linear-gradient(135deg, #101b15, #17291e 52%, #0e1a13) !important;
+}
+html[data-theme="dark"] .pm-services-v2__ambient--right { background: #4f8b5a !important; }
+
+/* Unified green glass surfaces in Dark Mode. */
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) article,
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) article,
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) article,
+html[data-theme="dark"] .pm-services-v2 .pm-service-card,
+html[data-theme="dark"] .pm-testimonials-section article.pm-glass-card,
+html[data-theme="dark"] section:has(article.pm-glass-card) article.pm-glass-card,
+html[data-theme="dark"] .pm-newsletter-section .pm-glass,
+html[data-theme="dark"] section:has(#pawmart-newsletter-email) .pm-glass,
+html[data-theme="dark"] #faq article {
+  color: #edf5ec !important;
+  background: linear-gradient(145deg, rgba(43, 75, 51, .78), rgba(18, 41, 28, .80)) !important;
+  border-color: rgba(180, 218, 173, .22) !important;
+  box-shadow: 0 18px 50px rgba(2, 15, 7, .25), inset 0 1px 0 rgba(236, 249, 230, .12) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(145%) !important;
+  backdrop-filter: blur(24px) saturate(145%) !important;
+}
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) h2,
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) h2,
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) h2,
+html[data-theme="dark"] .pm-services-v2__header h2,
+html[data-theme="dark"] .pm-testimonials-section h2,
+html[data-theme="dark"] #faq h2 { color: #f0f7ef !important; }
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) h2 span,
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) h2 span,
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) h2 span,
+html[data-theme="dark"] .pm-services-v2__header h2 span,
+html[data-theme="dark"] .pm-testimonials-section h2 span,
+html[data-theme="dark"] #faq h2 span {
+  color: #b9e2ad !important;
+  background: linear-gradient(90deg, #d2edc5, #9bd18f, #c2e7b7) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) p,
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) p,
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) p,
+html[data-theme="dark"] .pm-services-v2__header p,
+html[data-theme="dark"] .pm-service-card__copy p,
+html[data-theme="dark"] .pm-testimonials-section article p,
+html[data-theme="dark"] #faq article p { color: #c4d6c5 !important; }
+
+/* Remove the previous blue / rose / purple per-card accents. */
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) [class*="text-rose-200"],
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) [class*="text-sky-200"],
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) [class*="bg-rose-"],
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) [class*="bg-sky-"] {
+  color: #bce4b3 !important;
+  background-color: rgba(112, 168, 102, .14) !important;
+  border-color: rgba(183, 221, 173, .22) !important;
+}
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) article [style*="#91D9E8"],
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) article [style*="#F2C77D"],
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) article [style*="#C7A8F5"],
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) article [style*="#8BC6FF"],
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) article [style*="#F3CC82"],
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) article [style*="#D0B3FF"] {
+  color: #bce4b3 !important;
+  border-color: rgba(183, 221, 173, .30) !important;
+  background: linear-gradient(145deg, rgba(115, 171, 104, .22), rgba(255,255,255,.045)) !important;
+}
+html[data-theme="dark"] .pm-services-v2 .pm-service-card {
+  --card-accent: #b5dca9 !important;
+  --card-glow: rgba(114, 170, 102, .20) !important;
+}
+html[data-theme="dark"] .pm-services-v2__ambient--right { background: #6e9d68 !important; }
+html[data-theme="dark"] .pm-testimonials-section article.pm-glass-card { background: linear-gradient(145deg, rgba(43,75,51,.78), rgba(18,41,28,.80)) !important; }
+
+/* Bright Mode — readable cream canvas, translucent white/green glass and deep forest text. */
+html[data-theme="light"] .pm-expert-section,
+html[data-theme="light"] .pm-services-v2,
+html[data-theme="light"] .pm-testimonials-section,
+html[data-theme="light"] section:has(article.pm-glass-card),
+html[data-theme="light"] #faq,
+html[data-theme="light"] .pm-newsletter-section,
+html[data-theme="light"] section:has(#pawmart-newsletter-email),
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]),
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]),
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) {
+  color: #20382a !important;
+  background:
+    radial-gradient(ellipse at 10% 14%, rgba(153, 197, 145, .20), transparent 35rem),
+    radial-gradient(ellipse at 90% 82%, rgba(166, 207, 181, .16), transparent 36rem),
+    linear-gradient(135deg, #f1f6ee 0%, #e7f0e6 52%, #f7f8f3 100%) !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) > div[style*="#101a15"],
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) > div[style*="#101a15"] {
+  background: radial-gradient(ellipse at 10% 16%, rgba(153, 197, 145, .20), transparent 38%), radial-gradient(ellipse at 90% 82%, rgba(166, 207, 181, .16), transparent 36%), linear-gradient(135deg, #f1f6ee, #e7f0e6 52%, #f7f8f3) !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) article,
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article,
+html[data-theme="light"] .pm-services-v2 .pm-service-card,
+html[data-theme="light"] .pm-testimonials-section article.pm-glass-card,
+html[data-theme="light"] section:has(article.pm-glass-card) article.pm-glass-card,
+html[data-theme="light"] .pm-newsletter-section .pm-glass,
+html[data-theme="light"] section:has(#pawmart-newsletter-email) .pm-glass,
+html[data-theme="light"] #faq article {
+  color: #20382a !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(242,248,239,.84)) !important;
+  border-color: rgba(55, 105, 65, .18) !important;
+  box-shadow: 0 17px 42px rgba(39, 72, 46, .09), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(135%) !important;
+  backdrop-filter: blur(24px) saturate(135%) !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) h2,
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) h2,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) h2,
+html[data-theme="light"] .pm-services-v2__header h2,
+html[data-theme="light"] .pm-testimonials-section h2,
+html[data-theme="light"] #faq h2 { color: #20382a !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) h2 span,
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) h2 span,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) h2 span,
+html[data-theme="light"] .pm-services-v2__header h2 span,
+html[data-theme="light"] .pm-testimonials-section h2 span,
+html[data-theme="light"] #faq h2 span {
+  color: #347b4a !important;
+  background: none !important;
+  -webkit-text-fill-color: #347b4a !important;
+}
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) p,
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) p,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) p,
+html[data-theme="light"] .pm-services-v2__header p,
+html[data-theme="light"] .pm-service-card__copy p,
+html[data-theme="light"] .pm-testimonials-section article p,
+html[data-theme="light"] #faq article p { color: #586f5e !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) article h3,
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article h3,
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article h3,
+html[data-theme="light"] .pm-service-card__copy h3,
+html[data-theme="light"] .pm-testimonials-section article h3,
+html[data-theme="light"] #faq article button { color: #243b2c !important; }
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) [class*="text-rose-200"],
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) [class*="text-sky-200"],
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [style*="#91D9E8"],
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [style*="#F2C77D"],
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [style*="#C7A8F5"],
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article [style*="#8BC6FF"],
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article [style*="#F3CC82"],
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article [style*="#D0B3FF"] {
+  color: #397b4d !important;
+  border-color: rgba(56, 113, 69, .20) !important;
+  background: linear-gradient(145deg, rgba(68,145,85,.12), rgba(255,255,255,.88)) !important;
+}
+html[data-theme="light"] .pm-services-v2 .pm-service-card {
+  --card-accent: #397b4d !important;
+  --card-glow: rgba(68, 145, 85, .13) !important;
+}
+html[data-theme="light"] .pm-services-v2__ambient--right { background: #8bbd8a !important; }
+
+/* CTA is the canonical reference palette — preserve its original green glass styling. */
+html[data-theme="dark"] .pm-cta-section { color: #f1f7ef !important; }
+html[data-theme="light"] .pm-cta-section { color: #20382a !important; }
+
+/* Final palette details: keep accents sage/emerald instead of blue, violet or rose. */
+html[data-theme="light"] {
+  --color-primary: #367b4b;
+  --color-primary-content: #ffffff;
+  --color-secondary: #8bb88a;
+  --color-secondary-content: #1d3525;
+  --color-accent: #a5c99a;
+  --color-accent-content: #20382a;
+}
+html[data-theme="dark"] .pm-button-primary {
+  color: #193321 !important;
+  background: linear-gradient(135deg, #cce8bd, #93bf8a) !important;
+  border-color: rgba(216, 242, 207, .35) !important;
+}
+html[data-theme="light"] .pm-button-primary {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #347b4a, #559a62) !important;
+  border-color: rgba(39, 111, 58, .22) !important;
+}
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) [class*="hover:border-rose"],
+html[data-theme="dark"] section:has(article[class*="min-h-[270px]"]) [class*="hover:border-sky"],
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) [class*="hover:border-rose"],
+html[data-theme="light"] section:has(article[class*="min-h-[270px]"]) [class*="hover:border-sky"] {
+  --tw-border-opacity: 1 !important;
+  border-color: rgba(122, 177, 115, .42) !important;
+}
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) > div[style*="background"],
+html[data-theme="dark"] section:has(article[class*="min-h-[285px]"]) article > div[style*="background"],
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) > div[style*="background"],
+html[data-theme="light"] section:has(article[class*="min-h-[285px]"]) article > div[style*="background"] {
+  background: rgba(105, 164, 99, .16) !important;
+}
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) article [style*="#91D9E8"],
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) article [style*="#F2C77D"],
+html[data-theme="dark"] section:has(article[class*="min-h-[230px]"]) article [style*="#C7A8F5"],
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [style*="#91D9E8"],
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [style*="#F2C77D"],
+html[data-theme="light"] section:has(article[class*="min-h-[230px]"]) article [style*="#C7A8F5"] {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 0 26px rgba(100, 161, 96, .14) !important;
+}

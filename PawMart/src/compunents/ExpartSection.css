@@ -1,0 +1,290 @@
+/* PawMart Expert section — one green glass identity in both themes.
+   No DaisyUI primary/accent tokens are used for decorative colors. */
+.pm-expert-section {
+  --exp-bg: #101d15;
+  --exp-text: #f1f7ef;
+  --exp-muted: #c3d3c5;
+  --exp-accent: #b8dda9;
+  --exp-accent-strong: #86b87a;
+  --exp-card-bg: linear-gradient(145deg, rgba(38, 68, 47, .88), rgba(17, 39, 26, .86));
+  --exp-card-border: rgba(187, 222, 179, .25);
+  --exp-card-shadow: 0 22px 55px rgba(2, 16, 8, .30), inset 0 1px 0 rgba(238, 250, 232, .13);
+  --exp-chip-bg: rgba(179, 218, 166, .13);
+  --exp-chip-border: rgba(196, 229, 185, .26);
+  --exp-button-bg: linear-gradient(135deg, #d6edc8 0%, #acd49c 54%, #91bf83 100%);
+  --exp-button-text: #193321;
+  position: relative;
+  isolation: isolate;
+  color: var(--exp-text) !important;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(73, 132, 78, .19), transparent 34rem),
+    radial-gradient(ellipse at 88% 82%, rgba(53, 112, 70, .16), transparent 36rem),
+    linear-gradient(140deg, #101c15 0%, #172a1e 52%, #101b15 100%) !important;
+}
+
+/* Restrict ambient light to subtle greens; never purple, blue or pink. */
+.pm-expert-ambient {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(90px);
+}
+.pm-expert-ambient-left {
+  width: 23rem;
+  height: 23rem;
+  left: -12rem;
+  top: 8rem;
+  background: rgba(84, 145, 79, .16);
+}
+.pm-expert-ambient-right {
+  width: 25rem;
+  height: 25rem;
+  right: -14rem;
+  bottom: -3rem;
+  background: rgba(71, 128, 77, .15);
+}
+.pm-expert-orbit {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  width: 26rem;
+  height: 26rem;
+  pointer-events: none;
+  border: 1px solid rgba(195, 225, 184, .08);
+  border-radius: 50%;
+}
+.pm-expert-orbit-left { left: -17rem; top: -17rem; }
+.pm-expert-orbit-right { right: -19rem; bottom: -20rem; width: 34rem; height: 34rem; }
+
+.pm-expert-header { position: relative; z-index: 1; }
+.pm-expert-eyebrow {
+  color: #d6ebcf !important;
+  background: rgba(130, 171, 119, .14) !important;
+  border-color: rgba(195, 225, 184, .25) !important;
+  box-shadow: 0 8px 28px rgba(4, 18, 8, .18), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+.pm-expert-eyebrow svg { color: #b8dda9 !important; }
+.pm-expert-heading { color: #f1f7ef !important; }
+.pm-expert-heading-accent {
+  color: #b8dda9 !important;
+  background: linear-gradient(90deg, #d3edc6 0%, #9cd28e 55%, #b8dda9 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.pm-expert-header > p { color: #c3d3c5 !important; }
+.pm-expert-divider { color: #b8dda9 !important; }
+.pm-expert-divider span { display: block; width: 2.5rem; height: 1px; border-radius: 9999px; background: #8fbd83 !important; }
+.pm-expert-divider svg { color: #b8dda9 !important; }
+
+.pm-expert-grid { position: relative; z-index: 1; }
+.pm-expert-card {
+  color: var(--exp-text) !important;
+  background: var(--exp-card-bg) !important;
+  border-color: var(--exp-card-border) !important;
+  box-shadow: var(--exp-card-shadow) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(135%) !important;
+  backdrop-filter: blur(26px) saturate(135%) !important;
+}
+.pm-expert-card:hover {
+  border-color: rgba(194, 229, 181, .42) !important;
+  box-shadow: 0 28px 68px rgba(2, 16, 8, .36), 0 0 28px rgba(115, 166, 100, .10), inset 0 1px 0 rgba(238,250,232,.16) !important;
+}
+.pm-expert-card-glow {
+  position: absolute;
+  z-index: -1;
+  top: -5rem;
+  right: -5rem;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 50%;
+  background: rgba(102, 158, 89, .15);
+  filter: blur(48px);
+  transition: opacity .35s ease;
+  opacity: .65;
+}
+.pm-expert-card:hover .pm-expert-card-glow { opacity: 1; }
+.pm-expert-photo-wrap { background: rgba(10, 27, 17, .45); }
+.pm-expert-photo { display: block; }
+.pm-expert-photo-shade {
+  background: linear-gradient(180deg, rgba(12, 28, 18, .10) 0%, transparent 36%, rgba(10, 27, 17, .82) 100%);
+  pointer-events: none;
+}
+.pm-expert-role-chip {
+  color: #f1f7ef !important;
+  background: rgba(20, 48, 30, .72) !important;
+  border-color: rgba(213, 239, 203, .30) !important;
+}
+.pm-expert-status-dot { background: #a9d69a !important; box-shadow: 0 0 10px rgba(169,214,154,.75); }
+.pm-expert-photo-icon,
+.pm-expert-photo-paw {
+  color: #e4f2dd !important;
+  background: rgba(46, 82, 53, .56) !important;
+  border-color: rgba(228, 245, 221, .30) !important;
+}
+.pm-expert-experience {
+  color: #f1f7ef !important;
+  background: rgba(16, 38, 24, .78) !important;
+  border-color: rgba(222, 241, 216, .28) !important;
+}
+.pm-expert-overline { color: rgba(225, 241, 219, .72) !important; }
+.pm-expert-experience-value { color: #f1f7ef !important; }
+.pm-expert-card-kicker { color: #a9d69a !important; }
+.pm-expert-doctor-name { color: #f1f7ef !important; }
+.pm-expert-specialty { color: #c3d3c5 !important; }
+.pm-expert-verified {
+  color: #c9e4bd !important;
+  background: rgba(94, 143, 83, .20) !important;
+  border-color: rgba(190, 221, 180, .25) !important;
+}
+.pm-expert-meta {
+  color: #c9d9c9 !important;
+  background: rgba(11, 31, 19, .44) !important;
+  border-color: rgba(177, 210, 168, .19) !important;
+}
+.pm-expert-meta-icon { color: #a9d69a !important; }
+.pm-expert-book-button {
+  color: var(--exp-button-text) !important;
+  background: var(--exp-button-bg) !important;
+  border-color: rgba(224, 243, 215, .58) !important;
+  box-shadow: 0 12px 28px rgba(5, 18, 8, .23), inset 0 1px 0 rgba(255,255,255,.42) !important;
+}
+.pm-expert-book-button:hover {
+  filter: brightness(1.045);
+  box-shadow: 0 16px 34px rgba(5, 18, 8, .29), 0 0 24px rgba(151, 202, 135, .18) !important;
+}
+.pm-expert-book-button:disabled { filter: saturate(.7); }
+.pm-expert-card-bottom-line {
+  position: absolute;
+  right: 2rem;
+  bottom: 0;
+  left: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(169, 214, 154, .72), transparent);
+}
+.pm-expert-alert > div {
+  color: #f1f7ef !important;
+  background: rgba(40, 67, 46, .94) !important;
+  border-color: rgba(178, 212, 169, .28) !important;
+}
+.pm-expert-alert button { color: #d9ebd2 !important; }
+.pm-expert-modal-backdrop { background: rgba(7, 20, 12, .74); }
+.pm-expert-modal {
+  color: #f1f7ef !important;
+  background: linear-gradient(145deg, rgba(38, 68, 46, .98), rgba(16, 37, 25, .98)) !important;
+  border-color: rgba(193, 226, 184, .28) !important;
+  box-shadow: 0 28px 80px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.pm-expert-modal p { color: #c5d7c6 !important; }
+.pm-expert-modal h2,
+.pm-expert-modal strong { color: #f2f8ef !important; }
+.pm-expert-modal-close,
+.pm-expert-modal-paw,
+.pm-expert-modal-details {
+  color: #d7e9d0 !important;
+  background: rgba(113, 158, 101, .15) !important;
+  border-color: rgba(193, 226, 184, .24) !important;
+}
+.pm-expert-modal-success { color: #a9d69a !important; }
+.pm-expert-modal-done {
+  color: #193321 !important;
+  background: linear-gradient(135deg, #d6edc8, #acd49c 54%, #91bf83) !important;
+  border-color: rgba(220,243,211,.55) !important;
+}
+
+/* Bright mode: keep the same green identity on a warm cream canvas. */
+html[data-theme="light"] .pm-expert-section {
+  --exp-text: #20382a;
+  --exp-muted: #586f5e;
+  --exp-card-bg: linear-gradient(145deg, rgba(255,255,255,.94), rgba(239,247,237,.86));
+  --exp-card-border: rgba(55, 105, 65, .20);
+  --exp-card-shadow: 0 18px 46px rgba(37, 73, 43, .10), inset 0 1px 0 rgba(255,255,255,.96);
+  --exp-button-bg: linear-gradient(135deg, #347b4a, #559a62);
+  --exp-button-text: #ffffff;
+  color: var(--exp-text) !important;
+  background:
+    radial-gradient(ellipse at 12% 16%, rgba(153, 197, 145, .21), transparent 35rem),
+    radial-gradient(ellipse at 90% 82%, rgba(166, 207, 181, .16), transparent 36rem),
+    linear-gradient(135deg, #f1f6ee 0%, #e7f0e6 52%, #f7f8f3 100%) !important;
+}
+html[data-theme="light"] .pm-expert-eyebrow {
+  color: #2c6840 !important;
+  background: rgba(255,255,255,.78) !important;
+  border-color: rgba(55, 105, 65, .19) !important;
+}
+html[data-theme="light"] .pm-expert-eyebrow svg,
+html[data-theme="light"] .pm-expert-divider,
+html[data-theme="light"] .pm-expert-divider svg { color: #347b4a !important; }
+html[data-theme="light"] .pm-expert-heading,
+html[data-theme="light"] .pm-expert-heading-accent { color: #20382a !important; }
+html[data-theme="light"] .pm-expert-heading-accent {
+  background: none !important;
+  -webkit-text-fill-color: #347b4a !important;
+}
+html[data-theme="light"] .pm-expert-header > p { color: #586f5e !important; }
+html[data-theme="light"] .pm-expert-divider span { background: #6d9c68 !important; }
+html[data-theme="light"] .pm-expert-card {
+  color: #20382a !important;
+  background: var(--exp-card-bg) !important;
+  border-color: var(--exp-card-border) !important;
+  box-shadow: var(--exp-card-shadow) !important;
+}
+html[data-theme="light"] .pm-expert-role-chip {
+  color: #f5faf2 !important;
+  background: rgba(28, 75, 43, .76) !important;
+  border-color: rgba(255,255,255,.46) !important;
+}
+html[data-theme="light"] .pm-expert-card-kicker { color: #347b4a !important; }
+html[data-theme="light"] .pm-expert-doctor-name { color: #20382a !important; }
+html[data-theme="light"] .pm-expert-specialty { color: #586f5e !important; }
+html[data-theme="light"] .pm-expert-meta {
+  color: #3e5945 !important;
+  background: rgba(224, 237, 220, .62) !important;
+  border-color: rgba(55, 105, 65, .18) !important;
+}
+html[data-theme="light"] .pm-expert-meta-icon,
+html[data-theme="light"] .pm-expert-verified { color: #347b4a !important; }
+html[data-theme="light"] .pm-expert-verified {
+  background: rgba(72, 137, 78, .09) !important;
+  border-color: rgba(55, 105, 65, .18) !important;
+}
+html[data-theme="light"] .pm-expert-alert > div {
+  color: #24422d !important;
+  background: rgba(255,255,255,.93) !important;
+  border-color: rgba(55, 105, 65, .20) !important;
+}
+html[data-theme="light"] .pm-expert-alert button { color: #347b4a !important; }
+html[data-theme="light"] .pm-expert-modal {
+  color: #20382a !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(239,247,237,.97)) !important;
+  border-color: rgba(55, 105, 65, .20) !important;
+}
+html[data-theme="light"] .pm-expert-modal p { color: #586f5e !important; }
+html[data-theme="light"] .pm-expert-modal h2,
+html[data-theme="light"] .pm-expert-modal strong { color: #20382a !important; }
+html[data-theme="light"] .pm-expert-modal-close,
+html[data-theme="light"] .pm-expert-modal-paw,
+html[data-theme="light"] .pm-expert-modal-details {
+  color: #347b4a !important;
+  background: rgba(72, 137, 78, .09) !important;
+  border-color: rgba(55, 105, 65, .18) !important;
+}
+html[data-theme="light"] .pm-expert-modal-success { color: #347b4a !important; }
+html[data-theme="light"] .pm-expert-modal-done {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #347b4a, #559a62) !important;
+  border-color: rgba(39, 111, 58, .24) !important;
+}
+
+@media (max-width: 639px) {
+  .pm-expert-section { padding-top: 4rem; padding-bottom: 4rem; }
+  .pm-expert-card { border-radius: 24px !important; }
+  .pm-expert-photo { height: 260px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-expert-section *,
+  .pm-expert-section *::before,
+  .pm-expert-section *::after { animation: none !important; transition: none !important; }
+}

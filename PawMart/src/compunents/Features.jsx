@@ -40,11 +40,11 @@ const features = [
 
 const Features = () => {
   return (
-    <section className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
+    <section className="pm-features-section relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
       {/* Soft forest lighting keeps the section visually connected to PawMart's glass theme. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20"
+        className="pm-features-backdrop pointer-events-none absolute inset-0 -z-20"
         style={{
           background:
             'radial-gradient(ellipse at 12% 18%, rgba(54, 112, 76, 0.24), transparent 38%), radial-gradient(ellipse at 88% 82%, rgba(38, 104, 79, 0.2), transparent 36%), linear-gradient(135deg, #101a15 0%, #17251d 52%, #101b16 100%)',

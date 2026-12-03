@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import MyContainer from './MyContainer';
 import logo from '../assets/logo.jpeg';
 import { AuthContext } from '../Provider/AuthContext';
@@ -39,6 +39,7 @@ const desktopLinkClass = ({ isActive }) =>
 const Navbar = () => {
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isDark, setIsDark] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -48,8 +49,10 @@ const Navbar = () => {
   useEffect(() => {
     const theme = isDark ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+    document.body?.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
-  }, [isDark]);
+  }, [isDark, location.pathname]);
 
   useEffect(() => {
     const closeOnEscape = (event) => {

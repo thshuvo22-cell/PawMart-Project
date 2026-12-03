@@ -42,11 +42,11 @@ const highlightsData = [
 
 const Highlights = () => {
   return (
-    <section className="relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
+    <section className="pm-highlights-section relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
       {/* Forest atmosphere keeps the statistics section aligned with PawMart's glass identity. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20"
+        className="pm-highlights-backdrop pointer-events-none absolute inset-0 -z-20"
         style={{
           background:
             'radial-gradient(ellipse at 8% 22%, rgba(55, 133, 88, 0.22), transparent 38%), radial-gradient(ellipse at 92% 78%, rgba(49, 113, 91, 0.20), transparent 36%), linear-gradient(135deg, #101a15 0%, #17271e 52%, #101a15 100%)',
@@ -131,7 +131,7 @@ const Highlights = () => {
               <div className="relative">
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span
-                    className="text-[34px] font-bold leading-none tracking-tight sm:text-[38px]"
+                    className="pm-highlight-value text-[34px] font-bold leading-none tracking-tight sm:text-[38px]"
                     style={{ color: item.accent, textShadow: `0 0 24px ${item.glow}` }}
                   >
                     {item.value}
