@@ -1,57 +1,72 @@
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithPopup } from 'firebase/auth';
-import React, { useEffect, useState } from 'react'
-import { AuthContext } from './AuthContext';
+import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+} from 'firebase/auth';
+import React, { useEffect, useState } from 'react';
 import auth from '../firebase/firebase.config';
+import { AuthContext } from './AuthContext';
 
+// Re-export the same shared context for older components that still import
+// AuthContext from '../Provider/AuthProvider'.
+export { AuthContext } from './AuthContext';
 
-const googleProvider = new GoogleAuthProvider()
+const googleProvider = new GoogleAuthProvider();
 
-const AuthProvider = ({children}) => {
-    const [loading,setLoading]= useState(true);
-    const [user, setUser] = useState(null);
-    const [role, setRole] = useState("customer");
+const AuthProvider = ({ children }) => {
+  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(null);
+  const [role, setRole] = useState('customer');
 
+  const signupWithEmailAndPassword = (email, pass) =>
+    createUserWithEmailAndPassword(auth, email, pass);
 
-    const signupWithEmailAndPassword = (email,pass)=>{
-        console.log(email,pass);
-        
-        return createUserWithEmailAndPassword(auth,email,pass)
-    }
-      const handleGoogleSignin =()=>{
-        return signInWithPopup(auth,googleProvider)
+  const handleGoogleSignin = () => signInWithPopup(auth, googleProvider);
+
+  const authData = {
+    signupWithEmailAndPassword,
+    setUser,
+    user,
+    role,
+    setRole,
+    handleGoogleSignin,
+    loading,
+  };
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      setUser(currentUser);
+
+      if (currentUser?.email) {
+        try {
+          const response = await fetch(
+            `https://pawmart-backend-tav8.onrender.com/users/${encodeURIComponent(currentUser.email)}`
+          );
+          if (!response.ok) {
+            throw new Error(`Unable to load user role (${response.status})`);
+          }
+          const data = await response.json();
+          setRole(data?.role || 'customer');
+        } catch (error) {
+          console.error('Unable to load user role:', error);
+          setRole('customer');
+        }
+      } else {
+        setRole('customer');
       }
-        
-       
-    const authData={
-        signupWithEmailAndPassword,
-        setUser,
-        user,
-        role,
-        setRole,
-        handleGoogleSignin,
-        loading
-    }
-   useEffect(()=>{
-  const unsubscribe = onAuthStateChanged(auth, async (currentUser)=>{
-    setUser(currentUser);
-    if(currentUser?.email){
-      try{
-        const res = await fetch(`https://pawmart-backend-tav8.onrender.com/users/${currentUser.email}`);
-        const data = await res.json();
-        setRole(data.role || "customer"); // backend থেকে role assign
-      } catch(err){
-        console.error(err);
-        setRole("customer"); // fail হলে default
-      }
-    }
-    setLoading(false);
-  })
-  return ()=> unsubscribe()
-},[])
 
-  return <AuthContext value={authData}>
-    {children}
-  </AuthContext>
-}
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  return (
+    <AuthContext.Provider value={authData}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
 
 export default AuthProvider;

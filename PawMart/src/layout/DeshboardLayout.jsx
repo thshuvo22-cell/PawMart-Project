@@ -1,16 +1,17 @@
-import React from 'react'
-import { Outlet } from 'react-router'
-import Aside from '../compunents/Aside'
+import React from 'react';
+import { Outlet } from 'react-router-dom';
+import Aside from '../compunents/Aside';
+import '../pages/Dashboard.css';
 
-const DeshboardLayout = () => {
-  return (
-    <div className='flex'>
-       <Aside></Aside>
-       <main className="flex-1 p-5">
+const DeshboardLayout = () => (
+  <div className="pm-dashboard-layout">
+    <Aside />
+    <main className="pm-dashboard-main">
+      <div className="pm-dashboard-main-inner">
         <Outlet />
-      </main>
-    </div>
-  )
-}
+      </div>
+    </main>
+  </div>
+);
 
-export default DeshboardLayout
+export default DeshboardLayout;

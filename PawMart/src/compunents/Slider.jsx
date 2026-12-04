@@ -96,7 +96,7 @@ const Slider = () => {
                   <p className="pm-home-hero-description">{slide.description}</p>
 
                   <div className="pm-home-hero-actions">
-                    <Link to="/petsSupplies" className="pm-home-hero-primary">
+                    <Link to={index === 2 ? "/food-accessories" : "/adopt"} className="pm-home-hero-primary">
                       {slide.primary}
                       <span aria-hidden="true">↗</span>
                     </Link>

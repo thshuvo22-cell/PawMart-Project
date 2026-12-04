@@ -7,13 +7,14 @@ import {
   FiX,
 } from "react-icons/fi";
 import "./Blog.css";
+import healthyPetsHero from "../assets/blog-healthy-pets.webp";
 
 const blogPosts = [
   {
     title: "5 Tips for Healthy Pets",
     excerpt: "Learn how to keep your furry friends happy and healthy with these simple tips.",
     date: "Jan 1, 2026",
-    image: "https://dta0yqvfnusiq.cloudfront.net/911vets/2020/08/Artboard-1-5f5a9960c0f15.jpg", // dog
+    image: healthyPetsHero, // Local PawMart featured image
   },
   {
     title: "Choosing the Right Pet Food",

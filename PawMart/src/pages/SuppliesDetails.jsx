@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { toast } from 'react-toastify';
-import { AuthContext } from '../Provider/AuthContext';
+import { AuthContext } from '../Provider/AuthProvider';
 import axios from 'axios';
 const SuppliesDetails = () => {
 
@@ -9,6 +9,7 @@ const SuppliesDetails = () => {
   const [service, setService] = useState([])
     const {id} = useParams()
     const {user} = useContext(AuthContext);
+    const isPetListing = String(service?.category || '').trim().toLowerCase() === 'pets';
 
     useEffect(()=>{
           fetch(`https://pawmarkt.vercel.app/services/${id}`)
@@ -73,10 +74,10 @@ const SuppliesDetails = () => {
         </div>
           <div className='flex justify-center place-items-center gap-2 my-4'>
               <div className='h-px w-16 bg-gray-400'></div>
-              <span className='text-sm text-gray-600'>Click Order Now button to order</span>
+              <span className='text-sm text-gray-600'>{isPetListing ? 'Click Adopt Now button to continue' : 'Click Order Now button to order'}</span>
               <div className='h-px w-16 bg-gray-400'></div>
            </div>
-           <label htmlFor="my_modal_7" className="btn btn-primary flex justify-items-center-safe">Order Now</label>
+           <label htmlFor="my_modal_7" className="btn btn-primary flex justify-items-center-safe">{isPetListing ? 'Adopt Now' : 'Order Now'}</label>
          </div>
           
           <input type="checkbox" id="my_modal_7" className="modal-toggle" />

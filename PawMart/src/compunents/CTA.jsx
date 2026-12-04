@@ -39,7 +39,7 @@ const CTA = () => {
               </p>
 
               <div className="pm-cta-actions">
-                <Link to="/petsSupplies" className="pm-cta-primary-link">
+                <Link to="/food-accessories" className="pm-cta-primary-link">
                   <span>Explore Services</span>
                   <FaArrowRight aria-hidden="true" />
                 </Link>

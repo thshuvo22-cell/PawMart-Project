@@ -5,8 +5,7 @@ import logo from '../assets/logo.jpeg';
 import { AuthContext } from '../Provider/AuthContext';
 import { signOut } from 'firebase/auth';
 import auth from '../firebase/firebase.config';
-import { FaHome } from 'react-icons/fa';
-import { FaServicestack } from 'react-icons/fa6';
+import { FaHome, FaPaw, FaShoppingBasket } from 'react-icons/fa';
 import { IoIosContact } from 'react-icons/io';
 import { SiMicrodotblog } from 'react-icons/si';
 import {
@@ -20,14 +19,16 @@ import { TbLogout } from 'react-icons/tb';
 import { CiLogin } from 'react-icons/ci';
 import { FiMenu, FiX, FiChevronDown, FiInfo } from 'react-icons/fi';
 
+// Keep the existing navigation UI and styling; only the destinations/order change.
 const navItems = [
   { to: '/', label: 'Home', icon: FaHome, end: true },
+  { to: '/adopt', label: 'Adopt', icon: FaPaw },
+  { to: '/food-accessories', label: 'Food & Accessories', icon: FaShoppingBasket },
   { to: '/about', label: 'About', icon: FiInfo },
-  { to: '/petsSupplies', label: 'Pets & Supplies', icon: FaServicestack },
   { to: '/contact', label: 'Contact', icon: IoIosContact },
 ];
 
-const memberItems = [
+const moreItems = [
   { to: '/blog', label: 'Blog', icon: SiMicrodotblog },
   { to: '/support', label: 'Support', icon: MdOutlineSupportAgent },
   { to: '/privacy', label: 'Privacy', icon: MdPrivacyTip },
@@ -120,12 +121,10 @@ const Navbar = () => {
 
         <nav aria-label="Main navigation" className="pm-desktop-nav">
           {renderLinks(navItems)}
-          {user && (
-            <div className="pm-nav-more">
-              <span className="pm-nav-more-label">More <FiChevronDown /></span>
-              <div className="pm-nav-dropdown">{renderLinks(memberItems)}</div>
-            </div>
-          )}
+          <div className="pm-nav-more" tabIndex={0}>
+            <span className="pm-nav-more-label">More <FiChevronDown /></span>
+            <div className="pm-nav-dropdown">{renderLinks(moreItems)}</div>
+          </div>
         </nav>
 
         <div className="pm-navbar-actions">
@@ -172,7 +171,8 @@ const Navbar = () => {
           <div id="pm-mobile-navigation" className="pm-mobile-panel">
             <nav aria-label="Mobile navigation" className="pm-mobile-nav">
               {renderLinks(navItems, true)}
-              {user && renderLinks(memberItems, true)}
+              <div className="pm-mobile-more-label">More</div>
+              {renderLinks(moreItems, true)}
               {user && (
                 <Link to="/dashboard" onClick={closeMobileMenu} className="pm-mobile-link pm-mobile-dashboard">
                   <MdDashboard /> <span>Dashboard</span>

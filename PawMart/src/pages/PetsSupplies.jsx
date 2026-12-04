@@ -1,168 +1,298 @@
-import React, { useEffect, useState } from 'react'
-import MyContainer from '../compunents/MyContainer';
-import { motion } from "motion/react";
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { FaMapMarkerAlt, FaTag } from "react-icons/fa";
-import { MdOutlineAttachMoney } from "react-icons/md";
+import {
+  FaArrowRight,
+  FaMapMarkerAlt,
+  FaPaw,
+  FaSlidersH,
+  FaTag,
+} from 'react-icons/fa';
+import { MdOutlineAttachMoney } from 'react-icons/md';
+import './PetsSupplies.css';
 
-// Keep the motion namespace explicitly referenced for base ESLint's unused-variable check.
-void motion;
+const SERVICES_API = 'https://pawmarkt.vercel.app/services';
+const PRODUCT_CATEGORIES = ['Food', 'Accessories', 'Care Product'];
+const LOCATIONS = ['Dhaka', 'Chattogram', 'Rajshahi', 'Sylhet', 'Khulna', 'Barishal'];
+const ITEMS_PER_PAGE = 12;
 
-
-const PetsSupplies = () => {
+/**
+ * Shared listing page for the Adopt and Pet Food & Accessories routes.
+ * Existing MongoDB records are read as-is; no records are migrated or changed.
+ * listingType="adopt"    -> category === "Pets"
+ * listingType="products" -> category !== "Pets"
+ */
+const PetsSupplies = ({ listingType = 'all' }) => {
   const [services, setServices] = useState([]);
   const [category, setCategory] = useState('');
+  const [location, setLocation] = useState('');
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 12;
+  const [loadError, setLoadError] = useState('');
+  const [retryKey, setRetryKey] = useState(0);
 
-  // Calculate total pages
-  const totalPages = Math.ceil(services.length / itemsPerPage);
+  const isAdoptPage = listingType === 'adopt';
+  const isProductsPage = listingType === 'products';
 
-  // Get current page items
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = services.slice(indexOfFirstItem, indexOfLastItem);
+  const pageEyebrow = isAdoptPage ? 'FIND YOUR NEW BEST FRIEND' : 'DISCOVER SOMETHING GOOD';
+  const pageDescription = isAdoptPage
+    ? 'Meet lovely pets waiting for a safe, caring and forever home.'
+    : isProductsPage
+      ? 'Explore food, accessories and everyday essentials for happier, healthier pets.'
+      : 'Explore pets and helpful essentials for every kind of companion.';
 
-  const handlePageChange = (pageNumber) => {
-    setCurrentPage(pageNumber);
-    window.scrollTo({ top: 0, behavior: "smooth" }); // scroll to top on page change
-  };
-    useEffect(() => {
-      let isActive = true;
+  useEffect(() => {
+    const controller = new AbortController();
 
-      fetch(`https://pawmarkt.vercel.app/services?category=${encodeURIComponent(category)}`)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`Unable to load services (HTTP ${response.status})`);
-          }
-          return response.json();
-        })
-        .then((data) => {
-          if (isActive) {
-            setServices(Array.isArray(data) ? data : []);
-          }
-        })
-        .catch((error) => {
-          if (isActive) {
-            console.error('Failed to load services:', error);
-            setServices([]);
-          }
-        })
-        .finally(() => {
-          if (isActive) {
-            setLoading(false);
-          }
+    const loadServices = async () => {
+      const params = new URLSearchParams();
+      if (isAdoptPage) params.set('category', 'Pets');
+      else if (category) params.set('category', category);
+      if (location) params.set('location', location);
+
+      try {
+        const query = params.toString();
+        const response = await fetch(`${SERVICES_API}${query ? `?${query}` : ''}`, {
+          signal: controller.signal,
         });
 
-      return () => {
-        isActive = false;
-      };
-    }, [category]);
-    console.log(category);
-  return (
-     <div>
-      <h1 className='text-3xl font-semibold mt-5 text-center bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent '>All Pet Care Services</h1>
-       <MyContainer>
-          <select  onChange={(e) => {
-            setLoading(true);
-            setCategory(e.target.value);
-          }}
-           defaultValue="Pick a color"     className="ml-10 w-40 select mt-6">
-              <option disabled={true}>Choose Category</option>
-            <option value="">All Services</option>
-            <option value="Pets" >Pets</option>
-            <option value="Food">Food</option>
-            <option value="Accessories">Accessories</option>
-            <option value="Care Product">Care Product</option>
-          </select>
-          {loading ? (
-          <div className='flex justify-center items-center h-64'>
-            <span className="loading loading-spinner loading-xl"></span>
-          </div>
-        ) : (  <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-5 gap-10 p-10 lg:p-0 mb-10'>
-          {
-            currentItems.map(services =>
-              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="card-wrapper" key={services._id}>
-                
-            <div className="card bg-base-100 shadow-md hover:shadow-xl transition-all duration-300 w-full max-w-sm mx-auto">
-            
-                              <figure className="overflow-hidden">
-                                <img
-                                  src={services?.image}
-                                  alt={services?.name}
-                                  className=" w-full h-52 sm:h-56 md:h-60 object-cover transition-transform duration-300 hover:scale-105" />
-                              </figure>
-            
-                              <div className="card-body p-5">
-                                <h2 className="card-title text-lg font-bold">
-                                  {services?.name}
-                                </h2>
-                                <div className="flex justify-between items-center text-sm font-medium opacity-80">
-                                  <p className="flex items-center gap-1">
-                                    <MdOutlineAttachMoney className="text-primary" />
-                                    {services?.price}
-                                  </p>
-            
-                                  <p className="flex items-center gap-1">
-                                    <FaMapMarkerAlt className="text-error" />
-                                    {services?.location}
-                                  </p>
-                                </div>
-                                <p className="flex items-center gap-2 text-sm font-medium opacity-70">
-                                  <FaTag className="text-success" />
-                                  {services?.category}
-                                </p>
-                                <div className="card-actions mt-4">
-                                  <Link to={`/details/${services._id}`} className="w-full">
-                                    <button className="btn btn-primary btn-sm w-full">
-                                      View Details
-                                    </button>
-                                  </Link>
-                                </div>
-                              </div>
-                            </div>
-          
-            </motion.div>
-            
-            )
+        if (!response.ok) {
+          throw new Error(`Unable to load listings (${response.status})`);
         }
+
+        const data = await response.json();
+        const records = Array.isArray(data) ? data : [];
+        const visibleRecords = records.filter((item) => {
+          const itemCategory = String(item?.category || '').trim().toLowerCase();
+          if (isAdoptPage) return itemCategory === 'pets';
+          if (isProductsPage) return itemCategory !== 'pets';
+          return true;
+        });
+
+        setServices(visibleRecords);
+        setCurrentPage(1);
+        setLoadError('');
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          console.error('PawMart listing load failed:', error);
+          setLoadError('We could not load the listings right now. Please try again.');
+          setServices([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    };
+
+    loadServices();
+    return () => controller.abort();
+  }, [category, location, isAdoptPage, isProductsPage, retryKey]);
+
+  const totalPages = Math.max(1, Math.ceil(services.length / ITEMS_PER_PAGE));
+  const currentItems = useMemo(() => {
+    const firstIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    return services.slice(firstIndex, firstIndex + ITEMS_PER_PAGE);
+  }, [services, currentPage]);
+
+  const categoryOptions = isAdoptPage
+    ? [{ value: '', label: 'All Pets' }]
+    : isProductsPage
+      ? [
+          { value: '', label: 'All Food & Accessories' },
+          ...PRODUCT_CATEGORIES.map((value) => ({ value, label: value })),
+        ]
+      : [
+          { value: '', label: 'All Listings' },
+          { value: 'Pets', label: 'Pets' },
+          ...PRODUCT_CATEGORIES.map((value) => ({ value, label: value })),
+        ];
+
+  const handleFilterChange = (setter) => (event) => {
+    setter(event.target.value);
+    setLoading(true);
+    setLoadError('');
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (pageNumber) => {
+    const safePage = Math.min(Math.max(pageNumber, 1), totalPages);
+    setCurrentPage(safePage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleRetry = () => {
+    setLoading(true);
+    setLoadError('');
+    setRetryKey((value) => value + 1);
+  };
+
+  return (
+    <main className="pm-listings-page">
+      <div className="pm-listings-glow pm-listings-glow-one" aria-hidden="true" />
+      <div className="pm-listings-glow pm-listings-glow-two" aria-hidden="true" />
+
+      <div className="pm-listings-shell">
+        <header className="pm-listings-header">
+          <div className="pm-listings-eyebrow">
+            <span className="pm-listings-eyebrow-icon"><FaPaw /></span>
+            {pageEyebrow}
+          </div>
+          <h1 className="pm-listings-title">
+            {isAdoptPage ? (
+              <>Adopt <span>a Pet</span></>
+            ) : isProductsPage ? (
+              <>Pet Food <span>&amp; Accessories</span></>
+            ) : (
+              <>Pet Care <span>Listings</span></>
+            )}
+          </h1>
+          <p className="pm-listings-description">{pageDescription}</p>
+          <div className="pm-listings-divider" aria-hidden="true">
+            <span />
+            <FaPaw />
+            <span />
+          </div>
+        </header>
+
+        <section className="pm-listings-filter" aria-label="Filter listings">
+          <div className="pm-listings-filter-heading">
+            <span className="pm-listings-filter-icon"><FaSlidersH /></span>
+            <div>
+              <h2>Find what you need</h2>
+              <p>Filter the collection by category and location</p>
+            </div>
+          </div>
+
+          <div className="pm-listings-filter-controls">
+            <label className="pm-listings-control">
+              <span>Category</span>
+              <select value={category} onChange={handleFilterChange(setCategory)} aria-label="Filter by category">
+                {categoryOptions.map((option) => (
+                  <option key={option.value || 'all'} value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </label>
+
+            <label className="pm-listings-control">
+              <span>Location</span>
+              <select value={location} onChange={handleFilterChange(setLocation)} aria-label="Filter by location">
+                <option value="">All Locations</option>
+                {LOCATIONS.map((value) => <option key={value} value={value}>{value}</option>)}
+              </select>
+            </label>
+          </div>
+
+          {(category || location) && (
+            <button
+              type="button"
+              className="pm-listings-clear"
+              onClick={() => {
+                setCategory('');
+                setLocation('');
+                setLoading(true);
+                setLoadError('');
+                setCurrentPage(1);
+              }}
+            >
+              Clear filters
+            </button>
+          )}
+        </section>
+
+        <div className="pm-listings-results-bar">
+          <p>
+            {loading ? 'Finding listings…' : (
+              <>
+                Showing <strong>{services.length}</strong> {isAdoptPage ? 'pets' : 'items'}
+              </>
+            )}
+          </p>
+          <span className="pm-listings-results-note">
+            <FaPaw /> {isAdoptPage ? 'Every pet deserves a loving home' : 'Made for every kind of pet parent'}
+          </span>
+        </div>
+
+        {loading ? (
+          <div className="pm-listings-state" role="status">
+            <span className="pm-listings-spinner" />
+            <p>Loading the PawMart collection…</p>
+          </div>
+        ) : loadError ? (
+          <div className="pm-listings-state pm-listings-empty">
+            <span className="pm-listings-empty-icon"><FaPaw /></span>
+            <h2>Something went wrong</h2>
+            <p>{loadError}</p>
+            <button type="button" onClick={handleRetry} className="pm-listings-retry">Try again <FaArrowRight /></button>
+          </div>
+        ) : currentItems.length > 0 ? (
+          <>
+            <div className="pm-listings-grid">
+              {currentItems.map((service, index) => (
+                <article className="pm-listing-card" key={service._id}>
+                  <Link to={`/details/${service._id}`} className="pm-listing-image-link" aria-label={`View ${service?.name || 'listing'} details`}>
+                    <div className="pm-listing-image-wrap">
+                      <img
+                        src={service?.image}
+                        alt={service?.name || 'PawMart listing'}
+                        className="pm-listing-image"
+                        loading="lazy"
+                      />
+                      <div className="pm-listing-image-shade" />
+                      <span className="pm-listing-category"><FaTag /> {service?.category || 'Pet Care'}</span>
+                      <span className="pm-listing-image-arrow"><FaArrowRight /></span>
+                      <span className="pm-listing-index">{String((currentPage - 1) * ITEMS_PER_PAGE + index + 1).padStart(2, '0')}</span>
+                    </div>
+                  </Link>
+
+                  <div className="pm-listing-card-body">
+                    <div className="pm-listing-card-kicker-row">
+                      <span className="pm-listing-card-kicker">PAWMART PICK</span>
+                      <span className="pm-listing-paw"><FaPaw /></span>
+                    </div>
+                    <h2 className="pm-listing-name">{service?.name || 'Pet care item'}</h2>
+                    <div className="pm-listing-meta-label">PRICE</div>
+                    <div className="pm-listing-price-location">
+                      <span className="pm-listing-price"><MdOutlineAttachMoney /> {service?.price ?? 'Contact for price'}</span>
+                      <span className="pm-listing-location"><FaMapMarkerAlt /> {service?.location || 'Location not specified'}</span>
+                    </div>
+                    <Link to={`/details/${service._id}`} className="pm-listing-details-link">
+                      View details <FaArrowRight />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="pm-listings-state pm-listings-empty">
+            <span className="pm-listings-empty-icon"><FaPaw /></span>
+            <h2>{isAdoptPage ? 'No pets listed yet' : 'No items found'}</h2>
+            <p>
+              {isAdoptPage
+                ? 'New pets added to PawMart will appear here.'
+                : 'Food, accessories and care products will appear here when listed.'}
+            </p>
+          </div>
+        )}
+
+        {!loading && !loadError && totalPages > 1 && (
+          <nav className="pm-listings-pagination" aria-label="Listings pages">
+            <button type="button" onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1}>Previous</button>
+            {Array.from({ length: totalPages }, (_, index) => (
+              <button
+                type="button"
+                key={index + 1}
+                onClick={() => handlePageChange(index + 1)}
+                className={currentPage === index + 1 ? 'is-active' : ''}
+                aria-current={currentPage === index + 1 ? 'page' : undefined}
+              >
+                {index + 1}
+              </button>
+            ))}
+            <button type="button" onClick={() => handlePageChange(currentPage + 1)} disabled={currentPage === totalPages}>Next</button>
+          </nav>
+        )}
       </div>
-    )}
-      
-       </MyContainer>
-       {/* ===== PAGINATION ===== */}
-      <div className="flex justify-center items-center gap-2 mb-10">
-        <button
-          onClick={() => handlePageChange(currentPage - 1)}
-          disabled={currentPage === 1}
-          className="btn btn-outline btn-sm"
-        >
-          Prev
-        </button>
+    </main>
+  );
+};
 
-        {Array.from({ length: totalPages }, (_, idx) => (
-          <button
-            key={idx + 1}
-            onClick={() => handlePageChange(idx + 1)}
-            className={`btn btn-sm ${
-              currentPage === idx + 1 ? "btn-primary" : "btn-outline"
-            }`}
-          >
-            {idx + 1}
-          </button>
-        ))}
-
-        <button
-          onClick={() => handlePageChange(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          className="btn btn-outline btn-sm"
-        >
-          Next
-        </button>
-      </div>
-    </div>
-  )
-}
-
-export default PetsSupplies
+export default PetsSupplies;

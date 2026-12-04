@@ -1,5 +1,5 @@
 
-import { createHashRouter } from "react-router";
+import { createHashRouter, Navigate } from "react-router";
 import MainLayout from "../layout/MainLayout";
 import Home from "../pages/Home";
 import MyProfile from "../pages/MyProfile";
@@ -9,7 +9,8 @@ import PrivateRoute from "./PrivateRoute";
 import ForgetPass from "../pages/ForgetPass";
 import Error from "../pages/Error";
 import MyOrders from "../pages/MyOrders";
-import PetsSupplies from "../pages/PetsSupplies";
+import Adopt from "../pages/Adopt";
+import FoodAccessories from "../pages/FoodAccessories";
 import MyListing from "../pages/MyListing";
 import UpdateListing from "../pages/UpdateListing";
 import SuppliesDetails from "../pages/SuppliesDetails";
@@ -36,8 +37,17 @@ export const router = createHashRouter([
         element: <Home />,
       },
       {
+        path: "/adopt",
+        element: <Adopt />,
+      },
+      {
+        path: "/food-accessories",
+        element: <FoodAccessories />,
+      },
+      // Keep the previous URL working, but send visitors to the new pet-only section.
+      {
         path: "/petsSupplies",
-        element: <PetsSupplies />,
+        element: <Navigate to="/adopt" replace />,
       },
       {
         path: "/myProfile",

@@ -1,116 +1,83 @@
-import React, { useContext, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
-import { AuthContext } from "../Provider/AuthContext";
-import { MdDashboard, MdPerson, MdListAlt, MdAdd, MdManageAccounts, MdShoppingCart } from "react-icons/md";
-import { RiUserSettingsFill } from "react-icons/ri";
-import { MdMenu } from "react-icons/md";
-import { FaStepBackward } from "react-icons/fa";
-
+import React, { useContext, useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { AuthContext } from '../Provider/AuthContext';
+import {
+  FiArrowLeft,
+  FiBox,
+  FiHome,
+  FiLayout,
+  FiList,
+  FiMenu,
+  FiPlus,
+  FiShoppingBag,
+  FiShoppingCart,
+  FiShield,
+  FiUser,
+  FiUsers,
+  FiX,
+} from 'react-icons/fi';
 
 const Aside = () => {
-  const { role } = useContext(AuthContext);
-  const [isOpen, setIsOpen] = useState(false); // start closed for mobile
+  const { role, user } = useContext(AuthContext);
+  const [isOpen, setIsOpen] = useState(false);
+  const isAdmin = role === 'admin';
+  const displayName = user?.displayName || user?.name || user?.email?.split('@')[0] || (isAdmin ? 'Administrator' : 'Pet parent');
+  const avatar = user?.photoURL || user?.photoUrl;
 
+  const linkClasses = ({ isActive }) => `pm-dashboard-nav-link${isActive ? ' is-active' : ''}`;
+  const closeMenu = () => setIsOpen(false);
 
-  const linkClasses = ({ isActive }) =>
-    `flex items-center gap-2 p-2 rounded-md transition ${
-      isActive ? "bg-blue-100 text-blue-600 font-semibold" : "text-gray-700 hover:bg-gray-100"
-    }`;
+  const navLink = (to, label, Icon, end = false) => (
+    <NavLink key={to} to={to} end={end} onClick={closeMenu} className={linkClasses}>
+      <span className="pm-dashboard-nav-icon"><Icon /></span>
+      <span>{label}</span>
+      <span className="pm-dashboard-nav-active-mark" aria-hidden="true" />
+    </NavLink>
+  );
 
   return (
     <>
-      {/* Mobile toggle button */}
-      <button
-        className="md:hidden fixed top-4 left-4 z-50 bg-blue-500 text-white p-2 rounded-md shadow-md hover:bg-blue-600 transition"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {isOpen ? <MdMenu /> : <MdMenu />}
+      <button type="button" className="pm-dashboard-mobile-toggle" onClick={() => setIsOpen((current) => !current)} aria-label={isOpen ? 'Close dashboard navigation' : 'Open dashboard navigation'} aria-expanded={isOpen}>
+        {isOpen ? <FiX /> : <FiMenu />}
       </button>
+      {isOpen && <button type="button" className="pm-dashboard-sidebar-backdrop" onClick={closeMenu} aria-label="Close navigation" />}
 
-      {/* Mobile backdrop */}
-      {isOpen && (
-        <div
-          className="fixed inset-0  bg-opacity-30 z-40 md:hidden"
-          onClick={() => setIsOpen(false)}
-        ></div>
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`
-          fixed top-0 left-0 h-screen w-64 bg-white shadow-lg p-6 z-50
-          transform transition-transform duration-300
-          ${isOpen ? "translate-x-0" : "-translate-x-full"}
-          md:translate-x-0 md:relative
-        `}
-      >
-        {/* Dashboard Title */}
-        <div className="flex items-center gap-2 mb-8">
-          <MdDashboard className="text-2xl text-blue-500" />
-          <Link to={'/dashboard'}>
-          <h2 className="text-2xl font-bold text-blue-600">
-            {role === "admin" ? "Admin Dashboard" : "Customer Dashboard"}
-          </h2>
-          </Link>
-        </div>
-
-        {/* Navigation Links */}
-        <ul className="flex flex-col gap-2 text-gray-700 font-medium">
-          {role === "admin" && (
-            <>
-              <li>
-                <NavLink to="/dashboard/myProfile" onClick={() => setIsOpen(false)} className={linkClasses}>
-                  <MdPerson /> My Profile
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/dashboard/manage-services" onClick={() => setIsOpen(false)} className={linkClasses}>
-                  <MdManageAccounts /> Manage Services
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/dashboard/manage-users" onClick={() => setIsOpen(false)} className={linkClasses}>
-                  <RiUserSettingsFill /> Manage Users
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/dashboard/all-orders" onClick={() => setIsOpen(false)} className={linkClasses}>
-                  <MdShoppingCart /> All Orders
-                </NavLink>
-              </li>
-            </>
-          )}
-
-          {role === "customer" && (
-            <>
-              <li>
-                <NavLink to="/dashboard/myProfile" onClick={() => setIsOpen(false)} className={linkClasses}>
-                  <MdPerson /> My Profile
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/dashboard/mylisting" onClick={() => setIsOpen(false)} className={linkClasses}>
-                  <MdListAlt /> My Listings
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/dashboard/add-listing" onClick={() => setIsOpen(false)} className={linkClasses}>
-                  <MdAdd /> Add Listing
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/dashboard/myorders" onClick={() => setIsOpen(false)} className={linkClasses}>
-                  <MdShoppingCart /> My Orders
-                </NavLink>
-              </li>
-            </>
-          )}
-        </ul>
-        <Link
-          to={'/'}
-          className="mt-8 w-full flex items-center justify-center gap-2 bg-red-500 text-white py-2 rounded-lg font-semibold hover:bg-red-600 transition"
-        ><FaStepBackward /> Back to Home
+      <aside className={`pm-dashboard-sidebar${isOpen ? ' is-open' : ''}`}>
+        <Link to="/dashboard" className="pm-dashboard-brand" onClick={closeMenu}>
+          <span className="pm-dashboard-brand-mark"><FiShield /></span>
+          <span className="pm-dashboard-brand-copy"><strong>PawMart<span>.</span></strong><small>CARE · COMMUNITY · WELLNESS</small></span>
         </Link>
+
+        <div className="pm-dashboard-sidebar-label">WORKSPACE</div>
+        <nav className="pm-dashboard-nav" aria-label="Dashboard navigation">
+          {navLink('/dashboard', 'Overview', FiLayout, true)}
+          {navLink('/dashboard/myProfile', 'My Profile', FiUser)}
+
+          {isAdmin ? (
+            <>
+              <div className="pm-dashboard-sidebar-label pm-dashboard-sidebar-label-spaced">ADMINISTRATION</div>
+              {navLink('/dashboard/manage-services', 'Manage Listings', FiBox)}
+              {navLink('/dashboard/manage-users', 'Manage Users', FiUsers)}
+              {navLink('/dashboard/all-orders', 'All Orders', FiShoppingCart)}
+            </>
+          ) : (
+            <>
+              <div className="pm-dashboard-sidebar-label pm-dashboard-sidebar-label-spaced">MY PAWMART</div>
+              {navLink('/dashboard/mylisting', 'My Listings', FiList)}
+              {navLink('/dashboard/add-listing', 'Add Listing', FiPlus)}
+              {navLink('/dashboard/myorders', 'My Orders', FiShoppingBag)}
+            </>
+          )}
+        </nav>
+
+        <div className="pm-dashboard-sidebar-bottom">
+          <div className="pm-dashboard-user-card">
+            <span className="pm-dashboard-user-avatar">{avatar ? <img src={avatar} alt="" /> : displayName.charAt(0).toUpperCase()}</span>
+            <span className="pm-dashboard-user-copy"><strong>{displayName}</strong><small>{isAdmin ? 'Administrator' : 'Customer account'}</small></span>
+            <span className="pm-dashboard-user-status" title="Signed in" />
+          </div>
+          <Link to="/" className="pm-dashboard-home-link" onClick={closeMenu}><FiArrowLeft /> Back to website <FiHome className="pm-dashboard-home-icon" /></Link>
+        </div>
       </aside>
     </>
   );

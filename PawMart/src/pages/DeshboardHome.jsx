@@ -3,18 +3,17 @@ import { AuthContext } from '../Provider/AuthContext';
 import CustomerHome from './CustomerHome';
 import AdminHome from './AdminHome';
 
-
-
 const DashboardHome = () => {
-  const { role } = useContext(AuthContext); // get role from AuthContext
+  const { role, loading } = useContext(AuthContext);
 
-  return (
-    <div className="p-6">
-      {role === 'admin' && <AdminHome></AdminHome>}
-      {role === 'customer' && <CustomerHome />}
-      {!role && <p className="text-gray-500">Loading...</p>}
-    </div>
-  );
+  if (loading) {
+    return <div className="pm-dash-chart-loading">Preparing your PawMart dashboard…</div>;
+  }
+
+  if (role === 'admin') return <AdminHome />;
+  if (role === 'customer') return <CustomerHome />;
+
+  return <div className="pm-dash-list-empty">Your dashboard role could not be determined.</div>;
 };
 
 export default DashboardHome;
