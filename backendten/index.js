@@ -1,3 +1,4 @@
+
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const express = require('express');
 const cors = require('cors');
@@ -16,6 +17,22 @@ app.use((req, res, next) => {
 
 
 // ========================================
+// SHARED HELPERS
+// ========================================
+
+const cleanString = (value, maxLength = 500) =>
+  String(value ?? '').trim().slice(0, maxLength);
+
+const toPrice = (value) => {
+  const parsed = Number(String(value ?? '').replace(/[^0-9.]/g, ''));
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+};
+
+const isValidEmail = (value) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim());
+
+
+// ========================================
 // PAWMART LIVE CATALOG CONNECTION
 // ========================================
 
@@ -24,9 +41,7 @@ const CATALOG_API_BASE = 'https://pawmarkt.vercel.app';
 const readCatalogJson = async (url) => {
   const response = await fetch(url, {
     method: 'GET',
-    headers: {
-      Accept: 'application/json'
-    },
+    headers: { Accept: 'application/json' },
     signal: AbortSignal.timeout(15000)
   });
 
@@ -39,27 +54,14 @@ const readCatalogJson = async (url) => {
   return response.json();
 };
 
-
-// Fetch all listings
-
 const fetchCatalogServices = async ({ category, location } = {}) => {
   const params = new URLSearchParams();
 
-  if (category) {
-    params.set('category', String(category));
-  }
+  if (category) params.set('category', String(category));
+  if (location) params.set('location', String(location));
 
-  if (location) {
-    params.set('location', String(location));
-  }
-
-  const query = params.toString()
-    ? `?${params.toString()}`
-    : '';
-
-  const data = await readCatalogJson(
-    `${CATALOG_API_BASE}/services${query}`
-  );
+  const query = params.toString() ? `?${params.toString()}` : '';
+  const data = await readCatalogJson(`${CATALOG_API_BASE}/services${query}`);
 
   if (!Array.isArray(data)) {
     throw new Error('Catalog API did not return a listing array.');
@@ -68,55 +70,72 @@ const fetchCatalogServices = async ({ category, location } = {}) => {
   return data;
 };
 
-
-// Fetch individual listing
-
 const fetchCatalogListing = async (listingId) => {
   const id = String(listingId || '').trim();
 
-  if (!ObjectId.isValid(id)) {
-    return null;
-  }
+  if (!ObjectId.isValid(id)) return null;
 
   const listing = await readCatalogJson(
     `${CATALOG_API_BASE}/services/${encodeURIComponent(id)}`
   );
 
-  if (!listing || Array.isArray(listing)) {
-    return null;
-  }
+  if (!listing || Array.isArray(listing)) return null;
 
   const returnedId = listing._id || listing.id;
-
-  if (returnedId && String(returnedId) !== id) {
-    return null;
-  }
+  if (returnedId && String(returnedId) !== id) return null;
 
   return listing;
 };
 
 
-const toPrice = (value) => {
-  const parsed = Number(
-    String(value ?? '').replace(/[^0-9.]/g, '')
+// ========================================
+// APPOINTMENT SCHEDULING HELPERS
+// ========================================
+
+const APPOINTMENT_TIME_SLOTS = [
+  '10:00 AM - 11:00 AM',
+  '11:00 AM - 12:00 PM',
+  '12:00 PM - 1:00 PM',
+  '1:00 PM - 2:00 PM',
+  '2:00 PM - 3:00 PM',
+  '3:00 PM - 4:00 PM',
+  '4:00 PM - 5:00 PM'
+];
+
+const appointmentGetDhakaDateString = (date = new Date()) => {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Dhaka',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(date);
+
+  const values = Object.fromEntries(
+    parts.map((part) => [part.type, part.value])
   );
 
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+  return `${values.year}-${values.month}-${values.day}`;
+};
+
+const appointmentAddDaysToDateString = (dateString, days) => {
+  const [year, month, day] = dateString.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day + days));
+
+  return [
+    date.getUTCFullYear(),
+    String(date.getUTCMonth() + 1).padStart(2, '0'),
+    String(date.getUTCDate()).padStart(2, '0')
+  ].join('-');
 };
 
 
-const cleanString = (value, maxLength = 500) =>
-  String(value ?? '').trim().slice(0, maxLength);
-
-
 // ========================================
-// DATABASE CONNECTION
+// DATABASE CONNECTION AND API ROUTES
 // ========================================
 
 async function run() {
-
   if (!process.env.DB_USER || !process.env.DB_PASS) {
-    throw new Error('DB_USER and DB_PASS must be set in .env');
+    throw new Error('DB_USER and DB_PASS must be set in backendten/.env');
   }
 
   const uri =
@@ -133,7 +152,6 @@ async function run() {
   await client.connect();
 
   const database = client.db('petService');
-
   const ordersCollections = database.collection('orders');
   const usersCollection = database.collection('users');
   const appointmentsCollection = database.collection('appointments');
@@ -142,16 +160,16 @@ async function run() {
   await client.db('admin').command({ ping: 1 });
 
   console.log('MongoDB connected successfully!');
+  console.log('Database:', database.databaseName);
   console.log('PawMart catalog source:', CATALOG_API_BASE);
 
 
-// ========================================
-// PAWCARE AI - PET HEALTH ASSISTANT
-// ========================================
+  // ========================================
+  // PAWCARE AI - PET HEALTH ASSISTANT
+  // ========================================
 
   app.post('/api/pet-ai/chat', async (req, res) => {
     try {
-
       const { message, petType, petName, petAge } = req.body || {};
 
       if (typeof message !== 'string' || !message.trim()) {
@@ -178,10 +196,7 @@ async function run() {
       }
 
       const { GoogleGenAI } = await import('@google/genai');
-
-      const ai = new GoogleGenAI({
-        apiKey
-      });
+      const ai = new GoogleGenAI({ apiKey });
 
       const systemInstruction = `
 You are PawCare AI, a helpful pet health and care assistant inside the PawMart website.
@@ -197,7 +212,6 @@ Your responsibilities:
 6. Suggest when the owner should consult a qualified veterinarian.
 
 IMPORTANT HEALTH SAFETY RULES:
-
 - Never claim that you have confirmed or diagnosed a disease.
 - Explain possible conditions, not definite diagnoses.
 - Never prescribe medication or provide drug dosages.
@@ -243,7 +257,6 @@ Please provide safe and helpful pet health guidance.
         success: true,
         answer: response.text || 'Sorry, I could not generate a response.'
       });
-
     } catch (error) {
       console.error('PawCare AI Error:', error);
 
@@ -257,89 +270,148 @@ Please provide safe and helpful pet health guidance.
   console.log('PawCare AI route registered successfully');
 
 
-// ========================================
-// APPOINTMENTS
-// ========================================
+  // ========================================
+  // APPOINTMENTS - FLEXIBLE SCHEDULING
+  // ========================================
 
   app.post('/appointments', async (req, res) => {
     try {
-
       const {
         doctorName,
         doctorSpecialty,
-        customerEmail
+        customerEmail,
+        petName,
+        petType,
+        appointmentDate,
+        preferredTime,
+        priority,
+        reason,
+        phoneNumber,
+        note
       } = req.body || {};
 
-      if (!doctorName || !customerEmail) {
+      const requiredFields = [
+        doctorName,
+        customerEmail,
+        petName,
+        petType,
+        appointmentDate,
+        preferredTime,
+        priority,
+        reason
+      ];
+
+      if (requiredFields.some((value) => !String(value || '').trim())) {
         return res.status(400).json({
-          message: 'Doctor name and customer email are required.'
+          success: false,
+          message: 'Please complete all required appointment details.'
         });
       }
 
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Dhaka',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).formatToParts(new Date());
+      const safeEmail = cleanString(customerEmail, 200).toLowerCase();
 
-      const getPart = (type) =>
-        parts.find(item => item.type === type).value;
+      if (!isValidEmail(safeEmail)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please provide a valid email address.'
+        });
+      }
 
-      const tomorrow = new Date(Date.UTC(
-        Number(getPart('year')),
-        Number(getPart('month')) - 1,
-        Number(getPart('day')) + 1
-      ));
+      const safeDate = String(appointmentDate).trim();
+      const parsedDate = new Date(`${safeDate}T00:00:00.000Z`);
 
-      const appointmentDate = [
-        tomorrow.getUTCFullYear(),
-        String(tomorrow.getUTCMonth() + 1).padStart(2, '0'),
-        String(tomorrow.getUTCDate()).padStart(2, '0')
-      ].join('-');
+      const isValidDate =
+        /^\d{4}-\d{2}-\d{2}$/.test(safeDate) &&
+        !Number.isNaN(parsedDate.getTime()) &&
+        parsedDate.toISOString().slice(0, 10) === safeDate;
+
+      if (!isValidDate) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please select a valid appointment date.'
+        });
+      }
+
+      const minimumDate = appointmentAddDaysToDateString(
+        appointmentGetDhakaDateString(),
+        1
+      );
+
+      if (safeDate < minimumDate) {
+        return res.status(400).json({
+          success: false,
+          message: 'Appointments can only be requested from tomorrow onward.'
+        });
+      }
+
+      if (!APPOINTMENT_TIME_SLOTS.includes(preferredTime)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please select one of the available preferred time windows.'
+        });
+      }
+
+      const safePriority = String(priority).toLowerCase();
+
+      if (!['standard', 'urgent'].includes(safePriority)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid appointment priority.'
+        });
+      }
 
       const appointment = {
         doctorName: cleanString(doctorName, 150),
-        doctorSpecialty: cleanString(doctorSpecialty, 150),
-        customerEmail: cleanString(customerEmail, 200).toLowerCase(),
-        appointmentDate,
+        doctorSpecialty: cleanString(doctorSpecialty, 180),
+        customerEmail: safeEmail,
+        petName: cleanString(petName, 80),
+        petType: cleanString(petType, 30),
+        appointmentDate: safeDate,
+        preferredTime,
+        priority: safePriority,
+        reason: cleanString(reason, 120),
+        phoneNumber: cleanString(phoneNumber, 30),
+        note: cleanString(note, 1000),
         visitingHours: '10:00 AM - 5:00 PM',
-        status: 'Booked',
+        status: 'Pending confirmation',
         createdAt: new Date()
       };
 
       const result = await appointmentsCollection.insertOne(appointment);
 
+      const savedAppointment = {
+        ...appointment,
+        _id: result.insertedId
+      };
+
       return res.status(201).json({
         success: true,
-        message: 'Appointment booked successfully!',
-        appointmentId: result.insertedId,
-        appointment
+        message: 'Appointment request received. Availability is pending confirmation.',
+        appointment: savedAppointment
       });
-
     } catch (error) {
       console.error('Appointment booking error:', error);
 
       return res.status(500).json({
-        message: 'Failed to book appointment.'
+        success: false,
+        message: 'Failed to submit appointment request.'
       });
     }
   });
 
 
-// ========================================
-// USERS
-// ========================================
+  // ========================================
+  // USERS
+  // ========================================
 
   app.post('/users', async (req, res) => {
     try {
-
       const user = req.body || {};
       const email = cleanString(user.email, 200).toLowerCase();
 
-      if (!email) {
+      if (!isValidEmail(email)) {
         return res.status(400).json({
-          message: 'User email is required.'
+          message: 'A valid user email is required.'
         });
       }
 
@@ -360,9 +432,7 @@ Please provide safe and helpful pet health guidance.
       };
 
       const result = await usersCollection.insertOne(newUser);
-
       return res.status(201).json(result);
-
     } catch (error) {
       console.error('User registration error:', error);
 
@@ -372,15 +442,11 @@ Please provide safe and helpful pet health guidance.
     }
   });
 
-
   app.get('/users/:email', async (req, res) => {
     try {
-
       const email = cleanString(req.params.email, 200).toLowerCase();
       const result = await usersCollection.findOne({ email });
-
       return res.status(200).json(result);
-
     } catch (error) {
       console.error('Get user error:', error);
 
@@ -390,14 +456,10 @@ Please provide safe and helpful pet health guidance.
     }
   });
 
-
   app.get('/users', async (req, res) => {
     try {
-
       const result = await usersCollection.find().toArray();
-
       return res.status(200).json(result);
-
     } catch (error) {
       console.error('Get users error:', error);
 
@@ -407,10 +469,8 @@ Please provide safe and helpful pet health guidance.
     }
   });
 
-
   app.delete('/users/:id', async (req, res) => {
     try {
-
       if (!ObjectId.isValid(req.params.id)) {
         return res.status(400).json({
           message: 'Invalid user ID.'
@@ -422,7 +482,6 @@ Please provide safe and helpful pet health guidance.
       });
 
       return res.status(200).json(result);
-
     } catch (error) {
       console.error('Delete user error:', error);
 
@@ -433,24 +492,19 @@ Please provide safe and helpful pet health guidance.
   });
 
 
-// ========================================
-// PAWMART SERVICES
-// ========================================
-
-// Existing create route retained
+  // ========================================
+  // PAWMART SERVICES
+  // ========================================
 
   app.post('/services', async (req, res) => {
     try {
-
       const data = {
         ...(req.body || {}),
         createdAt: new Date()
       };
 
       const result = await database.collection('service').insertOne(data);
-
       return res.status(201).json(result);
-
     } catch (error) {
       console.error('Create service error:', error);
 
@@ -460,19 +514,14 @@ Please provide safe and helpful pet health guidance.
     }
   });
 
-
-// GET ALL SERVICES FROM ORIGINAL LIVE CATALOG
-
   app.get('/services', async (req, res) => {
     try {
-
       const result = await fetchCatalogServices({
         category: req.query.category,
         location: req.query.location
       });
 
       return res.status(200).json(result);
-
     } catch (error) {
       console.error('Services fetch error:', error);
 
@@ -483,12 +532,8 @@ Please provide safe and helpful pet health guidance.
     }
   });
 
-
-// GET SINGLE SERVICE
-
   app.get('/services/:id', async (req, res) => {
     try {
-
       const result = await fetchCatalogListing(req.params.id);
 
       if (!result) {
@@ -499,7 +544,6 @@ Please provide safe and helpful pet health guidance.
       }
 
       return res.status(200).json(result);
-
     } catch (error) {
       console.error('Listing details error:', error);
 
@@ -510,12 +554,8 @@ Please provide safe and helpful pet health guidance.
     }
   });
 
-
-// GET USER LISTINGS
-
   app.get('/myservices', async (req, res) => {
     try {
-
       const email = cleanString(req.query.email, 200).toLowerCase();
 
       if (!email) {
@@ -528,10 +568,7 @@ Please provide safe and helpful pet health guidance.
         `${CATALOG_API_BASE}/myservices?email=${encodeURIComponent(email)}`
       );
 
-      return res.status(200).json(
-        Array.isArray(data) ? data : []
-      );
-
+      return res.status(200).json(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error('My services fetch error:', error);
 
@@ -541,12 +578,8 @@ Please provide safe and helpful pet health guidance.
     }
   });
 
-
-// LOCAL SERVICE UPDATE
-
   app.put('/update/:id', async (req, res) => {
     try {
-
       if (!ObjectId.isValid(req.params.id)) {
         return res.status(400).json({
           message: 'Invalid listing ID.'
@@ -559,7 +592,6 @@ Please provide safe and helpful pet health guidance.
       );
 
       return res.status(200).json(result);
-
     } catch (error) {
       console.error('Update service error:', error);
 
@@ -569,12 +601,8 @@ Please provide safe and helpful pet health guidance.
     }
   });
 
-
-// LOCAL SERVICE DELETE
-
   app.delete('/delete/:id', async (req, res) => {
     try {
-
       if (!ObjectId.isValid(req.params.id)) {
         return res.status(400).json({
           message: 'Invalid listing ID.'
@@ -586,7 +614,6 @@ Please provide safe and helpful pet health guidance.
       });
 
       return res.status(200).json(result);
-
     } catch (error) {
       console.error('Delete service error:', error);
 
@@ -597,13 +624,12 @@ Please provide safe and helpful pet health guidance.
   });
 
 
-// ========================================
-// PAWMART CART - PRODUCT BULK CHECKOUT
-// ========================================
+  // ========================================
+  // PAWMART CART - PRODUCT BULK CHECKOUT
+  // ========================================
 
   app.post('/orders/bulk', async (req, res) => {
     try {
-
       const {
         items,
         buyerName,
@@ -628,7 +654,14 @@ Please provide safe and helpful pet health guidance.
         });
       }
 
-      const invalidItem = items.find(item =>
+      if (!isValidEmail(buyerEmail)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please provide a valid buyer email.'
+        });
+      }
+
+      const invalidItem = items.find((item) =>
         !ObjectId.isValid(String(item?.productId || '')) ||
         !Number.isInteger(Number(item?.quantity)) ||
         Number(item.quantity) < 1 ||
@@ -642,13 +675,11 @@ Please provide safe and helpful pet health guidance.
         });
       }
 
-      // Verify actual products from the original live catalog
-
       const catalogProducts = await Promise.all(
-        items.map(item => fetchCatalogListing(item.productId))
+        items.map((item) => fetchCatalogListing(item.productId))
       );
 
-      const invalidProductIndex = catalogProducts.findIndex(product =>
+      const invalidProductIndex = catalogProducts.findIndex((product) =>
         !product ||
         String(product.category || '').trim().toLowerCase() === 'pets'
       );
@@ -661,14 +692,12 @@ Please provide safe and helpful pet health guidance.
       }
 
       const createdAt = new Date();
-
       const safeGroupId = cleanString(
         orderGroupId || `pm-${createdAt.getTime()}`,
         100
       );
 
       const orderDocuments = catalogProducts.map((product, index) => {
-
         const item = items[index];
 
         return {
@@ -677,17 +706,13 @@ Please provide safe and helpful pet health guidance.
           productName: cleanString(product.name || 'PawMart Product', 200),
           category: cleanString(product.category, 80),
           image: cleanString(product.image, 2000),
-
           buyerName: cleanString(buyerName, 150),
           buyerEmail: cleanString(buyerEmail, 200).toLowerCase(),
-
           quantity: Number(item.quantity),
           price: toPrice(product.price),
-
           address: cleanString(address, 500),
           phoneNumber: cleanString(phoneNumber, 50),
           additonalNote: cleanString(additonalNote, 1000),
-
           date: createdAt,
           status: 'Pending',
           createdAt
@@ -705,7 +730,6 @@ Please provide safe and helpful pet health guidance.
         orderGroupId: safeGroupId,
         insertedCount: result.insertedCount
       });
-
     } catch (error) {
       console.error('Product checkout error:', error);
 
@@ -717,13 +741,12 @@ Please provide safe and helpful pet health guidance.
   });
 
 
-// ========================================
-// PAWMART CART - PET ADOPTION REQUEST
-// ========================================
+  // ========================================
+  // PAWMART CART - PET ADOPTION REQUEST
+  // ========================================
 
   app.post('/adoptions/bulk', async (req, res) => {
     try {
-
       const {
         requests,
         requesterName,
@@ -754,7 +777,14 @@ Please provide safe and helpful pet health guidance.
         });
       }
 
-      const invalidRequest = requests.find(request =>
+      if (!isValidEmail(requesterEmail)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Please provide a valid requester email.'
+        });
+      }
+
+      const invalidRequest = requests.find((request) =>
         !ObjectId.isValid(String(request?.listingId || ''))
       );
 
@@ -765,13 +795,11 @@ Please provide safe and helpful pet health guidance.
         });
       }
 
-      // Verify actual pets from the original live catalog
-
       const catalogPets = await Promise.all(
-        requests.map(request => fetchCatalogListing(request.listingId))
+        requests.map((request) => fetchCatalogListing(request.listingId))
       );
 
-      const invalidPetIndex = catalogPets.findIndex(pet =>
+      const invalidPetIndex = catalogPets.findIndex((pet) =>
         !pet ||
         String(pet.category || '').trim().toLowerCase() !== 'pets'
       );
@@ -784,37 +812,26 @@ Please provide safe and helpful pet health guidance.
       }
 
       const createdAt = new Date();
-
       const safeGroupId = cleanString(
         adoptionGroupId || `adopt-${createdAt.getTime()}`,
         100
       );
 
-      const adoptionDocuments = catalogPets.map(pet => ({
-
+      const adoptionDocuments = catalogPets.map((pet) => ({
         adoptionGroupId: safeGroupId,
-
         listingId: String(pet._id || pet.id),
         petName: cleanString(pet.name || 'Pet listing', 200),
         category: 'Pets',
         image: cleanString(pet.image, 2000),
-
-        ownerEmail: cleanString(
-          pet.email || pet.ownerEmail,
-          200
-        ).toLowerCase(),
-
+        ownerEmail: cleanString(pet.email || pet.ownerEmail, 200).toLowerCase(),
         listedPrice: toPrice(pet.price),
         location: cleanString(pet.location, 150),
-
         requesterName: cleanString(requesterName, 150),
         requesterEmail: cleanString(requesterEmail, 200).toLowerCase(),
         requesterUid: cleanString(requesterUid, 200),
         requesterPhone: cleanString(requesterPhone, 50),
         requesterAddress: cleanString(requesterAddress, 500),
-
         message: cleanString(message, 1500),
-
         status: 'Pending',
         createdAt
       }));
@@ -830,7 +847,6 @@ Please provide safe and helpful pet health guidance.
         adoptionGroupId: safeGroupId,
         insertedCount: result.insertedCount
       });
-
     } catch (error) {
       console.error('Adoption request error:', error);
 
@@ -842,17 +858,14 @@ Please provide safe and helpful pet health guidance.
   });
 
 
-// ========================================
-// EXISTING SINGLE ORDER API
-// ========================================
+  // ========================================
+  // EXISTING SINGLE ORDER API
+  // ========================================
 
   app.post('/orders', async (req, res) => {
     try {
-
       const result = await ordersCollections.insertOne(req.body || {});
-
       return res.status(201).json(result);
-
     } catch (error) {
       console.error('Create order error:', error);
 
@@ -862,17 +875,14 @@ Please provide safe and helpful pet health guidance.
     }
   });
 
-
   app.get('/orders', async (req, res) => {
     try {
-
       const result = await ordersCollections
         .find()
         .sort({ createdAt: -1 })
         .toArray();
 
       return res.status(200).json(result);
-
     } catch (error) {
       console.error('Get orders error:', error);
 
@@ -883,13 +893,12 @@ Please provide safe and helpful pet health guidance.
   });
 
 
-// ========================================
-// DASHBOARD STATISTICS
-// ========================================
+  // ========================================
+  // DASHBOARD STATISTICS
+  // ========================================
 
   app.get('/stats', async (req, res) => {
     try {
-
       const [usersCount, ordersCount, localServicesCount] =
         await Promise.all([
           usersCollection.countDocuments(),
@@ -913,7 +922,6 @@ Please provide safe and helpful pet health guidance.
         servicesCount,
         ordersCount
       });
-
     } catch (error) {
       console.error('Stats error:', error);
 
@@ -924,18 +932,18 @@ Please provide safe and helpful pet health guidance.
   });
 
 
-// ========================================
-// ROOT ROUTE
-// ========================================
+  // ========================================
+  // ROOT ROUTE
+  // ========================================
 
   app.get('/', (req, res) => {
     res.status(200).send('PawMart backend is running.');
   });
 
 
-// ========================================
-// START SERVER
-// ========================================
+  // ========================================
+  // START SERVER
+  // ========================================
 
   app.listen(port, () => {
     console.log(`PawMart backend is running on port ${port}`);
@@ -947,7 +955,7 @@ Please provide safe and helpful pet health guidance.
 // RUN BACKEND
 // ========================================
 
-run().catch(error => {
+run().catch((error) => {
   console.error('Backend startup failed:', error);
   process.exit(1);
 });
