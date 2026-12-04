@@ -1,5 +1,6 @@
 import axios from 'axios';
-import React, { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { AuthContext } from '../Provider/AuthContext';
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import MyContainer from '../compunents/MyContainer';
@@ -12,34 +13,31 @@ import {
   FaDollarSign
 } from "react-icons/fa";
 const MyOrders = () => {
+  const { user } = useContext(AuthContext);
   const [myOrders, setMyOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let isActive = true;
 
-    axios.get('https://pawmarkt.vercel.app/orders')
-      .then((response) => {
-        if (isActive) {
-          setMyOrders(Array.isArray(response.data) ? response.data : []);
-        }
-      })
-      .catch((error) => {
-        if (isActive) {
-          console.error('Failed to load orders:', error);
-          setMyOrders([]);
-        }
-      })
-      .finally(() => {
-        if (isActive) {
-          setLoading(false);
-        }
-      });
+    if (user?.email) {
+      axios.get(`https://pawmart-backend-tav8.onrender.com/orders?email=${encodeURIComponent(user.email)}`)
+        .then((res) => {
+          if (isActive) setMyOrders(Array.isArray(res.data) ? res.data : []);
+        })
+        .catch((err) => {
+          console.error('Could not load this customer’s orders:', err);
+          if (isActive) setMyOrders([]);
+        })
+        .finally(() => {
+          if (isActive) setLoading(false);
+        });
+    }
 
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [user?.email]);
 
   const handleDownloadPDF = () => {
     const doc = new jsPDF();

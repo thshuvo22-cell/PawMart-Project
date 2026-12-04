@@ -1,144 +1,128 @@
-import React, { useContext, useEffect, useState } from 'react'
-import { useParams } from 'react-router'
+import { useContext, useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router';
 import { toast } from 'react-toastify';
-import { AuthContext } from '../Provider/AuthProvider';
-import axios from 'axios';
+import { FiArrowLeft, FiArrowRight, FiHeart, FiMapPin, FiShoppingCart, FiTag } from 'react-icons/fi';
+import { AuthContext } from '../Provider/AuthContext';
+import { useCart } from '../Provider/CartProvider';
+import './SuppliesDetails.css';
+
+const SERVICES_API = 'https://pawmarkt.vercel.app/services';
+
+const formatPrice = (value) =>
+  `$${Number(String(value ?? 0).replace(/[^0-9.]/g, '') || 0).toLocaleString('en-BD', { maximumFractionDigits: 2 })}`;
+
 const SuppliesDetails = () => {
+  const { id } = useParams();
+  const { user } = useContext(AuthContext);
+  const { addToCart } = useCart();
+  const [service, setService] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const isPetListing = String(service?.category || '').trim().toLowerCase() === 'pets';
 
+  useEffect(() => {
+    const controller = new AbortController();
 
-  const [service, setService] = useState([])
-    const {id} = useParams()
-    const {user} = useContext(AuthContext);
-    const isPetListing = String(service?.category || '').trim().toLowerCase() === 'pets';
+    const loadService = async () => {
+      setLoading(true);
+      setLoadError('');
+      try {
+        const response = await fetch(`${SERVICES_API}/${encodeURIComponent(id)}`, {
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error('This listing could not be loaded. Please try again.');
+        const data = await response.json();
+        if (!data || !data._id) throw new Error('This listing may have been removed.');
+        setService(data);
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          console.error('PawMart listing details error:', error);
+          setLoadError(error.message || 'Unable to load this listing.');
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    };
 
-    useEffect(()=>{
-          fetch(`https://pawmarkt.vercel.app/services/${id}`)
-          .then(res=>res.json())
-          .then(data => setService(data))
-          .catch(err=>console.log(err))
-        },[id])
+    loadService();
+    return () => controller.abort();
+  }, [id]);
 
-    
-   const handleOrder=(e)=>{
-    e.preventDefault() 
-    const form = e.target;
-    const productName = form.productName.value;
-    const buyerName = form.buyerName.value;
-    const buyerEmail = form.buyerEmail.value;
-    const quantity = parseInt(form.quantity.value);
-    const price = parseInt(form.price.value);
-    const address = form.address.value;
-    const phoneNumber = parseInt(form.phoneNumber.value); 
-    const additonalNote = form.additonalNote.value;
-
-    const formData = {
-        productId:id,
-        productName,
-        buyerName,
-        buyerEmail,
-        quantity,
-        price,
-        address,
-        phoneNumber,
-        additonalNote,
-        date: new Date()
+  const handleAddToCart = () => {
+    const result = addToCart(service);
+    if (!result.added && result.reason === 'missing-id') {
+      toast.error('This listing cannot be added to your cart.');
+      return;
     }
-    axios.post('https://pawmarkt.vercel.app/orders',formData)
-    .then(res=>{
-        console.log(res);
-    })
-    .catch(err=>console.log(err));
-    
-    toast.success("Service Booked Successfully!");
-    
+    if (isPetListing) {
+      toast.success(result.added ? 'Added to your adoption list in Cart.' : 'This pet is already in your adoption list.');
+    } else {
+      toast.success(result.added ? 'Added to your shopping cart.' : 'This item is already in your cart.');
+    }
+  };
+
+  if (loading) {
+    return <main className="pm-detail-page"><div className="pm-detail-state"><span className="pm-detail-spinner" />Loading listing details…</div></main>;
   }
 
+  if (loadError || !service) {
+    return (
+      <main className="pm-detail-page">
+        <section className="pm-detail-state pm-detail-state-error">
+          <h1>Listing unavailable</h1>
+          <p>{loadError || 'This listing could not be found.'}</p>
+          <Link to={isPetListing ? '/adopt' : '/food-accessories'} className="pm-detail-primary-link">Back to listings <FiArrowRight /></Link>
+        </section>
+      </main>
+    );
+  }
 
   return (
-    <div className='flex flex-col items-center mt-10 justify-center'>
-        <h1 className='bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent  text-3xl font-semibold mb-5'>Service details</h1>
-      <div className="space-y-2 p-10 rounded-2xl">
-         <div className="max-w-[700px] bg-white p-5 rounded-lg shadow-md  ">
-          <img className='w-full rounded-md ' src={service?.image} alt="" />
-        <h2 className="text-xl mt-8 font-semibold text-gray-700"> Name: {service?.name}</h2>
-        <p className="text-lg mt-2 font-semibold text-gray-700">Category: {service?.category}</p>
-        <p className='text-lg mt-2 font-semibold text-gray-700'>Owner’s Email: {service?.email}</p>
-        <p className="text-lg mt-2 font-semibold text-gray-700"> Description: {service?.description}</p>
-
-      <div className="flex items-center justify-between mt-3">
-        <span className="text-lg text-gray-700 font-semibold">Price: ${service?.price}</span>
-        <span className=" flex gap-1 items-center text-sm text-yellow-600 font-medium">Date: {service?.date}</span>
-        </div>
-      <div className="text-[18px] mt-2 font-semibold text-gray-700">
-        Location: <span className="font-medium">{service?.location}</span>
-        </div>
-          <div className='flex justify-center place-items-center gap-2 my-4'>
-              <div className='h-px w-16 bg-gray-400'></div>
-              <span className='text-sm text-gray-600'>{isPetListing ? 'Click Adopt Now button to continue' : 'Click Order Now button to order'}</span>
-              <div className='h-px w-16 bg-gray-400'></div>
-           </div>
-           <label htmlFor="my_modal_7" className="btn btn-primary flex justify-items-center-safe">{isPetListing ? 'Adopt Now' : 'Order Now'}</label>
-         </div>
-          
-          <input type="checkbox" id="my_modal_7" className="modal-toggle" />
-          <div className="modal" role="dialog">
-            <legend className='fieldset-legend'>
-              Order Details
-            </legend>
-            <div className="modal-box">
-              <form onSubmit={handleOrder} className='space-y-2 flex flex-col items-center' action="">
-            <div>
-                <label htmlFor="">Product Name</label> <br />
-                <input readOnly defaultValue={service?.name} className='w-70 border p-2 rounded-sm' type="text"  
-                name='productName' placeholder='Product Name'/>
-            </div>
-            <div>
-                <label htmlFor="">Buyer Name</label><br />
-                <input defaultValue={user?.displayName} className='w-70 border p-2 rounded-sm' type="text"
-                name='buyerName' placeholder='Buyer Name'/>
-            </div>
-            <div>
-                <label htmlFor="">Buyer Email</label><br />
-                <input readOnly defaultValue={user?.email} className='w-70 border p-2 rounded-sm' type="email" 
-                name='buyerEmail'placeholder='.......@gmail.com'/>
-            </div>
-            <div>
-                <label htmlFor="">Quantity</label><br />
-                <input className='w-70 border p-2 rounded-sm' required
-                name='quantity' type="number"
-                 placeholder='Quantity'/>
-            </div>
-            <div>
-                <label htmlFor="">Price</label><br />
-                <input readOnly defaultValue={service?.price} className='w-70 border p-2 rounded-sm'
-                name='price' type="number" placeholder='Price'/>
-            </div>
-            <div>
-                <label htmlFor="">Address</label><br />
-                <input required className='w-70 border p-2 rounded-sm' type="text"
-                name='address' placeholder='Address'/>
-            </div>
-            <div>
-                <label htmlFor="">Phone Number</label><br />
-                <input required className='w-70 border p-2 rounded-sm' type="text"
-                name='phoneNumber' placeholder='PhoneNumber'/>
-            </div>
-            <div>
-                <label htmlFor="">Additional Note</label><br />
-                <textarea  className='w-70 border p-2 rounded-sm' type="text" 
-                name='additonalNote' placeholder='Additional Note'/>
-            </div>
-            <button type="submit" className='btn bg-purple-500 mt-3 w-[200px] rounded-3xl'>Order Confirm</button>
-
-         </form>
-            </div>
-            <label className="modal-backdrop" htmlFor="my_modal_7">Close</label>
+    <main className="pm-detail-page">
+      <div className="pm-detail-shell">
+        <Link to={isPetListing ? '/adopt' : '/food-accessories'} className="pm-detail-back"><FiArrowLeft /> Back to {isPetListing ? 'Adopt' : 'Food & Accessories'}</Link>
+        <section className="pm-detail-card">
+          <div className="pm-detail-media">
+            <img src={service.image} alt={service.name || 'PawMart listing'} />
+            <span className="pm-detail-category"><FiTag /> {service.category || 'Pet care'}</span>
+            <span className="pm-detail-media-shade" />
           </div>
-          
-      </div>
-         
-    </div>
-  )
-}
+          <div className="pm-detail-content">
+            <span className="pm-detail-eyebrow">{isPetListing ? 'A NEW FRIEND MAY BE WAITING' : 'A PAWMART EVERYDAY PICK'}</span>
+            <h1>{service.name}</h1>
+            <p className="pm-detail-description">{service.description || 'Discover more about this PawMart listing.'}</p>
 
-export default SuppliesDetails
+            <div className="pm-detail-info-grid">
+              <div className="pm-detail-info-cell"><span>Category</span><strong>{service.category}</strong></div>
+              <div className="pm-detail-info-cell"><span>Listed amount</span><strong>{formatPrice(service.price)}</strong></div>
+              <div className="pm-detail-info-cell"><span>Location</span><strong><FiMapPin /> {service.location || 'Not specified'}</strong></div>
+              <div className="pm-detail-info-cell"><span>Listed date</span><strong>{service.date || 'Not specified'}</strong></div>
+              <div className="pm-detail-info-cell pm-detail-info-owner"><span>Listed by</span><strong>{service.email || 'PawMart community member'}</strong></div>
+            </div>
+
+            <div className="pm-detail-action-panel">
+              <div className="pm-detail-action-copy">
+                <span className="pm-detail-action-icon">{isPetListing ? <FiHeart /> : <FiShoppingCart />}</span>
+                <div>
+                  <strong>{isPetListing ? 'Keep this pet in your adoption list' : 'Save this item to your shopping cart'}</strong>
+                  <p>{isPetListing ? 'You will send an adoption enquiry separately from product orders.' : 'You can add more items and check out together from your cart.'}</p>
+                </div>
+              </div>
+              <div className="pm-detail-actions">
+                <button type="button" className="pm-detail-primary-button" onClick={handleAddToCart}>
+                  <FiShoppingCart /> Add to Cart
+                </button>
+                <Link to="/cart" className="pm-detail-secondary-button">View Cart <FiArrowRight /></Link>
+              </div>
+            </div>
+            <p className="pm-detail-account-note">
+              {user?.email ? `Signed in as ${user.email}` : 'You can save items before logging in. Login is required only when you submit an order or adoption enquiry.'}
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+};
+
+export default SuppliesDetails;

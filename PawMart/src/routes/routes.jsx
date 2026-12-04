@@ -25,6 +25,7 @@ import Blog from "../pages/Blog";
 import Support from "../pages/Support";
 import Privacy from "../pages/Privacy";
 import About from "../pages/About";
+import CartPage from "../pages/CartPage";
 
 export const router = createHashRouter([
   {
@@ -68,6 +69,10 @@ export const router = createHashRouter([
       {
         path: "/details/:id",
         element: <SuppliesDetails />,
+      },
+      {
+        path: "/cart",
+        element: <CartPage />,
       },
       {
         path: "/forget/:email",

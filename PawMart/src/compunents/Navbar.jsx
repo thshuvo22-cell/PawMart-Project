@@ -17,7 +17,9 @@ import {
 } from 'react-icons/md';
 import { TbLogout } from 'react-icons/tb';
 import { CiLogin } from 'react-icons/ci';
-import { FiMenu, FiX, FiChevronDown, FiInfo } from 'react-icons/fi';
+import { FiMenu, FiX, FiChevronDown, FiInfo, FiShoppingCart } from 'react-icons/fi';
+import { useCart } from '../Provider/CartProvider';
+import './CartBadge.css';
 
 // Keep the existing navigation UI and styling; only the destinations/order change.
 const navItems = [
@@ -39,6 +41,7 @@ const desktopLinkClass = ({ isActive }) =>
 
 const Navbar = () => {
   const { user } = useContext(AuthContext);
+  const { itemCount } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -128,6 +131,16 @@ const Navbar = () => {
         </nav>
 
         <div className="pm-navbar-actions">
+          <NavLink
+            to="/cart"
+            onClick={closeMobileMenu}
+            className={({ isActive }) => `pm-cart-nav-link ${isActive ? 'is-active' : ''}`}
+            aria-label={`Open cart, ${itemCount} items`}
+            title="Shopping cart and adoption list"
+          >
+            <FiShoppingCart aria-hidden="true" />
+            {itemCount > 0 && <span className="pm-cart-count">{itemCount > 99 ? '99+' : itemCount}</span>}
+          </NavLink>
           <button
             type="button"
             onClick={() => setIsDark((value) => !value)}
@@ -170,6 +183,10 @@ const Navbar = () => {
         {mobileOpen && (
           <div id="pm-mobile-navigation" className="pm-mobile-panel">
             <nav aria-label="Mobile navigation" className="pm-mobile-nav">
+              <NavLink to="/cart" onClick={closeMobileMenu} className={({ isActive }) => `pm-mobile-link pm-mobile-cart-link ${isActive ? 'is-active' : ''}`}>
+                <span className="pm-cart-mobile-label"><FiShoppingCart /> <span>Cart & adoption list</span></span>
+                {itemCount > 0 && <span className="pm-cart-mobile-count">{itemCount > 99 ? '99+' : itemCount}</span>}
+              </NavLink>
               {renderLinks(navItems, true)}
               <div className="pm-mobile-more-label">More</div>
               {renderLinks(moreItems, true)}
